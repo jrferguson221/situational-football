@@ -104,7 +104,7 @@ describe("kicking last", () => {
   });
 
   it("paces a kneel in field-goal range like a run, so the kick still fits", () => {
-    const g = { ...range, clock: 45 };
+    const g = { ...range, clock: 45, timeouts: { you: 1, opp: 0 } };
     expect(availableCalls(g)).toContain("kneel");
     expect(snapDelay(g, "kneel")).toBe(snapDelay(g, "run"));
     expect(snapDelay(g, "kneel")).toBeLessThan(39);
@@ -211,4 +211,28 @@ it("ahead on 4th down, the reasons for going for it and against punting fit a te
   expect(text).not.toContain("You need a big play");
   expect(text).toContain("3 timeouts to drive for the field goal they need");
   expect(text).toContain("A deep pass completes");
+});
+
+describe("kneeling", () => {
+  it("is only offered to end the game", () => {
+    // Tied at the opponent's 34 with 4:08 left: a kneel just gives up a down.
+    const tied: GameState = { ...g0, clock: 248, ytg: 34, margin: 0, timeouts: { you: 2, opp: 1 } };
+    expect(availableCalls(tied)).not.toContain("kneel");
+    expect(bestScored(evaluateCallsPrecisely(tied)).call).not.toBe("kneel");
+    // Ahead with time left for them: no kneel. Ahead and kneels end it: kneel.
+    expect(availableCalls({ ...g0, clock: 150, margin: 3, timeouts: { you: 3, opp: 3 } })).not.toContain("kneel");
+    expect(availableCalls({ ...g0, clock: 56, margin: 3, timeouts: { you: 3, opp: 0 } })).toContain("kneel");
+    // Tied deep in its own end with 0:25 left: kneel to overtime.
+    expect(availableCalls({ ...g0, clock: 25, ytg: 80, margin: 0 })).toContain("kneel");
+    // Trailing outside field-goal range: never.
+    expect(availableCalls({ ...g0, clock: 20, margin: -1 })).not.toContain("kneel");
+  });
+
+  it("the rule of thumb never calls a kneel that isn't offered", () => {
+    for (const margin of [-3, -1, 0, 3]) for (const clock of [5, 15, 25, 45, 90, 150, 240]) for (const ytg of [5, 20, 35, 60, 80])
+      for (const down of [1, 2, 3, 4] as const) for (const running of [true, false]) for (const [you, opp] of [[0, 0], [1, 2], [3, 3]] as const) {
+        const g: GameState = { ...g0, clock, ytg, toGo: Math.min(10, ytg), down, running, margin, timeouts: { you, opp } };
+        if (policy(g) === "kneel") expect(availableCalls(g)).toContain("kneel");
+      }
+  });
 });

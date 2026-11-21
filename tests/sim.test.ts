@@ -42,9 +42,12 @@ describe("step", () => {
 
 describe("availableCalls", () => {
   it("offers a timeout only with one left, a spike only before 4th down, and kicks only from sensible spots", () => {
-    // Trailing: no kneel. Tied or ahead: a kneel is an option.
+    // A kneel only when it ends the game: not trailing, and not tied or ahead with time left for the other team.
     expect(availableCalls({ ...base, timeouts: { you: 0, opp: 3 }, down: 4 })).toEqual(["run", "pass-screen", "pass-sideline", "pass-middle", "pass-play-action", "pass-deep", "punt"]);
-    expect(availableCalls({ ...base, margin: 0 })).toContain("kneel");
+    expect(availableCalls({ ...base, margin: 0 })).not.toContain("kneel");
+    expect(availableCalls({ ...base, margin: 3 })).not.toContain("kneel");
+    expect(availableCalls({ ...base, margin: 3, clock: 60, timeouts: { you: 2, opp: 0 } })).toContain("kneel");
+    expect(availableCalls({ ...base, margin: 0, ytg: 80, clock: 25 })).toContain("kneel");
     expect(availableCalls({ ...base, ytg: 20 })).toContain("fg");
     expect(availableCalls({ ...base, ytg: 20 })).not.toContain("punt");
   });

@@ -285,10 +285,8 @@ export function availableCalls(g: GameState): readonly PlayCall[] {
   if (g.timeouts[g.poss] > 0) calls.push("timeout");
   calls.push("run", "pass-screen", "pass-sideline", "pass-middle", "pass-play-action", "pass-deep");
   if (g.down <= 3) calls.push("spike");
-  // Kneeling gives up a down and a yard. It helps a team that's ahead, one that's tied and settling for
-  // overtime, and one in field-goal range that only needs the kick, draining the clock without a fumble.
-  const m = marginFor(g, g.poss);
-  if (m >= 0 || (m >= -3 && g.ytg <= FG_MAX_YTG)) calls.push("kneel");
+  // A kneel only to end the game: see kneelEndsIt.
+  if (kneelEndsIt(g)) calls.push("kneel");
   if (g.ytg <= FG_MAX_YTG) calls.push("fg");
   // Punts only on 4th down: teams don't quick-kick late in games.
   if (g.ytg >= PUNT_MIN_YTG && g.down === 4) calls.push("punt");
@@ -861,6 +859,37 @@ function canKneelOut(g: GameState): boolean {
 }
 
 /**
+ * Whether kneel-downs from here can run the clock down to a field-goal try that ties or wins, so the kick
+ * is the last play: kneels on the downs before 4th, the play clock running before every snap the defense
+ * can't stop, and still time for the kick (a timeout at 0:03, or the unit hurried on without one).
+ */
+function canKneelToKick(g: GameState, cfg: SimConfig = DEFAULT_SIM): boolean {
+  const m = marginFor(g, g.poss);
+  if (!(m <= 0 && m >= -3 && g.ytg <= FG_MAX_YTG && g.down <= 3)) return false;
+  const kneels = 4 - g.down;
+  const unstopped = Math.max(0, kneels + (g.running ? 1 : 0) - g.timeouts[other(g.poss)]);
+  const drained = unstopped * BURN + kneels * PLAY_TYPES.kneel.duration;
+  const forKick = g.timeouts[g.poss] > 0 ? FG_TIMEOUT_AT : cfg.fgRush;
+  // At least one kneel has to fit before the kick; the team kicks whenever there's no time for another.
+  return g.clock > forKick + PLAY_TYPES.kneel.duration && g.clock <= drained + forKick + KNEEL_TO_KICK_SLACK;
+}
+/** Seconds the kick can still leave the other team after kneeling to it: a kick then is as good as last. */
+const KNEEL_TO_KICK_SLACK = 5;
+
+/**
+ * Teams only kneel to end the game: when it's ahead and kneel-downs run out the clock; when it's tied and
+ * they run out regulation, for overtime (deep in its own end, the tied rule below); or in field-goal range,
+ * when they run the clock down to a kick that ties or wins. Anywhere else a kneel just gives up a down.
+ */
+export function kneelEndsIt(g: GameState): boolean {
+  if (g.over) return false;
+  const m = marginFor(g, g.poss);
+  if (m > 0) return canKneelOut(g);
+  if (m === 0 && (canKneelOut(g) || (g.ytg > 60 && g.clock <= TIED_KNEEL_CLOCK && g.down < 4))) return true;
+  return canKneelToKick(g);
+}
+
+/**
  * 4th down for a team a field goal would put level or ahead (or that's already ahead by a field goal or
  * less): kick, or go for it? Kicking with time left hands them the ball with time to answer; going for it
  * keeps the ball, to kick later or run the clock out. So the rule goes for it when there's time left, the
@@ -926,8 +955,8 @@ export function policy(g: GameState, cfg: SimConfig = DEFAULT_SIM): PlayCall {
           // range, or a run from further out (a shorter kick is worth the small risk), if the kick still fits
           // after it: a timeout at 0:03, or the time to get the unit on.
           if (m === -3 && to > 0 && t > 9) return g.ytg <= 10 ? "pass-middle" : g.ytg <= 16 ? "pass-play-action" : "pass-deep";
-          if (g.ytg <= KNEEL_BEFORE_KICK_YTG) {
-            if (to > 0 ? t > FG_TIMEOUT_AT + 3 : t >= cfg.fgRush + 4) return "kneel";
+          if (g.ytg <= KNEEL_BEFORE_KICK_YTG && canKneelToKick(g, cfg)) {
+            return "kneel";
           } else if (to > 0 ? t > FG_TIMEOUT_AT + DRAIN_PLAY_SECONDS + 1 : t >= cfg.fgRush + DRAIN_PLAY_SECONDS + 2) {
             return "run";
           }

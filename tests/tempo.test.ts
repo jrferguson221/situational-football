@@ -5,12 +5,16 @@ import { availableCalls, evaluateCalls, playUntilYourBall, policy, scoreCallAtTe
 const inRange: GameState = { clock: 90, running: true, poss: "you", down: 1, toGo: 10, ytg: 20, margin: -2, timeouts: { you: 2, opp: 1 }, over: false };
 
 describe("kneel", () => {
-  it("is available in field-goal range when a field goal ties or wins", () => {
-    expect(availableCalls(inRange)).toContain("kneel");
-    expect(availableCalls({ ...inRange, margin: -3 })).toContain("kneel");
+  it("in field-goal range, only when kneel-downs can run the clock down to a kick that ties or wins", () => {
+    // 1:30 left and the defense out of timeouts: three kneels drain it to the kick.
+    const drain = { ...inRange, timeouts: { you: 2, opp: 0 } };
+    expect(availableCalls(drain)).toContain("kneel");
+    expect(availableCalls({ ...drain, margin: -3 })).toContain("kneel");
+    // With all three of their timeouts, kneels can't get there: the kick would leave them time, so no kneel.
+    expect(availableCalls({ ...inRange, timeouts: { you: 2, opp: 3 } })).not.toContain("kneel");
     // Down 7, a field goal doesn't help; out of range, there's no kick to set up.
-    expect(availableCalls({ ...inRange, margin: -7 })).not.toContain("kneel");
-    expect(availableCalls({ ...inRange, ytg: 60 })).not.toContain("kneel");
+    expect(availableCalls({ ...drain, margin: -7 })).not.toContain("kneel");
+    expect(availableCalls({ ...drain, ytg: 60 })).not.toContain("kneel");
   });
 });
 
