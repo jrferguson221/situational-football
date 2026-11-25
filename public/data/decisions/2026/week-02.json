@@ -1,17 +1,103 @@
 {
  "season": 2026,
  "week": 2,
- "generatedAt": "2026-11-10T01:10:51.447Z",
+ "generatedAt": "2026-11-25T18:03:50.017Z",
  "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
  "games": 16,
  "evaluated": 125,
  "agreement": {
   "plays": 125,
-  "meanAbsDiff": 0.04555742498517029,
+  "meanAbsDiff": 0.049130499603192025,
   "within10": 0.848
  },
  "worst": [],
  "notable": [
+  {
+   "id": "2026_02_LV_LAC-3781",
+   "gameId": "2026_02_LV_LAC",
+   "offense": "LAC",
+   "defense": "LV",
+   "home": "LAC",
+   "away": "LV",
+   "date": "2026-09-20",
+   "situation": {
+    "clock": 232,
+    "running": false,
+    "down": 1,
+    "toGo": 10,
+    "ytg": 48,
+    "margin": -3,
+    "timeouts": 3,
+    "oppTimeouts": 2
+   },
+   "snapClock": 232,
+   "description": "(3:52) (Shotgun) 8-O.Hampton up the middle to LV 46 for 2 yards (17-N.Dean). FUMBLES (17-N.Dean), RECOVERED by LV-11-J.Chinn at LV 41. 11-J.Chinn to LAC 16 for 43 yards (10-J.Herbert).",
+   "call": "run",
+   "wpCall": 0.478,
+   "best": "run",
+   "wpBest": 0.478,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.4816666666666667
+    },
+    {
+     "call": "run",
+     "wp": 0.478
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.4766666666666667
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.473
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.4646666666666667
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.44633333333333336
+    },
+    {
+     "call": "spike",
+     "wp": 0.434
+    }
+   ],
+   "reason": {
+    "text": "A run gains steady yards with little risk, and you have time to spare.",
+    "section": "play-model"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "The Chargers lost a fumble with 3:52 left.",
+     "Las Vegas got the ball at the Chargers 16 with 3:42 left, got 1 first down, reached the Chargers 11, then scored a touchdown with 3:03 left to lead 24–14.",
+     "The Chargers got the ball at the Chargers 35 with 2:59 left and threw an interception with 2:29 left.",
+     "Las Vegas got the ball at the Chargers 48 with 2:24 left, reached the Chargers 40 and punted 34 yards to the Chargers 6 with 2:00 left.",
+     "The Chargers gave up a safety with 1:52 left.",
+     "Las Vegas got the ball at the Chargers 42 with 1:41 left and knelt to run out the clock.",
+     "Las Vegas won 26–14."
+    ],
+    "final": {
+     "home": 14,
+     "away": 26,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 14,
+    "defense": 17
+   },
+   "nflverseWp": 0.4919154047966,
+   "nflverseWpa": -0.354215681552887,
+   "lowConfidence": false
+  },
   {
    "id": "2026_02_PHI_TEN-4066",
    "gameId": "2026_02_PHI_TEN",
@@ -95,93 +181,7 @@
     "defense": 20
    },
    "nflverseWp": 0.539876997470856,
-   "nflverseWpa": 0.3717405660292,
-   "lowConfidence": false
-  },
-  {
-   "id": "2026_02_LV_LAC-3781",
-   "gameId": "2026_02_LV_LAC",
-   "offense": "LAC",
-   "defense": "LV",
-   "home": "LAC",
-   "away": "LV",
-   "date": "2026-09-20",
-   "situation": {
-    "clock": 232,
-    "running": false,
-    "down": 1,
-    "toGo": 10,
-    "ytg": 48,
-    "margin": -3,
-    "timeouts": 3,
-    "oppTimeouts": 2
-   },
-   "snapClock": 232,
-   "description": "(3:52) (Shotgun) 8-O.Hampton up the middle to LV 46 for 2 yards (17-N.Dean). FUMBLES (17-N.Dean), RECOVERED by LV-11-J.Chinn at LV 41. 11-J.Chinn to LAC 16 for 43 yards (10-J.Herbert).",
-   "call": "run",
-   "wpCall": 0.47633333333333333,
-   "best": "run",
-   "wpBest": 0.47633333333333333,
-   "cost": 0,
-   "values": [
-    {
-     "call": "run",
-     "wp": 0.47633333333333333
-    },
-    {
-     "call": "pass-play-action",
-     "wp": 0.4703333333333333
-    },
-    {
-     "call": "pass-middle",
-     "wp": 0.4656666666666667
-    },
-    {
-     "call": "pass-sideline",
-     "wp": 0.4613333333333333
-    },
-    {
-     "call": "pass-screen",
-     "wp": 0.4563333333333333
-    },
-    {
-     "call": "pass-deep",
-     "wp": 0.44533333333333336
-    },
-    {
-     "call": "spike",
-     "wp": 0.42033333333333334
-    }
-   ],
-   "reason": {
-    "text": "A run gains steady yards with little risk, and you have time to spare.",
-    "section": "play-model"
-   },
-   "against": null,
-   "aftermath": {
-    "story": [
-     "The Chargers lost a fumble with 3:52 left.",
-     "Las Vegas got the ball at the Chargers 16 with 3:42 left, got 1 first down, reached the Chargers 11, then scored a touchdown with 3:03 left to lead 24–14.",
-     "The Chargers got the ball at the Chargers 35 with 2:59 left and threw an interception with 2:29 left.",
-     "Las Vegas got the ball at the Chargers 48 with 2:24 left, reached the Chargers 40 and punted 34 yards to the Chargers 6 with 2:00 left.",
-     "The Chargers gave up a safety with 1:52 left.",
-     "Las Vegas got the ball at the Chargers 42 with 1:41 left and knelt to run out the clock.",
-     "Las Vegas won 26–14."
-    ],
-    "final": {
-     "home": 14,
-     "away": 26,
-     "overtime": false
-    }
-   },
-   "detail": null,
-   "playClockLeft": null,
-   "score": {
-    "offense": 14,
-    "defense": 17
-   },
-   "nflverseWp": 0.4919154047966,
-   "nflverseWpa": -0.354215681552887,
+   "nflverseWpa": 0.341099651462138,
    "lowConfidence": false
   },
   {
@@ -216,23 +216,23 @@
     },
     {
      "call": "pass-play-action",
-     "wp": 0.145
+     "wp": 0.19233333333333333
     },
     {
      "call": "pass-middle",
-     "wp": 0.119
+     "wp": 0.16633333333333333
     },
     {
      "call": "pass-screen",
-     "wp": 0.11
+     "wp": 0.144
     },
     {
      "call": "pass-sideline",
-     "wp": 0.088
+     "wp": 0.11933333333333333
     },
     {
      "call": "run",
-     "wp": 0.042666666666666665
+     "wp": 0.056
     },
     {
      "call": "fg",
@@ -287,46 +287,42 @@
    "snapClock": 289,
    "description": "(4:49) 14-A.McNamara punts 51 yards to GB 18, Center-42-T.Hennessy. 23-S.Moore pushed ob at NYJ 19 for 63 yards (82-A.Smith).",
    "call": "punt",
-   "wpCall": 0.6303333333333333,
+   "wpCall": 0.623,
    "best": "pass-middle",
-   "wpBest": 0.6633333333333333,
-   "cost": 0.03300000000000003,
+   "wpBest": 0.6773333333333333,
+   "cost": 0.054333333333333345,
    "values": [
     {
      "call": "pass-middle",
-     "wp": 0.6633333333333333
-    },
-    {
-     "call": "pass-sideline",
-     "wp": 0.6526666666666666
+     "wp": 0.6773333333333333
     },
     {
      "call": "run",
-     "wp": 0.6523333333333333
+     "wp": 0.6696666666666666
     },
     {
      "call": "timeout",
-     "wp": 0.643
+     "wp": 0.66
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.6556666666666666
     },
     {
      "call": "pass-play-action",
-     "wp": 0.6396666666666667
-    },
-    {
-     "call": "punt",
-     "wp": 0.6303333333333333
+     "wp": 0.647
     },
     {
      "call": "pass-screen",
-     "wp": 0.6173333333333333
+     "wp": 0.634
+    },
+    {
+     "call": "punt",
+     "wp": 0.623
     },
     {
      "call": "pass-deep",
-     "wp": 0.6146666666666667
-    },
-    {
-     "call": "kneel",
-     "wp": 0.5033333333333333
+     "wp": 0.591
     }
    ],
    "reason": {
@@ -334,7 +330,7 @@
     "section": "running-out-the-clock"
    },
    "against": {
-    "text": "Punting gives the ball back when you still had a good chance to keep it.",
+    "text": "Punting gives them the ball back with 5:28 left and 3 timeouts: time to drive for the field goal they need.",
     "section": "fourth-down"
    },
    "aftermath": {
@@ -356,7 +352,7 @@
    },
    "detail": {
     "their": {
-     "wp": 0.62125,
+     "wp": 0.61725,
      "drive": [
       {
        "result": "Punt",
@@ -365,13 +361,13 @@
      ],
      "theyGetBall": 1,
      "clockWhenTheyGetBall": 282,
-     "theyScore": 0.561,
+     "theyScore": 0.5105,
      "keep": 0,
      "theirStart": 25,
-     "backAgain": 0.8105,
-     "clockBackAgain": 136.36387003907058,
-     "theyFieldGoal": 0.397,
-     "theyTouchdown": 0.164,
+     "backAgain": 0.8445,
+     "clockBackAgain": 122.91438063285305,
+     "theyFieldGoal": 0.2905,
+     "theyTouchdown": 0.22,
      "handedOverNow": 1,
      "nowClock": 282,
      "nowStart": 25,
@@ -382,74 +378,74 @@
        "clock": 237.17994858611826
       },
       {
-       "share": 0.156,
+       "share": 0.1495,
        "back": 1,
-       "clock": 190.125
+       "clock": 190.65886287625418
       },
       {
-       "share": 0.1655,
-       "back": 0.9969788519637462,
-       "clock": 122.1888888888889
+       "share": 0.127,
+       "back": 0.9881889763779528,
+       "clock": 118.2589641434263
       },
       {
-       "share": 0.484,
-       "back": 0.609504132231405,
-       "clock": 49.39237288135592
+       "share": 0.529,
+       "back": 0.7088846880907372,
+       "clock": 38.1991851851852
       }
      ]
     },
     "best": {
-     "wp": 0.6655,
+     "wp": 0.676,
      "drive": [
       {
        "result": "Turnover on downs",
-       "share": 0.423
+       "share": 0.5165
       },
       {
        "result": "Punt",
-       "share": 0.3165
-      },
-      {
-       "result": "Field goal",
-       "share": 0.0925
+       "share": 0.1965
       },
       {
        "result": "Ran out the clock",
-       "share": 0.084
+       "share": 0.1935
+      },
+      {
+       "result": "Interception",
+       "share": 0.036
       }
      ],
-     "theyGetBall": 0.916,
-     "clockWhenTheyGetBall": 221.16211790393012,
-     "theyScore": 0.596,
+     "theyGetBall": 0.8065,
+     "clockWhenTheyGetBall": 230.49721016738997,
+     "theyScore": 0.5235,
      "keep": 0.5595,
-     "theirStart": 45.09220297029703,
-     "backAgain": 0.808,
-     "clockBackAgain": 99.12517189218914,
-     "theyFieldGoal": 0.397,
-     "theyTouchdown": 0.199,
+     "theirStart": 49.327911515940144,
+     "backAgain": 0.6485,
+     "clockBackAgain": 102.10038122162253,
+     "theyFieldGoal": 0.291,
+     "theyTouchdown": 0.2325,
      "handedOverNow": 0.4405,
      "nowClock": 283.9977298524404,
      "nowStart": 69.05902383654937,
      "byFirstDowns": [
       {
-       "share": 0.2549126637554585,
-       "back": 0.9850107066381156,
-       "clock": 174.08478260869566
+       "share": 0.1959082455052697,
+       "back": 0.9841772151898734,
+       "clock": 157.08681672025725
       },
       {
-       "share": 0.25818777292576417,
-       "back": 0.9513742071881607,
-       "clock": 107.56888888888889
+       "share": 0.277743335399876,
+       "back": 0.9441964285714286,
+       "clock": 115.4066193853428
       },
       {
-       "share": 0.2390829694323144,
-       "back": 0.8698630136986302,
-       "clock": 60.35083114610674
+       "share": 0.22194668319900807,
+       "back": 0.7849162011173184,
+       "clock": 74.48932384341637
       },
       {
-       "share": 0.24781659388646288,
-       "back": 0.7158590308370044,
-       "clock": 26.79264957264958
+       "share": 0.30440173589584624,
+       "back": 0.5743380855397149,
+       "clock": 49.013100866824296
       }
      ]
     }
@@ -484,46 +480,42 @@
    "snapClock": 80,
    "description": "(1:20) (Shotgun) 0-B.Allen right guard to 50 for no gain (90-L.Van Ness).",
    "call": "run",
-   "wpCall": 0.62,
+   "wpCall": 0.6373333333333333,
    "best": "run",
-   "wpBest": 0.62,
+   "wpBest": 0.6373333333333333,
    "cost": 0,
    "values": [
     {
      "call": "run",
-     "wp": 0.62
+     "wp": 0.6373333333333333
     },
     {
      "call": "timeout",
-     "wp": 0.61
+     "wp": 0.627
     },
     {
      "call": "pass-screen",
-     "wp": 0.5856666666666667
-    },
-    {
-     "call": "pass-middle",
-     "wp": 0.5306666666666666
+     "wp": 0.5866666666666667
     },
     {
      "call": "pass-play-action",
-     "wp": 0.5283333333333333
+     "wp": 0.5363333333333333
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.5343333333333333
     },
     {
      "call": "pass-sideline",
-     "wp": 0.496
+     "wp": 0.504
     },
     {
      "call": "punt",
-     "wp": 0.48433333333333334
+     "wp": 0.4846666666666667
     },
     {
      "call": "pass-deep",
-     "wp": 0.407
-    },
-    {
-     "call": "kneel",
-     "wp": 0.203
+     "wp": 0.4003333333333333
     }
    ],
    "reason": {

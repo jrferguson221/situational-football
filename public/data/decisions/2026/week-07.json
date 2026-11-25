@@ -1,204 +1,16 @@
 {
  "season": 2026,
  "week": 7,
- "generatedAt": "2026-11-10T01:10:51.447Z",
+ "generatedAt": "2026-11-25T18:03:50.017Z",
  "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
  "games": 14,
  "evaluated": 97,
  "agreement": {
   "plays": 97,
-  "meanAbsDiff": 0.04578620530751977,
-  "within10": 0.8969072164948454
+  "meanAbsDiff": 0.0487613295818522,
+  "within10": 0.8556701030927835
  },
- "worst": [
-  {
-   "id": "2026_07_IND_MIN-3368",
-   "gameId": "2026_07_IND_MIN",
-   "offense": "IND",
-   "defense": "MIN",
-   "home": "MIN",
-   "away": "IND",
-   "date": "2026-10-25",
-   "situation": {
-    "clock": 282,
-    "running": true,
-    "down": 4,
-    "toGo": 2,
-    "ytg": 30,
-    "margin": -3,
-    "timeouts": 3,
-    "oppTimeouts": 3
-   },
-   "snapClock": 267,
-   "description": "(4:27) 3-S.Shrader 48 yard field goal is No Good, Wide Right, Center-46-L.Rhodes, Holder-8-R.Sanchez.",
-   "call": "fg",
-   "wpCall": 0.363,
-   "best": "run",
-   "wpBest": 0.42766666666666664,
-   "cost": 0.06466666666666665,
-   "values": [
-    {
-     "call": "run",
-     "wp": 0.42766666666666664
-    },
-    {
-     "call": "pass-play-action",
-     "wp": 0.405
-    },
-    {
-     "call": "pass-middle",
-     "wp": 0.403
-    },
-    {
-     "call": "pass-screen",
-     "wp": 0.39966666666666667
-    },
-    {
-     "call": "timeout",
-     "wp": 0.3983333333333333
-    },
-    {
-     "call": "pass-sideline",
-     "wp": 0.3863333333333333
-    },
-    {
-     "call": "fg",
-     "wp": 0.363
-    },
-    {
-     "call": "pass-deep",
-     "wp": 0.348
-    }
-   ],
-   "reason": {
-    "text": "A field goal is enough and you're in range. A run drains the clock and protects the ball before the kick.",
-    "section": "field-goal-endgame"
-   },
-   "against": null,
-   "aftermath": {
-    "story": [
-     "Indianapolis missed a 48-yard field goal with 4:27 left.",
-     "Minnesota got the ball at the Minnesota 38 with 4:22 left, got 1 first down, reached the Indianapolis 28, then kicked a 52-yard field goal with 1:44 left to lead 16–10.",
-     "Indianapolis got the ball at the Indianapolis 31 with 1:39 left, got 1 first down and threw an interception with 1:15 left.",
-     "Minnesota got the ball at the Indianapolis 41 with 1:08 left and knelt to run out the clock.",
-     "Minnesota won 16–10."
-    ],
-    "final": {
-     "home": 16,
-     "away": 10,
-     "overtime": false
-    }
-   },
-   "detail": {
-    "their": {
-     "wp": 0.358,
-     "drive": [
-      {
-       "result": "Field goal",
-       "share": 0.758
-      },
-      {
-       "result": "Missed field goal",
-       "share": 0.242
-      }
-     ],
-     "theyGetBall": 1,
-     "clockWhenTheyGetBall": 258.968,
-     "theyScore": 0.3865,
-     "keep": 0,
-     "theirStart": 37,
-     "backAgain": 0.9395,
-     "clockBackAgain": 157.68898941517355,
-     "theyFieldGoal": 0.2595,
-     "theyTouchdown": 0.127,
-     "handedOverNow": 0.242,
-     "nowClock": 262,
-     "nowStart": 37,
-     "byFirstDowns": [
-      {
-       "share": 0.3245,
-       "back": 1,
-       "clock": 208.39137134052388
-      },
-      {
-       "share": 0.234,
-       "back": 1,
-       "clock": 165.67094017094018
-      },
-      {
-       "share": 0.1605,
-       "back": 0.9532710280373832,
-       "clock": 139.48366013071896
-      },
-      {
-       "share": 0.281,
-       "back": 0.8113879003558719,
-       "clock": 89.55177875243663
-      }
-     ]
-    },
-    "best": {
-     "wp": 0.42925,
-     "drive": [
-      {
-       "result": "Turnover on downs",
-       "share": 0.3605
-      },
-      {
-       "result": "Field goal",
-       "share": 0.358
-      },
-      {
-       "result": "Touchdown",
-       "share": 0.2395
-      }
-     ],
-     "theyGetBall": 0.915,
-     "clockWhenTheyGetBall": 145.07821797207035,
-     "theyScore": 0.174,
-     "keep": 0.6315,
-     "theirStart": 29.60549313358302,
-     "backAgain": 0.6605,
-     "clockBackAgain": 107.15194717806375,
-     "theyFieldGoal": 0.0985,
-     "theyTouchdown": 0.0755,
-     "handedOverNow": 0.3645,
-     "nowClock": 238.98902606310014,
-     "nowStart": 30.26474622770919,
-     "byFirstDowns": [
-      {
-       "share": 0.40710382513661203,
-       "back": 0.7530201342281879,
-       "clock": 152.87413349178055
-      },
-      {
-       "share": 0.15027322404371585,
-       "back": 0.8654545454545455,
-       "clock": 125.59967320261437
-      },
-      {
-       "share": 0.16065573770491803,
-       "back": 0.7210884353741497,
-       "clock": 63.8569182389937
-      },
-      {
-       "share": 0.2819672131147541,
-       "back": 0.6007751937984496,
-       "clock": 39.85465949820788
-      }
-     ]
-    }
-   },
-   "playClockLeft": null,
-   "score": {
-    "offense": 10,
-    "defense": 13
-   },
-   "nflverseWp": 0.366786807775497,
-   "nflverseWpa": -0.175609558820724,
-   "lowConfidence": false
-  }
- ],
+ "worst": [],
  "notable": [
   {
    "id": "2026_07_CLE_TEN-4291",
@@ -221,46 +33,42 @@
    "snapClock": 28,
    "description": "(:28) (Shotgun) 4-D.Watson pass short left to 44-H.Fannin to TEN 19 for 36 yards (23-K.Winston).",
    "call": "pass-sideline",
-   "wpCall": 0.7113333333333334,
-   "best": "run",
-   "wpBest": 0.71,
+   "wpCall": 0.722,
+   "best": "pass-deep",
+   "wpBest": 0.722,
    "cost": 0,
    "values": [
     {
-     "call": "pass-screen",
-     "wp": 0.7113333333333334
+     "call": "pass-deep",
+     "wp": 0.722
     },
     {
-     "call": "pass-deep",
-     "wp": 0.7113333333333334
+     "call": "pass-screen",
+     "wp": 0.7153333333333334
     },
     {
      "call": "run",
-     "wp": 0.71
-    },
-    {
-     "call": "pass-middle",
-     "wp": 0.7063333333333334
+     "wp": 0.6986666666666667
     },
     {
      "call": "pass-play-action",
-     "wp": 0.7056666666666667
+     "wp": 0.6976666666666667
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.697
     },
     {
      "call": "pass-sideline",
-     "wp": 0.6946666666666667
+     "wp": 0.6846666666666666
     },
     {
      "call": "spike",
-     "wp": 0.646
-    },
-    {
-     "call": "kneel",
-     "wp": 0.634
+     "wp": 0.6823333333333333
     }
    ],
    "reason": {
-    "text": "A run gains steady yards with little risk, and you have time to spare.",
+    "text": "You need a big play: 55 yards with 0:28 left is too far to go in small chunks. A deep pass completes about 30% of the time, for 20+ yards.",
     "section": "play-model"
    },
    "against": null,
@@ -306,42 +114,42 @@
    "snapClock": 153,
    "description": "(2:33) (Shotgun) 1-C.Ward pass deep middle to 5-E.Ayomanor to CLE 17 for 26 yards (33-R.Hickman) [54-S.Williams].",
    "call": "pass-deep",
-   "wpCall": 0.11,
+   "wpCall": 0.12266666666666666,
    "best": "pass-play-action",
-   "wpBest": 0.11,
+   "wpBest": 0.12266666666666666,
    "cost": 0,
    "values": [
     {
      "call": "pass-play-action",
-     "wp": 0.11
-    },
-    {
-     "call": "pass-sideline",
-     "wp": 0.09366666666666666
+     "wp": 0.12266666666666666
     },
     {
      "call": "pass-middle",
-     "wp": 0.09333333333333334
+     "wp": 0.10666666666666667
     },
     {
      "call": "pass-deep",
-     "wp": 0.08866666666666667
+     "wp": 0.105
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.10366666666666667
     },
     {
      "call": "pass-screen",
-     "wp": 0.085
+     "wp": 0.09266666666666666
     },
     {
      "call": "run",
-     "wp": 0.07866666666666666
+     "wp": 0.089
     },
     {
      "call": "fg",
-     "wp": 0.057
+     "wp": 0.08066666666666666
     },
     {
      "call": "punt",
-     "wp": 0.05633333333333333
+     "wp": 0.07966666666666666
     }
    ],
    "reason": {
@@ -369,100 +177,6 @@
    },
    "nflverseWp": 0.120108582079411,
    "nflverseWpa": 0.177786342799664,
-   "lowConfidence": false
-  },
-  {
-   "id": "2026_07_MIA_NYJ-3406",
-   "gameId": "2026_07_MIA_NYJ",
-   "offense": "MIA",
-   "defense": "NYJ",
-   "home": "NYJ",
-   "away": "MIA",
-   "date": "2026-10-25",
-   "situation": {
-    "clock": 334,
-    "running": true,
-    "down": 2,
-    "toGo": 7,
-    "ytg": 63,
-    "margin": 4,
-    "timeouts": 3,
-    "oppTimeouts": 2
-   },
-   "snapClock": 295,
-   "description": "(4:55) 2-M.Willis pass short left to 7-C.Douglas for 63 yards, TOUCHDOWN. PENALTY on NYJ-21-B.Stephens, Roughing the Passer, 8 yards, enforced between downs.",
-   "call": "pass-play-action",
-   "wpCall": 0.8226666666666667,
-   "best": "run",
-   "wpBest": 0.822,
-   "cost": 0,
-   "values": [
-    {
-     "call": "pass-screen",
-     "wp": 0.8226666666666667
-    },
-    {
-     "call": "run",
-     "wp": 0.822
-    },
-    {
-     "call": "pass-middle",
-     "wp": 0.8216666666666667
-    },
-    {
-     "call": "timeout",
-     "wp": 0.8156666666666667
-    },
-    {
-     "call": "pass-deep",
-     "wp": 0.8103333333333333
-    },
-    {
-     "call": "pass-play-action",
-     "wp": 0.8086666666666666
-    },
-    {
-     "call": "pass-sideline",
-     "wp": 0.8083333333333333
-    },
-    {
-     "call": "kneel",
-     "wp": 0.795
-    },
-    {
-     "call": "spike",
-     "wp": 0.7853333333333333
-    }
-   ],
-   "reason": {
-    "text": "A run keeps the clock moving and rarely turns the ball over.",
-    "section": "running-out-the-clock"
-   },
-   "against": {
-    "text": "A pass risks an incompletion that stops the clock for them, and an interception.",
-    "section": "running-out-the-clock"
-   },
-   "aftermath": {
-    "story": [
-     "Miami got 1 first down and scored a touchdown with 4:55 left to lead 28–17.",
-     "The Jets got the ball at the Jets 35 with 4:44 left, got 2 first downs, reached the Miami 1, then scored a touchdown with 3:24 left to make it 25–28.",
-     "Miami got the ball at the Miami 28 with 3:24 left, got 2 first downs and ran out the clock, while the Jets used 2 timeouts.",
-     "Miami won 28–25."
-    ],
-    "final": {
-     "home": 25,
-     "away": 28,
-     "overtime": false
-    }
-   },
-   "detail": null,
-   "playClockLeft": null,
-   "score": {
-    "offense": 21,
-    "defense": 17
-   },
-   "nflverseWp": 0.769473731517792,
-   "nflverseWpa": 0.175825614727378,
    "lowConfidence": false
   },
   {
@@ -563,7 +277,7 @@
    "away": "IND",
    "date": "2026-10-25",
    "situation": {
-    "clock": 282,
+    "clock": 306,
     "running": true,
     "down": 4,
     "toGo": 2,
@@ -575,42 +289,42 @@
    "snapClock": 267,
    "description": "(4:27) 3-S.Shrader 48 yard field goal is No Good, Wide Right, Center-46-L.Rhodes, Holder-8-R.Sanchez.",
    "call": "fg",
-   "wpCall": 0.363,
+   "wpCall": 0.3443333333333333,
    "best": "run",
-   "wpBest": 0.42766666666666664,
-   "cost": 0.06466666666666665,
+   "wpBest": 0.4026666666666667,
+   "cost": 0.05833333333333335,
    "values": [
     {
      "call": "run",
-     "wp": 0.42766666666666664
-    },
-    {
-     "call": "pass-play-action",
-     "wp": 0.405
-    },
-    {
-     "call": "pass-middle",
-     "wp": 0.403
-    },
-    {
-     "call": "pass-screen",
-     "wp": 0.39966666666666667
+     "wp": 0.4026666666666667
     },
     {
      "call": "timeout",
-     "wp": 0.3983333333333333
+     "wp": 0.3903333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.389
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.377
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.37233333333333335
     },
     {
      "call": "pass-sideline",
-     "wp": 0.3863333333333333
+     "wp": 0.368
     },
     {
      "call": "fg",
-     "wp": 0.363
+     "wp": 0.3443333333333333
     },
     {
      "call": "pass-deep",
-     "wp": 0.348
+     "wp": 0.33066666666666666
     }
    ],
    "reason": {
@@ -634,7 +348,7 @@
    },
    "detail": {
     "their": {
-     "wp": 0.358,
+     "wp": 0.3495,
      "drive": [
       {
        "result": "Field goal",
@@ -647,13 +361,13 @@
      ],
      "theyGetBall": 1,
      "clockWhenTheyGetBall": 258.968,
-     "theyScore": 0.3865,
+     "theyScore": 0.319,
      "keep": 0,
      "theirStart": 37,
-     "backAgain": 0.9395,
-     "clockBackAgain": 157.68898941517355,
-     "theyFieldGoal": 0.2595,
-     "theyTouchdown": 0.127,
+     "backAgain": 0.8655,
+     "clockBackAgain": 152.47820784389248,
+     "theyFieldGoal": 0.1545,
+     "theyTouchdown": 0.1645,
      "handedOverNow": 0.242,
      "nowClock": 262,
      "nowStart": 37,
@@ -664,70 +378,70 @@
        "clock": 208.39137134052388
       },
       {
-       "share": 0.234,
+       "share": 0.188,
        "back": 1,
-       "clock": 165.67094017094018
+       "clock": 165.22074468085106
       },
       {
-       "share": 0.1605,
-       "back": 0.9532710280373832,
-       "clock": 139.48366013071896
+       "share": 0.1285,
+       "back": 0.9494163424124513,
+       "clock": 129.09016393442624
       },
       {
-       "share": 0.281,
-       "back": 0.8113879003558719,
-       "clock": 89.55177875243663
+       "share": 0.359,
+       "back": 0.6434540389972145,
+       "clock": 75.91510341510339
       }
      ]
     },
     "best": {
-     "wp": 0.42925,
+     "wp": 0.4035,
      "drive": [
       {
        "result": "Turnover on downs",
-       "share": 0.3605
-      },
-      {
-       "result": "Field goal",
-       "share": 0.358
+       "share": 0.421
       },
       {
        "result": "Touchdown",
-       "share": 0.2395
+       "share": 0.3015
+      },
+      {
+       "result": "Field goal",
+       "share": 0.2225
       }
      ],
-     "theyGetBall": 0.915,
-     "clockWhenTheyGetBall": 145.07821797207035,
-     "theyScore": 0.174,
+     "theyGetBall": 0.9665,
+     "clockWhenTheyGetBall": 161.1608035868253,
+     "theyScore": 0.1535,
      "keep": 0.6315,
-     "theirStart": 29.60549313358302,
-     "backAgain": 0.6605,
-     "clockBackAgain": 107.15194717806375,
-     "theyFieldGoal": 0.0985,
-     "theyTouchdown": 0.0755,
+     "theirStart": 27.565858798735512,
+     "backAgain": 0.6845,
+     "clockBackAgain": 102.91640288937587,
+     "theyFieldGoal": 0.052,
+     "theyTouchdown": 0.1015,
      "handedOverNow": 0.3645,
-     "nowClock": 238.98902606310014,
+     "nowClock": 262.98902606310014,
      "nowStart": 30.26474622770919,
      "byFirstDowns": [
       {
-       "share": 0.40710382513661203,
-       "back": 0.7530201342281879,
-       "clock": 152.87413349178055
+       "share": 0.40196585618210035,
+       "back": 0.8005148005148005,
+       "clock": 141.15621650589495
       },
       {
-       "share": 0.15027322404371585,
-       "back": 0.8654545454545455,
-       "clock": 125.59967320261437
+       "share": 0.1603724780134506,
+       "back": 0.8258064516129032,
+       "clock": 114.63671875
       },
       {
-       "share": 0.16065573770491803,
-       "back": 0.7210884353741497,
-       "clock": 63.8569182389937
+       "share": 0.13657527159855148,
+       "back": 0.75,
+       "clock": 59.645903479236814
       },
       {
-       "share": 0.2819672131147541,
-       "back": 0.6007751937984496,
-       "clock": 39.85465949820788
+       "share": 0.30108639420589756,
+       "back": 0.5034364261168385,
+       "clock": 40.73890784982935
       }
      ]
     }
@@ -739,6 +453,92 @@
    },
    "nflverseWp": 0.366786807775497,
    "nflverseWpa": -0.175609558820724,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_07_IND_MIN-3709",
+   "gameId": "2026_07_IND_MIN",
+   "offense": "IND",
+   "defense": "MIN",
+   "home": "MIN",
+   "away": "IND",
+   "date": "2026-10-25",
+   "situation": {
+    "clock": 93,
+    "running": true,
+    "down": 1,
+    "toGo": 10,
+    "ytg": 56,
+    "margin": -6,
+    "timeouts": 1,
+    "oppTimeouts": 3
+   },
+   "snapClock": 75,
+   "description": "(1:15) (No Huddle, Shotgun) 17-D.Jones pass short right intended for 86-W.Mallory INTERCEPTED by 22-H.Smith at MIN 44. 22-H.Smith to IND 41 for 15 yards (10-K.Allen).",
+   "call": "pass-sideline",
+   "wpCall": 0.251,
+   "best": "pass-middle",
+   "wpBest": 0.251,
+   "cost": 0,
+   "values": [
+    {
+     "call": "timeout",
+     "wp": 0.25266666666666665
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.251
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.24766666666666667
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.23866666666666667
+    },
+    {
+     "call": "run",
+     "wp": 0.23466666666666666
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.23266666666666666
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.22933333333333333
+    },
+    {
+     "call": "spike",
+     "wp": 0.216
+    }
+   ],
+   "reason": {
+    "text": "They're ahead late, so they're playing prevent: deep and soft. Throws over the middle complete about 65% of the time against it.",
+    "section": "prevent-defense"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Indianapolis threw an interception with 1:15 left.",
+     "Minnesota got the ball at the Indianapolis 41 with 1:08 left and knelt to run out the clock.",
+     "Minnesota won 16–10."
+    ],
+    "final": {
+     "home": 16,
+     "away": 10,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 10,
+    "defense": 16
+   },
+   "nflverseWp": 0.184347540140152,
+   "nflverseWpa": -0.171215444803238,
    "lowConfidence": false
   }
  ]

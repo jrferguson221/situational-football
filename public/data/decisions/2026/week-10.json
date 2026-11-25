@@ -1,0 +1,457 @@
+{
+ "season": 2026,
+ "week": 10,
+ "generatedAt": "2026-11-25T18:03:50.017Z",
+ "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
+ "games": 14,
+ "evaluated": 106,
+ "agreement": {
+  "plays": 106,
+  "meanAbsDiff": 0.04907235623610281,
+  "within10": 0.8773584905660378
+ },
+ "worst": [],
+ "notable": [
+  {
+   "id": "2026_10_WAS_NYG-4259",
+   "gameId": "2026_10_WAS_NYG",
+   "offense": "WAS",
+   "defense": "NYG",
+   "home": "NYG",
+   "away": "WAS",
+   "date": "2026-11-12",
+   "situation": {
+    "clock": 83,
+    "running": true,
+    "down": 3,
+    "toGo": 4,
+    "ytg": 32,
+    "margin": -4,
+    "timeouts": 1,
+    "oppTimeouts": 3
+   },
+   "snapClock": 65,
+   "description": "(1:05) (No Huddle, Shotgun) 5-J.Daniels pass short middle to 3-S.Diggs for 32 yards, TOUCHDOWN.",
+   "call": "pass-middle",
+   "wpCall": 0.36,
+   "best": "pass-middle",
+   "wpBest": 0.3566666666666667,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-play-action",
+     "wp": 0.36
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.3566666666666667
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.348
+    },
+    {
+     "call": "timeout",
+     "wp": 0.347
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.33566666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.3333333333333333
+    },
+    {
+     "call": "run",
+     "wp": 0.327
+    },
+    {
+     "call": "spike",
+     "wp": 0.25666666666666665
+    },
+    {
+     "call": "fg",
+     "wp": 0.024666666666666667
+    }
+   ],
+   "reason": {
+    "text": "A pass over the middle is the best mix of yards and safety, and the clock isn't the main problem yet.",
+    "section": "play-model"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Washington got 1 first down and scored a touchdown with 1:05 left to lead 24–21.",
+     "The Giants got the ball at the Giants 31 with 0:57 left, got 1 first down and threw an interception with 0:34 left.",
+     "Washington got the ball at the Washington 11 with 0:25 left, got 1 first down and knelt to run out the clock, while the Giants used a timeout.",
+     "Washington won 24–21."
+    ],
+    "final": {
+     "home": 21,
+     "away": 24,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 17,
+    "defense": 21
+   },
+   "nflverseWp": 0.33017310500145,
+   "nflverseWpa": 0.319347774347067,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_10_CAR_NO-4430",
+   "gameId": "2026_10_CAR_NO",
+   "offense": "CAR",
+   "defense": "NO",
+   "home": "NO",
+   "away": "CAR",
+   "date": "2026-11-15",
+   "situation": {
+    "clock": 2,
+    "running": false,
+    "down": 2,
+    "toGo": 10,
+    "ytg": 36,
+    "margin": 0,
+    "timeouts": 0,
+    "oppTimeouts": 0
+   },
+   "snapClock": 2,
+   "description": "(:02) 10-R.Fitzgerald 54 yard field goal is GOOD, Center-44-J.Jansen, Holder-6-S.Martin.",
+   "call": "fg",
+   "wpCall": 0.8563333333333333,
+   "best": "fg",
+   "wpBest": 0.8563333333333333,
+   "cost": 0,
+   "values": [
+    {
+     "call": "fg",
+     "wp": 0.8563333333333333
+    },
+    {
+     "call": "spike",
+     "wp": 0.8563333333333333
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.5313333333333333
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.51
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.505
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.5036666666666667
+    },
+    {
+     "call": "run",
+     "wp": 0.5033333333333333
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.5023333333333333
+    },
+    {
+     "call": "kneel",
+     "wp": 0.5
+    }
+   ],
+   "reason": {
+    "text": "A 54-yard try is good about 70% of the time, and it wins it.",
+    "section": "field-goal-endgame"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Carolina kicked a 54-yard field goal with 0:02 left to lead 20–17.",
+     "Carolina won 20–17."
+    ],
+    "final": {
+     "home": 17,
+     "away": 20,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 17,
+    "defense": 17
+   },
+   "nflverseWp": 0.709812641143799,
+   "nflverseWpa": 0.290187358856201,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_10_LAC_BAL-3978",
+   "gameId": "2026_10_LAC_BAL",
+   "offense": "BAL",
+   "defense": "LAC",
+   "home": "BAL",
+   "away": "LAC",
+   "date": "2026-11-16",
+   "situation": {
+    "clock": 131,
+    "running": false,
+    "down": 2,
+    "toGo": 10,
+    "ytg": 61,
+    "margin": -3,
+    "timeouts": 2,
+    "oppTimeouts": 3
+   },
+   "snapClock": 131,
+   "description": "(2:11) 11-J.Brissett pass short left to 4-Z.Flowers to LAC 46 for 15 yards (4-T.Still). FUMBLES (4-T.Still), RECOVERED by LAC-2-E.Molden at LAC 46.",
+   "call": "pass-play-action",
+   "wpCall": 0.35233333333333333,
+   "best": "pass-middle",
+   "wpBest": 0.3476666666666667,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-play-action",
+     "wp": 0.35233333333333333
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.3476666666666667
+    },
+    {
+     "call": "run",
+     "wp": 0.3463333333333333
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.334
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.3333333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.33166666666666667
+    },
+    {
+     "call": "spike",
+     "wp": 0.2856666666666667
+    }
+   ],
+   "reason": {
+    "text": "They're ahead late, so they're playing prevent: deep and soft. Throws over the middle complete about 65% of the time against it.",
+    "section": "prevent-defense"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Baltimore lost a fumble with 2:11 left.",
+     "The Chargers got the ball at the Chargers 46 with 2:03 left, reached the Baltimore 36 and punted 39 yards to the Baltimore 20 with 0:18 left.",
+     "Baltimore got 1 first down and ran out of time, while the Chargers used a timeout.",
+     "The Chargers won 23–20."
+    ],
+    "final": {
+     "home": 20,
+     "away": 23,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 20,
+    "defense": 23
+   },
+   "nflverseWp": 0.356949716806412,
+   "nflverseWpa": -0.259404689073563,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_10_HOU_CLE-4214",
+   "gameId": "2026_10_HOU_CLE",
+   "offense": "CLE",
+   "defense": "HOU",
+   "home": "CLE",
+   "away": "HOU",
+   "date": "2026-11-15",
+   "situation": {
+    "clock": 71,
+    "running": false,
+    "down": 1,
+    "toGo": 10,
+    "ytg": 35,
+    "margin": -4,
+    "timeouts": 2,
+    "oppTimeouts": 3
+   },
+   "snapClock": 71,
+   "description": "(1:11) (Shotgun) 4-D.Watson pass deep middle to 44-H.Fannin to HOU 5 for 30 yards (35-J.Hansen; 29-M.Stewart).",
+   "call": "pass-deep",
+   "wpCall": 0.42533333333333334,
+   "best": "pass-middle",
+   "wpBest": 0.4236666666666667,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-play-action",
+     "wp": 0.42533333333333334
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.4236666666666667
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.41733333333333333
+    },
+    {
+     "call": "run",
+     "wp": 0.4043333333333333
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.4026666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.4013333333333333
+    },
+    {
+     "call": "spike",
+     "wp": 0.36433333333333334
+    },
+    {
+     "call": "fg",
+     "wp": 0.04833333333333333
+    }
+   ],
+   "reason": {
+    "text": "They're ahead late, so they're playing prevent: deep and soft. Throws over the middle complete about 65% of the time against it.",
+    "section": "prevent-defense"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Cleveland got 2 first downs, reached the Houston 5, then scored a touchdown with 0:56 left to lead 27–24.",
+     "Houston got the ball at the Houston 15 with 0:53 left, got 1 first down and turned it over on downs with 0:10 left.",
+     "Cleveland got the ball at the Houston 18 with 0:01 left and knelt to run out the clock.",
+     "Cleveland won 27–24."
+    ],
+    "final": {
+     "home": 27,
+     "away": 24,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 20,
+    "defense": 24
+   },
+   "nflverseWp": 0.408319771289825,
+   "nflverseWpa": 0.253554403781891,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_10_CAR_NO-3917",
+   "gameId": "2026_10_CAR_NO",
+   "offense": "CAR",
+   "defense": "NO",
+   "home": "NO",
+   "away": "CAR",
+   "date": "2026-11-15",
+   "situation": {
+    "clock": 182,
+    "running": true,
+    "down": 2,
+    "toGo": 6,
+    "ytg": 35,
+    "margin": -4,
+    "timeouts": 1,
+    "oppTimeouts": 3
+   },
+   "snapClock": 143,
+   "description": "(2:23) (Shotgun) 9-B.Young pass short right to 30-C.Hubbard to NO 1 for 34 yards (1-K.McKinstry; 96-C.Granderson).",
+   "call": "pass-screen",
+   "wpCall": 0.385,
+   "best": "pass-middle",
+   "wpBest": 0.385,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.385
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.379
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.37266666666666665
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.37133333333333335
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.37
+    },
+    {
+     "call": "timeout",
+     "wp": 0.36566666666666664
+    },
+    {
+     "call": "run",
+     "wp": 0.36466666666666664
+    },
+    {
+     "call": "spike",
+     "wp": 0.31466666666666665
+    },
+    {
+     "call": "fg",
+     "wp": 0.11666666666666667
+    }
+   ],
+   "reason": {
+    "text": "They're ahead late, so they're playing prevent: deep and soft. Throws over the middle complete about 65% of the time against it.",
+    "section": "prevent-defense"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Carolina got 2 first downs, reached the New Orleans 1, then scored a touchdown with 1:51 left to lead 17–14.",
+     "New Orleans got the ball at the New Orleans 22 with 1:49 left, got 2 first downs, reached the Carolina 37, then kicked a 55-yard field goal with 0:45 left to tie it at 17.",
+     "Carolina got the ball at the Carolina 34 with 0:41 left, reached the New Orleans 36 and kicked a 54-yard field goal with 0:02 left to lead 20–17.",
+     "Carolina won 20–17."
+    ],
+    "final": {
+     "home": 17,
+     "away": 20,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 10,
+    "defense": 14
+   },
+   "nflverseWp": 0.358995705842972,
+   "nflverseWpa": 0.246311575174332,
+   "lowConfidence": false
+  }
+ ]
+}

@@ -1,14 +1,14 @@
 {
  "season": 2026,
  "week": 5,
- "generatedAt": "2026-11-10T01:10:51.447Z",
+ "generatedAt": "2026-11-25T18:03:50.017Z",
  "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
  "games": 15,
  "evaluated": 139,
  "agreement": {
   "plays": 139,
-  "meanAbsDiff": 0.056790137249074106,
-  "within10": 0.8345323741007195
+  "meanAbsDiff": 0.061786679070201696,
+  "within10": 0.8129496402877698
  },
  "worst": [
   {
@@ -32,50 +32,46 @@
    "snapClock": 106,
    "description": "(1:46) 9-L.Cooke punts 41 yards to PHI 28, Center-52-D.Hamilton. 85-B.Covey to PHI 38 for 10 yards (35-J.Mcleod).",
    "call": "punt",
-   "wpCall": 0.5246666666666666,
+   "wpCall": 0.536,
    "best": "run",
-   "wpBest": 0.7066666666666667,
-   "cost": 0.18200000000000005,
+   "wpBest": 0.713,
+   "cost": 0.17699999999999994,
    "values": [
     {
      "call": "run",
-     "wp": 0.7066666666666667
+     "wp": 0.713
     },
     {
      "call": "pass-middle",
-     "wp": 0.656
+     "wp": 0.6493333333333333
     },
     {
      "call": "pass-sideline",
-     "wp": 0.6306666666666667
+     "wp": 0.6206666666666667
     },
     {
      "call": "pass-play-action",
-     "wp": 0.6146666666666667
+     "wp": 0.6006666666666667
     },
     {
      "call": "pass-screen",
-     "wp": 0.5863333333333334
+     "wp": 0.5776666666666667
     },
     {
      "call": "punt",
-     "wp": 0.5246666666666666
+     "wp": 0.536
     },
     {
      "call": "pass-deep",
-     "wp": 0.45466666666666666
-    },
-    {
-     "call": "kneel",
-     "wp": 0.21966666666666668
+     "wp": 0.43
     }
    ],
    "reason": {
-    "text": "A run keeps the clock moving and rarely turns the ball over.",
-    "section": "running-out-the-clock"
+    "text": "Going for it on 4th & 2: a first down lets you keep the ball and the clock. A punt gives them 1:46 and 1 timeout to drive for the field goal they need, which is nearly as bad as failing here. A run is the surest way to get 2 yards.",
+    "section": "fourth-down"
    },
    "against": {
-    "text": "Punting gives the ball back when you still had a good chance to keep it.",
+    "text": "Punting gives them the ball back with 1:46 left and 1 timeout: time to drive for the field goal they need.",
     "section": "fourth-down"
    },
    "aftermath": {
@@ -93,7 +89,7 @@
    },
    "detail": {
     "their": {
-     "wp": 0.5145,
+     "wp": 0.5225,
      "drive": [
       {
        "result": "Punt",
@@ -102,13 +98,13 @@
      ],
      "theyGetBall": 1,
      "clockWhenTheyGetBall": 99,
-     "theyScore": 0.514,
+     "theyScore": 0.4935,
      "keep": 0,
      "theirStart": 25,
-     "backAgain": 0.889,
-     "clockBackAgain": 33.81002374703162,
-     "theyFieldGoal": 0.4305,
-     "theyTouchdown": 0.0835,
+     "backAgain": 0.586,
+     "clockBackAgain": 43.83641448615852,
+     "theyFieldGoal": 0.432,
+     "theyTouchdown": 0.0615,
      "handedOverNow": 1,
      "nowClock": 99,
      "nowStart": 25,
@@ -116,27 +112,27 @@
       {
        "share": 0.1865,
        "back": 1,
-       "clock": 72.4343163538874
+       "clock": 74.12332439678285
       },
       {
-       "share": 0.1025,
-       "back": 0.9707317073170731,
-       "clock": 41.72361809045226
+       "share": 0.1675,
+       "back": 0.9641791044776119,
+       "clock": 41.42414860681114
       },
       {
-       "share": 0.2135,
-       "back": 0.8548009367681498,
-       "clock": 31.67853881278539
+       "share": 0.2665,
+       "back": 0.6153846153846154,
+       "clock": 22.430555555555557
       },
       {
-       "share": 0.4975,
-       "back": 0.8452261306532663,
-       "clock": 15.731932884132645
+       "share": 0.3795,
+       "back": 0.19499341238471674,
+       "clock": 20.209834834834837
       }
      ]
     },
     "best": {
-     "wp": 0.7075,
+     "wp": 0.71325,
      "drive": [
       {
        "result": "Ran out the clock",
@@ -144,39 +140,39 @@
       },
       {
        "result": "Turnover on downs",
-       "share": 0.3605
+       "share": 0.361
       }
      ],
      "theyGetBall": 0.3845,
-     "clockWhenTheyGetBall": 97.35370611183355,
-     "theyScore": 0.338,
+     "clockWhenTheyGetBall": 97.35630689206762,
+     "theyScore": 0.3125,
      "keep": 0.6355,
-     "theirStart": 66.63849154746424,
-     "backAgain": 0.2535,
-     "clockBackAgain": 56.733673022134575,
-     "theyFieldGoal": 0.2325,
-     "theyTouchdown": 0.1055,
+     "theirStart": 66.6853055916775,
+     "backAgain": 0.2005,
+     "clockBackAgain": 40.06774729842064,
+     "theyFieldGoal": 0.2055,
+     "theyTouchdown": 0.107,
      "handedOverNow": 0.3645,
      "nowClock": 101.98902606310014,
      "nowStart": 69.2647462277092,
      "byFirstDowns": [
       {
-       "share": 0.3068920676202861,
-       "back": 0.9067796610169492,
-       "clock": 80.8177570093458
+       "share": 0.19635890767230169,
+       "back": 0.8543046357615894,
+       "clock": 58.06976744186046
       },
       {
-       "share": 0.3823146944083225,
-       "back": 0.6122448979591837,
-       "clock": 46.34537037037037
+       "share": 0.44993498049414826,
+       "back": 0.5086705202312138,
+       "clock": 36.60227272727272
       },
       {
-       "share": 0.22756827048114434,
-       "back": 0.6457142857142857,
-       "clock": 27.670845624385443
+       "share": 0.23667100130039012,
+       "back": 0.5274725274725275,
+       "clock": 22.23090277777777
       },
       {
-       "share": 0.08322496749024708,
+       "share": 0.11703511053315994,
        "back": 0,
        "clock": null
       }
@@ -213,42 +209,38 @@
    "snapClock": 120,
    "description": "(2:00) 18-E.Pineiro 44 yard field goal is GOOD, Center-46-J.Weeks, Holder-15-C.Waitman.",
    "call": "fg",
-   "wpCall": 0.6136666666666667,
+   "wpCall": 0.612,
    "best": "run",
-   "wpBest": 0.717,
-   "cost": 0.10333333333333328,
+   "wpBest": 0.7056666666666667,
+   "cost": 0.09366666666666668,
    "values": [
     {
      "call": "run",
-     "wp": 0.717
+     "wp": 0.7056666666666667
     },
     {
      "call": "pass-screen",
-     "wp": 0.667
+     "wp": 0.6576666666666666
     },
     {
      "call": "pass-middle",
-     "wp": 0.6523333333333333
+     "wp": 0.6436666666666667
     },
     {
      "call": "pass-play-action",
-     "wp": 0.6426666666666667
-    },
-    {
-     "call": "pass-sideline",
-     "wp": 0.6213333333333333
+     "wp": 0.6306666666666667
     },
     {
      "call": "fg",
-     "wp": 0.6136666666666667
+     "wp": 0.612
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.6096666666666667
     },
     {
      "call": "pass-deep",
-     "wp": 0.5236666666666666
-    },
-    {
-     "call": "kneel",
-     "wp": 0.399
+     "wp": 0.5096666666666667
     }
    ],
    "reason": {
@@ -271,7 +263,7 @@
    },
    "detail": {
     "their": {
-     "wp": 0.60725,
+     "wp": 0.60425,
      "drive": [
       {
        "result": "Field goal",
@@ -284,13 +276,13 @@
      ],
      "theyGetBall": 1,
      "clockWhenTheyGetBall": 111.724,
-     "theyScore": 0.57,
+     "theyScore": 0.554,
      "keep": 0,
      "theirStart": 32,
-     "backAgain": 0.752,
-     "clockBackAgain": 50.09895833333333,
-     "theyFieldGoal": 0.464,
-     "theyTouchdown": 0.106,
+     "backAgain": 0.595,
+     "clockBackAgain": 48.80933706816063,
+     "theyFieldGoal": 0.443,
+     "theyTouchdown": 0.111,
      "handedOverNow": 0.181,
      "nowClock": 115,
      "nowStart": 32,
@@ -298,73 +290,73 @@
       {
        "share": 0.204,
        "back": 1,
-       "clock": 86.61519607843137
+       "clock": 82.81617647058823
       },
       {
-       "share": 0.072,
-       "back": 0.8125,
-       "clock": 63.652421652421644
+       "share": 0.1835,
+       "back": 0.888283378746594,
+       "clock": 49.22801635991821
       },
       {
-       "share": 0.187,
-       "back": 0.8529411764705882,
-       "clock": 60.403866248693845
+       "share": 0.214,
+       "back": 0.514018691588785,
+       "clock": 24.14873737373736
       },
       {
-       "share": 0.537,
-       "back": 0.6145251396648045,
-       "clock": 20.14191919191919
+       "share": 0.3985,
+       "back": 0.2961104140526976,
+       "clock": 12.428201506591343
       }
      ]
     },
     "best": {
-     "wp": 0.714,
+     "wp": 0.7065,
      "drive": [
       {
-       "result": "Field goal",
-       "share": 0.382
+       "result": "Turnover on downs",
+       "share": 0.4075
       },
       {
-       "result": "Turnover on downs",
-       "share": 0.3605
+       "result": "Field goal",
+       "share": 0.3185
       },
       {
        "result": "Touchdown",
-       "share": 0.2295
+       "share": 0.25
       }
      ],
-     "theyGetBall": 0.867,
-     "clockWhenTheyGetBall": 81.87854030501092,
-     "theyScore": 0.2505,
+     "theyGetBall": 0.8245,
+     "clockWhenTheyGetBall": 74.05373627114055,
+     "theyScore": 0.2165,
      "keep": 0.6295,
-     "theirStart": 24.912371134020617,
-     "backAgain": 0.5965,
-     "clockBackAgain": 44.17467635279872,
-     "theyFieldGoal": 0.1915,
-     "theyTouchdown": 0.059,
+     "theirStart": 23.77030162412993,
+     "backAgain": 0.476,
+     "clockBackAgain": 42.95278944911297,
+     "theyFieldGoal": 0.1545,
+     "theyTouchdown": 0.062,
      "handedOverNow": 0.3645,
      "nowClock": 115.98902606310014,
      "nowStart": 25.26474622770919,
      "byFirstDowns": [
       {
-       "share": 0.3027681660899654,
-       "back": 0.8152380952380952,
-       "clock": 63.7570093457944
+       "share": 0.3699211643420255,
+       "back": 0.7327868852459016,
+       "clock": 54.85520755654982
       },
       {
-       "share": 0.19896193771626297,
-       "back": 0.5449275362318841,
-       "clock": 27.350472813238774
+       "share": 0.2425712553062462,
+       "back": 0.6025,
+       "clock": 39.43199631166437
       },
       {
-       "share": 0.2635524798154556,
-       "back": 0.6455142231947484,
-       "clock": 43.497175141242934
+       "share": 0.18314129775621588,
+       "back": 0.48013245033112584,
+       "clock": 29.388505747126434
       },
       {
-       "share": 0.23471741637831603,
-       "back": 0.6928746928746928,
-       "clock": 26.378841607565015
+       "share": 0.20436628259551243,
+       "back": 0.35311572700296734,
+       "clock": 21.90196078431373
       }
      ]
     }
@@ -375,199 +367,7 @@
     "defense": 29
    },
    "nflverseWp": 0.581214010715485,
-   "nflverseWpa": 0.0732331275939941,
-   "lowConfidence": false
-  },
-  {
-   "id": "2026_05_CLE_NYJ-4164",
-   "gameId": "2026_05_CLE_NYJ",
-   "offense": "NYJ",
-   "defense": "CLE",
-   "home": "NYJ",
-   "away": "CLE",
-   "date": "2026-10-11",
-   "situation": {
-    "clock": 187,
-    "running": false,
-    "down": 3,
-    "toGo": 9,
-    "ytg": 22,
-    "margin": -2,
-    "timeouts": 3,
-    "oppTimeouts": 2
-   },
-   "snapClock": 187,
-   "description": "(3:07) (Shotgun) 0-B.Allen left tackle for 22 yards, TOUCHDOWN.",
-   "call": "run",
-   "wpCall": 0.48433333333333334,
-   "best": "pass-play-action",
-   "wpBest": 0.556,
-   "cost": 0.07166666666666671,
-   "values": [
-    {
-     "call": "pass-play-action",
-     "wp": 0.556
-    },
-    {
-     "call": "pass-sideline",
-     "wp": 0.541
-    },
-    {
-     "call": "pass-middle",
-     "wp": 0.539
-    },
-    {
-     "call": "pass-screen",
-     "wp": 0.5316666666666666
-    },
-    {
-     "call": "pass-deep",
-     "wp": 0.5166666666666667
-    },
-    {
-     "call": "run",
-     "wp": 0.48433333333333334
-    },
-    {
-     "call": "fg",
-     "wp": 0.4533333333333333
-    },
-    {
-     "call": "spike",
-     "wp": 0.44433333333333336
-    }
-   ],
-   "reason": {
-    "text": "A run fake pulls the linebackers up and opens the middle of the field: play-action completes about 59% of the time here, for 3+ yards.",
-    "section": "prevent-defense"
-   },
-   "against": null,
-   "aftermath": {
-    "story": [
-     "The Jets got 1 first down and scored a touchdown with 3:07 left to lead 17–12.",
-     "Cleveland got the ball at the Cleveland 35 with 3:01 left and punted 39 yards to the Jets 24 with 2:13 left.",
-     "The Jets punted 50 yards to the Cleveland 20 with 1:48 left.",
-     "Cleveland lost a fumble with 0:57 left.",
-     "The Jets got the ball at the Cleveland 17 with 0:44 left, reached the Cleveland 17 and knelt to run out the clock.",
-     "The Jets won 17–12."
-    ],
-    "final": {
-     "home": 17,
-     "away": 12,
-     "overtime": false
-    }
-   },
-   "detail": {
-    "their": {
-     "wp": 0.49,
-     "drive": [
-      {
-       "result": "Field goal",
-       "share": 0.821
-      },
-      {
-       "result": "Touchdown",
-       "share": 0.0995
-      },
-      {
-       "result": "Missed field goal",
-       "share": 0.074
-      }
-     ],
-     "theyGetBall": 1,
-     "clockWhenTheyGetBall": 168.4725,
-     "theyScore": 0.5595,
-     "keep": 0.974,
-     "theirStart": 25.77987421383648,
-     "backAgain": 0.8875,
-     "clockBackAgain": 80.62524256651015,
-     "theyFieldGoal": 0.3455,
-     "theyTouchdown": 0.214,
-     "handedOverNow": 0.004,
-     "nowClock": 182,
-     "nowStart": 21,
-     "byFirstDowns": [
-      {
-       "share": 0.1805,
-       "back": 0.9944598337950139,
-       "clock": 132.4623955431755
-      },
-      {
-       "share": 0.169,
-       "back": 0.9911242603550295,
-       "clock": 95.67462686567164
-      },
-      {
-       "share": 0.191,
-       "back": 0.8691099476439791,
-       "clock": 81.9262048192771
-      },
-      {
-       "share": 0.4595,
-       "back": 0.8150163220892275,
-       "clock": 48.47170301142263
-      }
-     ]
-    },
-    "best": {
-     "wp": 0.55375,
-     "drive": [
-      {
-       "result": "Field goal",
-       "share": 0.671
-      },
-      {
-       "result": "Touchdown",
-       "share": 0.234
-      },
-      {
-       "result": "Missed field goal",
-       "share": 0.067
-      }
-     ],
-     "theyGetBall": 1,
-     "clockWhenTheyGetBall": 164.801,
-     "theyScore": 0.475,
-     "keep": 0.875,
-     "theirStart": 24.86315789473684,
-     "backAgain": 0.8885,
-     "clockBackAgain": 80.62275683111363,
-     "theyFieldGoal": 0.2725,
-     "theyTouchdown": 0.2025,
-     "handedOverNow": 0.025,
-     "nowClock": 180.9,
-     "nowStart": 13.42,
-     "byFirstDowns": [
-      {
-       "share": 0.208,
-       "back": 0.9975961538461539,
-       "clock": 126.42650602409638
-      },
-      {
-       "share": 0.1705,
-       "back": 0.9824046920821115,
-       "clock": 92.28955223880597
-      },
-      {
-       "share": 0.184,
-       "back": 0.8722826086956522,
-       "clock": 75.69470404984423
-      },
-      {
-       "share": 0.4375,
-       "back": 0.8068571428571428,
-       "clock": 50.40317123072083
-      }
-     ]
-    }
-   },
-   "playClockLeft": null,
-   "score": {
-    "offense": 10,
-    "defense": 12
-   },
-   "nflverseWp": 0.59231436252594,
-   "nflverseWpa": 0.199407017971755,
+   "nflverseWpa": 0.0460524260997772,
    "lowConfidence": false
   }
  ],
@@ -678,38 +478,38 @@
    "snapClock": 206,
    "description": "(3:26) (Shotgun) 16-T.Lawrence pass deep right to 11-P.Washington for 27 yards, TOUCHDOWN.",
    "call": "pass-deep",
-   "wpCall": 0.28933333333333333,
+   "wpCall": 0.31933333333333336,
    "best": "pass-middle",
-   "wpBest": 0.28933333333333333,
+   "wpBest": 0.31933333333333336,
    "cost": 0,
    "values": [
     {
      "call": "pass-middle",
-     "wp": 0.28933333333333333
+     "wp": 0.31933333333333336
     },
     {
      "call": "pass-play-action",
-     "wp": 0.2803333333333333
+     "wp": 0.308
     },
     {
      "call": "pass-sideline",
-     "wp": 0.26033333333333336
+     "wp": 0.29533333333333334
     },
     {
      "call": "pass-deep",
-     "wp": 0.254
+     "wp": 0.2773333333333333
     },
     {
      "call": "pass-screen",
-     "wp": 0.22733333333333333
+     "wp": 0.26033333333333336
     },
     {
      "call": "fg",
-     "wp": 0.218
+     "wp": 0.23333333333333334
     },
     {
      "call": "run",
-     "wp": 0.215
+     "wp": 0.23333333333333334
     }
    ],
    "reason": {
@@ -739,7 +539,7 @@
     "defense": 14
    },
    "nflverseWp": 0.31495675444603,
-   "nflverseWpa": 0.372117656269084,
+   "nflverseWpa": 0.367858581159711,
    "lowConfidence": false
   },
   {
@@ -763,50 +563,50 @@
    "snapClock": 260,
    "description": "(4:20) 7-G.Smith sacked at CLE 48 for -9 yards (49-C.Schwesinger). FUMBLES (49-C.Schwesinger) [49-C.Schwesinger], RECOVERED by CLE-98-A.Huntington at NYJ 48. 98-A.Huntington to NYJ 43 for 5 yards (66-J.Tippmann; 70-A.Membou).",
    "call": "pass-play-action",
-   "wpCall": 0.599,
-   "best": "pass-screen",
-   "wpBest": 0.599,
-   "cost": 0,
+   "wpCall": 0.6486666666666666,
+   "best": "run",
+   "wpBest": 0.6566666666666666,
+   "cost": 0.008000000000000007,
    "values": [
     {
-     "call": "pass-screen",
-     "wp": 0.599
+     "call": "run",
+     "wp": 0.6566666666666666
     },
     {
-     "call": "pass-play-action",
-     "wp": 0.5886666666666667
+     "call": "pass-screen",
+     "wp": 0.6486666666666666
     },
     {
      "call": "pass-middle",
-     "wp": 0.5856666666666667
+     "wp": 0.6346666666666667
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.6263333333333333
     },
     {
      "call": "pass-sideline",
-     "wp": 0.5786666666666667
-    },
-    {
-     "call": "run",
-     "wp": 0.5743333333333334
-    },
-    {
-     "call": "pass-deep",
-     "wp": 0.573
+     "wp": 0.626
     },
     {
      "call": "timeout",
-     "wp": 0.5566666666666666
+     "wp": 0.616
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.5766666666666667
     },
     {
      "call": "spike",
-     "wp": 0.5196666666666667
+     "wp": 0.5526666666666666
     },
     {
      "call": "fg",
-     "wp": 0.43066666666666664
+     "wp": 0.36633333333333334
     }
    ],
    "reason": {
-    "text": "A screen is the safest throw: it completes about 84% of the time and is almost never sacked or picked off, for steady yards.",
+    "text": "A run gains steady yards with little risk, and you have time to spare.",
     "section": "play-model"
    },
    "against": null,
@@ -827,7 +627,118 @@
      "overtime": false
     }
    },
-   "detail": null,
+   "detail": {
+    "their": {
+     "wp": 0.645,
+     "drive": [
+      {
+       "result": "Touchdown",
+       "share": 0.4175
+      },
+      {
+       "result": "Field goal",
+       "share": 0.3665
+      },
+      {
+       "result": "Turnover on downs",
+       "share": 0.1285
+      },
+      {
+       "result": "Missed field goal",
+       "share": 0.0365
+      }
+     ],
+     "theyGetBall": 0.9035,
+     "clockWhenTheyGetBall": 130.5800590296993,
+     "theyScore": 0.235,
+     "keep": 0.9845,
+     "theirStart": 27.948837209302326,
+     "backAgain": 0.602,
+     "clockBackAgain": 71.46156330749358,
+     "theyFieldGoal": 0.099,
+     "theyTouchdown": 0.136,
+     "handedOverNow": 0.009,
+     "nowClock": 255.22222222222223,
+     "nowStart": 31,
+     "byFirstDowns": [
+      {
+       "share": 0.2711676812396237,
+       "back": 0.9,
+       "clock": 103.48715041572181
+      },
+      {
+       "share": 0.2446043165467626,
+       "back": 0.6538461538461539,
+       "clock": 62.433679354094565
+      },
+      {
+       "share": 0.21306032097399003,
+       "back": 0.522077922077922,
+       "clock": 45.95163073521282
+      },
+      {
+       "share": 0.2711676812396237,
+       "back": 0.5571428571428572,
+       "clock": 48.06695156695155
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.661,
+     "drive": [
+      {
+       "result": "Touchdown",
+       "share": 0.4065
+      },
+      {
+       "result": "Field goal",
+       "share": 0.371
+      },
+      {
+       "result": "Turnover on downs",
+       "share": 0.141
+      },
+      {
+       "result": "Fumble",
+       "share": 0.033
+      }
+     ],
+     "theyGetBall": 0.867,
+     "clockWhenTheyGetBall": 124.64723503780594,
+     "theyScore": 0.218,
+     "keep": 0.9925,
+     "theirStart": 27.35681818181818,
+     "backAgain": 0.5595,
+     "clockBackAgain": 71.35083407804588,
+     "theyFieldGoal": 0.089,
+     "theyTouchdown": 0.129,
+     "handedOverNow": 0.004,
+     "nowClock": 255,
+     "nowStart": 38,
+     "byFirstDowns": [
+      {
+       "share": 0.2895040369088812,
+       "back": 0.8844621513944223,
+       "clock": 98.33815065065063
+      },
+      {
+       "share": 0.2537485582468281,
+       "back": 0.6318181818181818,
+       "clock": 63.06594724220624
+      },
+      {
+       "share": 0.20703575547866204,
+       "back": 0.44846796657381616,
+       "clock": 47.14285714285713
+      },
+      {
+       "share": 0.2497116493656286,
+       "back": 0.5450346420323325,
+       "clock": 46.85216572504708
+      }
+     ]
+    }
+   },
    "playClockLeft": null,
    "score": {
     "offense": 10,
@@ -916,199 +827,184 @@
     "defense": 16
    },
    "nflverseWp": 0.423896372318268,
-   "nflverseWpa": 0.315610945224762,
+   "nflverseWpa": 0.309300601482391,
    "lowConfidence": true
   },
   {
-   "id": "2026_05_CLE_NYJ-4164",
-   "gameId": "2026_05_CLE_NYJ",
-   "offense": "NYJ",
-   "defense": "CLE",
-   "home": "NYJ",
-   "away": "CLE",
+   "id": "2026_05_PHI_JAX-4652",
+   "gameId": "2026_05_PHI_JAX",
+   "offense": "JAX",
+   "defense": "PHI",
+   "home": "JAX",
+   "away": "PHI",
    "date": "2026-10-11",
    "situation": {
-    "clock": 187,
+    "clock": 106,
     "running": false,
-    "down": 3,
-    "toGo": 9,
-    "ytg": 22,
-    "margin": -2,
-    "timeouts": 3,
-    "oppTimeouts": 2
+    "down": 4,
+    "toGo": 2,
+    "ytg": 69,
+    "margin": 2,
+    "timeouts": 2,
+    "oppTimeouts": 1
    },
-   "snapClock": 187,
-   "description": "(3:07) (Shotgun) 0-B.Allen left tackle for 22 yards, TOUCHDOWN.",
-   "call": "run",
-   "wpCall": 0.48433333333333334,
-   "best": "pass-play-action",
-   "wpBest": 0.556,
-   "cost": 0.07166666666666671,
+   "snapClock": 106,
+   "description": "(1:46) 9-L.Cooke punts 41 yards to PHI 28, Center-52-D.Hamilton. 85-B.Covey to PHI 38 for 10 yards (35-J.Mcleod).",
+   "call": "punt",
+   "wpCall": 0.536,
+   "best": "run",
+   "wpBest": 0.713,
+   "cost": 0.17699999999999994,
    "values": [
     {
-     "call": "pass-play-action",
-     "wp": 0.556
-    },
-    {
-     "call": "pass-sideline",
-     "wp": 0.541
+     "call": "run",
+     "wp": 0.713
     },
     {
      "call": "pass-middle",
-     "wp": 0.539
+     "wp": 0.6493333333333333
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.6206666666666667
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.6006666666666667
     },
     {
      "call": "pass-screen",
-     "wp": 0.5316666666666666
+     "wp": 0.5776666666666667
+    },
+    {
+     "call": "punt",
+     "wp": 0.536
     },
     {
      "call": "pass-deep",
-     "wp": 0.5166666666666667
-    },
-    {
-     "call": "run",
-     "wp": 0.48433333333333334
-    },
-    {
-     "call": "fg",
-     "wp": 0.4533333333333333
-    },
-    {
-     "call": "spike",
-     "wp": 0.44433333333333336
+     "wp": 0.43
     }
    ],
    "reason": {
-    "text": "A run fake pulls the linebackers up and opens the middle of the field: play-action completes about 59% of the time here, for 3+ yards.",
-    "section": "prevent-defense"
+    "text": "Going for it on 4th & 2: a first down lets you keep the ball and the clock. A punt gives them 1:46 and 1 timeout to drive for the field goal they need, which is nearly as bad as failing here. A run is the surest way to get 2 yards.",
+    "section": "fourth-down"
    },
-   "against": null,
+   "against": {
+    "text": "Punting gives them the ball back with 1:46 left and 1 timeout: time to drive for the field goal they need.",
+    "section": "fourth-down"
+   },
    "aftermath": {
     "story": [
-     "The Jets got 1 first down and scored a touchdown with 3:07 left to lead 17–12.",
-     "Cleveland got the ball at the Cleveland 35 with 3:01 left and punted 39 yards to the Jets 24 with 2:13 left.",
-     "The Jets punted 50 yards to the Cleveland 20 with 1:48 left.",
-     "Cleveland lost a fumble with 0:57 left.",
-     "The Jets got the ball at the Cleveland 17 with 0:44 left, reached the Cleveland 17 and knelt to run out the clock.",
-     "The Jets won 17–12."
+     "Jacksonville punted 41 yards to the Philadelphia 38 with 1:46 left.",
+     "Philadelphia got 2 first downs, reached the Jacksonville 27, then kicked a 48-yard field goal with 0:12 left to lead 17–16.",
+     "Jacksonville got the ball at the Philadelphia 39 with 0:08 left and kicked a 57-yard field goal with 0:01 left to lead 19–17.",
+     "Jacksonville won 19–17."
     ],
     "final": {
-     "home": 17,
-     "away": 12,
+     "home": 19,
+     "away": 17,
      "overtime": false
     }
    },
    "detail": {
     "their": {
-     "wp": 0.49,
+     "wp": 0.5225,
      "drive": [
       {
-       "result": "Field goal",
-       "share": 0.821
-      },
-      {
-       "result": "Touchdown",
-       "share": 0.0995
-      },
-      {
-       "result": "Missed field goal",
-       "share": 0.074
+       "result": "Punt",
+       "share": 1
       }
      ],
      "theyGetBall": 1,
-     "clockWhenTheyGetBall": 168.4725,
-     "theyScore": 0.5595,
-     "keep": 0.974,
-     "theirStart": 25.77987421383648,
-     "backAgain": 0.8875,
-     "clockBackAgain": 80.62524256651015,
-     "theyFieldGoal": 0.3455,
-     "theyTouchdown": 0.214,
-     "handedOverNow": 0.004,
-     "nowClock": 182,
-     "nowStart": 21,
+     "clockWhenTheyGetBall": 99,
+     "theyScore": 0.4935,
+     "keep": 0,
+     "theirStart": 25,
+     "backAgain": 0.586,
+     "clockBackAgain": 43.83641448615852,
+     "theyFieldGoal": 0.432,
+     "theyTouchdown": 0.0615,
+     "handedOverNow": 1,
+     "nowClock": 99,
+     "nowStart": 25,
      "byFirstDowns": [
       {
-       "share": 0.1805,
-       "back": 0.9944598337950139,
-       "clock": 132.4623955431755
+       "share": 0.1865,
+       "back": 1,
+       "clock": 74.12332439678285
       },
       {
-       "share": 0.169,
-       "back": 0.9911242603550295,
-       "clock": 95.67462686567164
+       "share": 0.1675,
+       "back": 0.9641791044776119,
+       "clock": 41.42414860681114
       },
       {
-       "share": 0.191,
-       "back": 0.8691099476439791,
-       "clock": 81.9262048192771
+       "share": 0.2665,
+       "back": 0.6153846153846154,
+       "clock": 22.430555555555557
       },
       {
-       "share": 0.4595,
-       "back": 0.8150163220892275,
-       "clock": 48.47170301142263
+       "share": 0.3795,
+       "back": 0.19499341238471674,
+       "clock": 20.209834834834837
       }
      ]
     },
     "best": {
-     "wp": 0.55375,
+     "wp": 0.71325,
      "drive": [
       {
-       "result": "Field goal",
-       "share": 0.671
+       "result": "Ran out the clock",
+       "share": 0.6155
       },
       {
-       "result": "Touchdown",
-       "share": 0.234
-      },
-      {
-       "result": "Missed field goal",
-       "share": 0.067
+       "result": "Turnover on downs",
+       "share": 0.361
       }
      ],
-     "theyGetBall": 1,
-     "clockWhenTheyGetBall": 164.801,
-     "theyScore": 0.475,
-     "keep": 0.875,
-     "theirStart": 24.86315789473684,
-     "backAgain": 0.8885,
-     "clockBackAgain": 80.62275683111363,
-     "theyFieldGoal": 0.2725,
-     "theyTouchdown": 0.2025,
-     "handedOverNow": 0.025,
-     "nowClock": 180.9,
-     "nowStart": 13.42,
+     "theyGetBall": 0.3845,
+     "clockWhenTheyGetBall": 97.35630689206762,
+     "theyScore": 0.3125,
+     "keep": 0.6355,
+     "theirStart": 66.6853055916775,
+     "backAgain": 0.2005,
+     "clockBackAgain": 40.06774729842064,
+     "theyFieldGoal": 0.2055,
+     "theyTouchdown": 0.107,
+     "handedOverNow": 0.3645,
+     "nowClock": 101.98902606310014,
+     "nowStart": 69.2647462277092,
      "byFirstDowns": [
       {
-       "share": 0.208,
-       "back": 0.9975961538461539,
-       "clock": 126.42650602409638
+       "share": 0.19635890767230169,
+       "back": 0.8543046357615894,
+       "clock": 58.06976744186046
       },
       {
-       "share": 0.1705,
-       "back": 0.9824046920821115,
-       "clock": 92.28955223880597
+       "share": 0.44993498049414826,
+       "back": 0.5086705202312138,
+       "clock": 36.60227272727272
       },
       {
-       "share": 0.184,
-       "back": 0.8722826086956522,
-       "clock": 75.69470404984423
+       "share": 0.23667100130039012,
+       "back": 0.5274725274725275,
+       "clock": 22.23090277777777
       },
       {
-       "share": 0.4375,
-       "back": 0.8068571428571428,
-       "clock": 50.40317123072083
+       "share": 0.11703511053315994,
+       "back": 0,
+       "clock": null
       }
      ]
     }
    },
    "playClockLeft": null,
    "score": {
-    "offense": 10,
-    "defense": 12
+    "offense": 16,
+    "defense": 14
    },
-   "nflverseWp": 0.59231436252594,
-   "nflverseWpa": 0.199407017971755,
+   "nflverseWp": 0.830084621906281,
+   "nflverseWpa": -0.1925328373909,
    "lowConfidence": false
   }
  ]

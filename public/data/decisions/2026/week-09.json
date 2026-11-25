@@ -1,16 +1,200 @@
 {
  "season": 2026,
  "week": 9,
- "generatedAt": "2026-11-10T01:10:51.447Z",
+ "generatedAt": "2026-11-25T18:03:50.017Z",
  "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
  "games": 15,
  "evaluated": 107,
  "agreement": {
   "plays": 107,
-  "meanAbsDiff": 0.04513832690021329,
-  "within10": 0.897196261682243
+  "meanAbsDiff": 0.043145500886477395,
+  "within10": 0.8785046728971962
  },
  "worst": [
+  {
+   "id": "2026_09_DAL_IND-4418",
+   "gameId": "2026_09_DAL_IND",
+   "offense": "DAL",
+   "defense": "IND",
+   "home": "IND",
+   "away": "DAL",
+   "date": "2026-11-08",
+   "situation": {
+    "clock": 214,
+    "running": false,
+    "down": 4,
+    "toGo": 3,
+    "ytg": 32,
+    "margin": 0,
+    "timeouts": 3,
+    "oppTimeouts": 3
+   },
+   "snapClock": 214,
+   "description": "(3:34) 17-B.Aubrey 50 yard field goal is No Good, Wide Left, Center-44-T.Sieg, Holder-5-B.Anger.",
+   "call": "fg",
+   "wpCall": 0.5233333333333333,
+   "best": "run",
+   "wpBest": 0.6163333333333333,
+   "cost": 0.09299999999999997,
+   "values": [
+    {
+     "call": "run",
+     "wp": 0.6163333333333333
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.595
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.5936666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.5766666666666667
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.5766666666666667
+    },
+    {
+     "call": "fg",
+     "wp": 0.5233333333333333
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.499
+    }
+   ],
+   "reason": {
+    "text": "A field goal is enough and you're in range. A run drains the clock and protects the ball before the kick.",
+    "section": "field-goal-endgame"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Dallas missed a 50-yard field goal with 3:34 left.",
+     "Indianapolis got the ball at the Indianapolis 40 with 3:30 left, got 2 first downs, reached the Dallas 32, then kicked a 50-yard field goal with 1:41 left to lead 23–20.",
+     "Dallas got the ball at the Dallas 35 with 1:37 left, got 3 first downs, reached the Indianapolis 1, then scored a touchdown with 1:10 left to lead 27–23.",
+     "Indianapolis got the ball at the Indianapolis 26 with 1:08 left and threw an interception with 0:41 left.",
+     "Dallas got the ball at the Indianapolis 37 with 0:35 left and knelt to run out the clock.",
+     "Dallas won 27–23."
+    ],
+    "final": {
+     "home": 23,
+     "away": 27,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.52925,
+     "drive": [
+      {
+       "result": "Field goal",
+       "share": 0.746
+      },
+      {
+       "result": "Missed field goal",
+       "share": 0.254
+      }
+     ],
+     "theyGetBall": 1,
+     "clockWhenTheyGetBall": 206.016,
+     "theyScore": 0.5715,
+     "keep": 0,
+     "theirStart": 39,
+     "backAgain": 0.751,
+     "clockBackAgain": 86.69965971297538,
+     "theyFieldGoal": 0.3575,
+     "theyTouchdown": 0.214,
+     "handedOverNow": 0.254,
+     "nowClock": 209,
+     "nowStart": 39,
+     "byFirstDowns": [
+      {
+       "share": 0.198,
+       "back": 1,
+       "clock": 160.42929292929293
+      },
+      {
+       "share": 0.144,
+       "back": 1,
+       "clock": 112.44444444444444
+      },
+      {
+       "share": 0.1005,
+       "back": 0.7661691542288557,
+       "clock": 66.04329004329004
+      },
+      {
+       "share": 0.5575,
+       "back": 0.5955156950672645,
+       "clock": 36.35274431057565
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.61225,
+     "drive": [
+      {
+       "result": "Turnover on downs",
+       "share": 0.5105
+      },
+      {
+       "result": "Touchdown",
+       "share": 0.251
+      },
+      {
+       "result": "Field goal",
+       "share": 0.201
+      }
+     ],
+     "theyGetBall": 0.942,
+     "clockWhenTheyGetBall": 160.68453644727532,
+     "theyScore": 0.345,
+     "keep": 0.5425,
+     "theirStart": 29.307481751824817,
+     "backAgain": 0.726,
+     "clockBackAgain": 85.49498775635138,
+     "theyFieldGoal": 0.1835,
+     "theyTouchdown": 0.1615,
+     "handedOverNow": 0.4535,
+     "nowClock": 209.99117971334067,
+     "nowStart": 31.420066152149946,
+     "byFirstDowns": [
+      {
+       "share": 0.28556263269639065,
+       "back": 0.9182156133828996,
+       "clock": 124.52699055330636
+      },
+      {
+       "share": 0.21019108280254778,
+       "back": 0.8181818181818182,
+       "clock": 87.53189300411522
+      },
+      {
+       "share": 0.14065817409766454,
+       "back": 0.6415094339622641,
+       "clock": 56.750000000000014
+      },
+      {
+       "share": 0.363588110403397,
+       "back": 0.6773722627737226,
+       "clock": 53.048611111111136
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 20,
+    "defense": 20
+   },
+   "nflverseWp": 0.482360988855362,
+   "nflverseWpa": -0.0776495039463043,
+   "lowConfidence": false
+  },
   {
    "id": "2026_09_CLE_NO-3652",
    "gameId": "2026_09_CLE_NO",
@@ -32,38 +216,38 @@
    "snapClock": 263,
    "description": "(4:23) 17-R.Wright punts 46 yards to CLE 17, Center-49-Z.Wood, fair catch by 1-K.Concepcion.",
    "call": "punt",
-   "wpCall": 0.183,
+   "wpCall": 0.20666666666666667,
    "best": "pass-middle",
-   "wpBest": 0.25666666666666665,
-   "cost": 0.07366666666666666,
+   "wpBest": 0.27566666666666667,
+   "cost": 0.069,
    "values": [
     {
      "call": "pass-middle",
-     "wp": 0.25666666666666665
+     "wp": 0.27566666666666667
     },
     {
      "call": "pass-play-action",
-     "wp": 0.25333333333333335
+     "wp": 0.27266666666666667
     },
     {
      "call": "pass-screen",
-     "wp": 0.23866666666666667
+     "wp": 0.2623333333333333
     },
     {
      "call": "pass-sideline",
-     "wp": 0.238
+     "wp": 0.25333333333333335
     },
     {
      "call": "run",
-     "wp": 0.22466666666666665
+     "wp": 0.24733333333333332
     },
     {
      "call": "pass-deep",
-     "wp": 0.21433333333333332
+     "wp": 0.23766666666666666
     },
     {
      "call": "punt",
-     "wp": 0.183
+     "wp": 0.20666666666666667
     }
    ],
    "reason": {
@@ -94,7 +278,7 @@
    },
    "detail": {
     "their": {
-     "wp": 0.1855,
+     "wp": 0.211,
      "drive": [
       {
        "result": "Punt",
@@ -125,65 +309,65 @@
        "clock": 151.84008528784648
       },
       {
-       "share": 0.1575,
-       "back": 0.8412698412698413,
+       "share": 0.1325,
+       "back": 1,
        "clock": 80.32075471698113
       },
       {
-       "share": 0.1655,
-       "back": 0.1419939577039275,
+       "share": 0.1905,
+       "back": 0.12335958005249344,
        "clock": 51.5531914893617
       }
      ]
     },
     "best": {
-     "wp": 0.25125,
+     "wp": 0.2655,
      "drive": [
       {
        "result": "Turnover on downs",
-       "share": 0.6365
+       "share": 0.6335
       },
       {
        "result": "Touchdown",
-       "share": 0.245
+       "share": 0.253
       },
       {
        "result": "Interception",
-       "share": 0.0895
+       "share": 0.086
       }
      ],
      "theyGetBall": 1,
-     "clockWhenTheyGetBall": 193.163,
-     "theyScore": 0.521,
+     "clockWhenTheyGetBall": 191.053,
+     "theyScore": 0.511,
      "keep": 0.519,
-     "theirStart": 50.591390728476824,
-     "backAgain": 0.773,
-     "clockBackAgain": 130.8746586172201,
-     "theyFieldGoal": 0.433,
-     "theyTouchdown": 0.088,
+     "theirStart": 50.990629183400266,
+     "backAgain": 0.768,
+     "clockBackAgain": 129.34494357638889,
+     "theyFieldGoal": 0.4165,
+     "theyTouchdown": 0.0945,
      "handedOverNow": 0.481,
      "nowClock": 257.9968814968815,
      "nowStart": 63.83991683991684,
      "byFirstDowns": [
       {
-       "share": 0.377,
-       "back": 0.9681697612732095,
-       "clock": 162.43013698630136
+       "share": 0.3775,
+       "back": 0.990728476821192,
+       "clock": 159.10160427807486
       },
       {
-       "share": 0.244,
-       "back": 0.8422131147540983,
-       "clock": 128.82968369829683
+       "share": 0.258,
+       "back": 0.8178294573643411,
+       "clock": 122.41192733017377
       },
       {
-       "share": 0.2005,
-       "back": 0.683291770573566,
-       "clock": 95.60989456609894
+       "share": 0.1905,
+       "back": 0.7112860892388452,
+       "clock": 93.16113161131611
       },
       {
-       "share": 0.1785,
-       "back": 0.36694677871148457,
-       "clock": 35.20695504664969
+       "share": 0.174,
+       "back": 0.27298850574712646,
+       "clock": 29.06666666666667
       }
      ]
     }
@@ -220,46 +404,46 @@
    "snapClock": 84,
    "description": "(1:24) (No Huddle, Shotgun) 9-B.Young sacked at DEN 44 for -8 yards (15-N.Bonitto). FUMBLES (15-N.Bonitto) [15-N.Bonitto], RECOVERED by DEN-15-N.Bonitto at DEN 44. The Replay Official reviewed the fumble ruling, and the play was Upheld. The ruling on the field stands.",
    "call": "pass-middle",
-   "wpCall": 0.38133333333333336,
+   "wpCall": 0.4643333333333333,
    "best": "pass-middle",
-   "wpBest": 0.37766666666666665,
+   "wpBest": 0.4643333333333333,
    "cost": 0,
    "values": [
     {
-     "call": "pass-play-action",
-     "wp": 0.38133333333333336
-    },
-    {
      "call": "pass-middle",
-     "wp": 0.37766666666666665
-    },
-    {
-     "call": "timeout",
-     "wp": 0.374
+     "wp": 0.4643333333333333
     },
     {
      "call": "run",
-     "wp": 0.373
+     "wp": 0.4493333333333333
     },
     {
      "call": "pass-screen",
-     "wp": 0.36633333333333334
+     "wp": 0.444
     },
     {
-     "call": "pass-deep",
-     "wp": 0.35133333333333333
+     "call": "timeout",
+     "wp": 0.44
     },
     {
      "call": "pass-sideline",
-     "wp": 0.344
+     "wp": 0.43733333333333335
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.436
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.4126666666666667
     },
     {
      "call": "spike",
-     "wp": 0.314
+     "wp": 0.397
     },
     {
      "call": "fg",
-     "wp": 0.050666666666666665
+     "wp": 0.07133333333333333
     }
    ],
    "reason": {
@@ -310,48 +494,45 @@
    "snapClock": 97,
    "description": "(1:37) (Shotgun) 4-D.Prescott pass deep right to 19-R.Flournoy to IND 19 for 46 yards (1-A.Gardner).",
    "call": "pass-deep",
-   "wpCall": 0.30233333333333334,
-   "best": "pass-play-action",
-   "wpBest": 0.30033333333333334,
+   "wpCall": 0.299,
+   "best": "pass-middle",
+   "wpBest": 0.2956666666666667,
    "cost": 0,
    "values": [
     {
-     "call": "pass-deep",
-     "wp": 0.30233333333333334
+     "call": "pass-play-action",
+     "wp": 0.299
     },
     {
-     "call": "pass-play-action",
-     "wp": 0.30033333333333334
+     "call": "pass-deep",
+     "wp": 0.2966666666666667
     },
     {
      "call": "pass-middle",
-     "wp": 0.296
-    },
-    {
-     "call": "pass-sideline",
-     "wp": 0.2886666666666667
-    },
-    {
-     "call": "pass-screen",
-     "wp": 0.2876666666666667
+     "wp": 0.2956666666666667
     },
     {
      "call": "run",
-     "wp": 0.281
+     "wp": 0.28933333333333333
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.285
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.283
     },
     {
      "call": "spike",
-     "wp": 0.2633333333333333
+     "wp": 0.2703333333333333
     }
    ],
    "reason": {
-    "text": "A run fake pulls the linebackers up and opens the middle of the field: play-action completes about 59% of the time here, for 3+ yards.",
+    "text": "They're ahead late, so they're playing prevent: deep and soft. Throws over the middle complete about 65% of the time against it.",
     "section": "prevent-defense"
    },
-   "against": {
-    "text": "They're ahead late and playing prevent, with safeties deep: a deep pass completes only about 28% of the time and is picked off about 8%. Shorter throws were the better bet.",
-    "section": "prevent-defense"
-   },
+   "against": null,
    "aftermath": {
     "story": [
      "Dallas got 3 first downs, reached the Indianapolis 1, then scored a touchdown with 1:10 left to lead 27–23.",
@@ -457,7 +638,7 @@
     "defense": 16
    },
    "nflverseWp": 0.210388526320457,
-   "nflverseWpa": 0.232348397374153,
+   "nflverseWpa": 0.224344149231911,
    "lowConfidence": true
   },
   {
@@ -570,38 +751,38 @@
    "snapClock": 41,
    "description": "(:41) (Shotgun) 2-S.Sanders pass deep left to 3-J.Jeudy to NO 40 for 30 yards (22-M.Emerson) [99-C.Young].",
    "call": "pass-deep",
-   "wpCall": 0.15733333333333333,
+   "wpCall": 0.171,
    "best": "pass-deep",
-   "wpBest": 0.15733333333333333,
+   "wpBest": 0.171,
    "cost": 0,
    "values": [
     {
      "call": "pass-deep",
-     "wp": 0.15733333333333333
-    },
-    {
-     "call": "pass-play-action",
-     "wp": 0.11966666666666667
+     "wp": 0.171
     },
     {
      "call": "pass-middle",
-     "wp": 0.112
+     "wp": 0.15233333333333332
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.15066666666666667
     },
     {
      "call": "pass-sideline",
-     "wp": 0.10933333333333334
+     "wp": 0.138
     },
     {
      "call": "pass-screen",
-     "wp": 0.10266666666666667
-    },
-    {
-     "call": "spike",
-     "wp": 0.08933333333333333
+     "wp": 0.12866666666666668
     },
     {
      "call": "run",
-     "wp": 0.078
+     "wp": 0.108
+    },
+    {
+     "call": "spike",
+     "wp": 0.108
     }
    ],
    "reason": {

@@ -1,16 +1,206 @@
 {
  "season": 2026,
  "week": 6,
- "generatedAt": "2026-11-10T01:10:51.447Z",
+ "generatedAt": "2026-11-25T18:03:50.017Z",
  "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
  "games": 14,
  "evaluated": 186,
  "agreement": {
   "plays": 186,
-  "meanAbsDiff": 0.04757781243991894,
-  "within10": 0.8817204301075269
+  "meanAbsDiff": 0.05330443359441444,
+  "within10": 0.8494623655913979
  },
- "worst": [],
+ "worst": [
+  {
+   "id": "2026_06_HOU_JAX-4244",
+   "gameId": "2026_06_HOU_JAX",
+   "offense": "JAX",
+   "defense": "HOU",
+   "home": "JAX",
+   "away": "HOU",
+   "date": "2026-10-18",
+   "situation": {
+    "clock": 120,
+    "running": false,
+    "down": 4,
+    "toGo": 4,
+    "ytg": 42,
+    "margin": -3,
+    "timeouts": 3,
+    "oppTimeouts": 3
+   },
+   "snapClock": 120,
+   "description": "(2:00) 39-C.Little 60 yard field goal is GOOD, Center-55-J.Bobenmoyer, Holder-9-L.Cooke.",
+   "call": "fg",
+   "wpCall": 0.24833333333333332,
+   "best": "pass-middle",
+   "wpBest": 0.326,
+   "cost": 0.07766666666666669,
+   "values": [
+    {
+     "call": "pass-play-action",
+     "wp": 0.329
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.326
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.31966666666666665
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.2683333333333333
+    },
+    {
+     "call": "run",
+     "wp": 0.26466666666666666
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.26366666666666666
+    },
+    {
+     "call": "fg",
+     "wp": 0.24833333333333332
+    },
+    {
+     "call": "punt",
+     "wp": 0.17033333333333334
+    }
+   ],
+   "reason": {
+    "text": "A pass over the middle is the best mix of yards and safety, and the clock isn't the main problem yet.",
+    "section": "play-model"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Jacksonville kicked a 60-yard field goal with 2:00 left to tie it at 31.",
+     "Houston got the ball at the Houston 32 with 1:55 left, got 1 first down, reached the Jacksonville 32, then kicked a 49-yard field goal with 0:03 left to lead 34–31.",
+     "Houston won 34–31."
+    ],
+    "final": {
+     "home": 31,
+     "away": 34,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.2495,
+     "drive": [
+      {
+       "result": "Field goal",
+       "share": 0.569
+      },
+      {
+       "result": "Missed field goal",
+       "share": 0.431
+      }
+     ],
+     "theyGetBall": 1,
+     "clockWhenTheyGetBall": 112.724,
+     "theyScore": 0.256,
+     "keep": 0,
+     "theirStart": 49,
+     "backAgain": 0.5775,
+     "clockBackAgain": 59.727898027898014,
+     "theyFieldGoal": 0.2,
+     "theyTouchdown": 0.056,
+     "handedOverNow": 0.431,
+     "nowClock": 115,
+     "nowStart": 49,
+     "byFirstDowns": [
+      {
+       "share": 0.271,
+       "back": 1,
+       "clock": 85.69372693726937
+      },
+      {
+       "share": 0.315,
+       "back": 0.5126984126984127,
+       "clock": 43.106295149638804
+      },
+      {
+       "share": 0.214,
+       "back": 0.43457943925233644,
+       "clock": 33.51254480286739
+      },
+      {
+       "share": 0.2,
+       "back": 0.26,
+       "clock": 22.913995726495724
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.32325,
+     "drive": [
+      {
+       "result": "Turnover on downs",
+       "share": 0.446
+      },
+      {
+       "result": "Field goal",
+       "share": 0.3285
+      },
+      {
+       "result": "Touchdown",
+       "share": 0.1245
+      },
+      {
+       "result": "Interception",
+       "share": 0.042
+      }
+     ],
+     "theyGetBall": 0.7165,
+     "clockWhenTheyGetBall": 83.44653149311218,
+     "theyScore": 0.0205,
+     "keep": 0.519,
+     "theirStart": 41.3766859344894,
+     "backAgain": 0.2535,
+     "clockBackAgain": 69.37433340638471,
+     "theyFieldGoal": 0.0055,
+     "theyTouchdown": 0.015,
+     "handedOverNow": 0.4775,
+     "nowClock": 114.99685863874346,
+     "nowStart": 42.84607329842932,
+     "byFirstDowns": [
+      {
+       "share": 0.4291695743196092,
+       "back": 0.6178861788617886,
+       "clock": 83.64826998050683
+      },
+      {
+       "share": 0.29797627355198886,
+       "back": 0.21779859484777517,
+       "clock": 28.003584229390682
+      },
+      {
+       "share": 0.21004884856943476,
+       "back": 0.0664451827242525,
+       "clock": 25.911111111111115
+      },
+      {
+       "share": 0.0628053035589672,
+       "back": 0.15555555555555556,
+       "clock": 18.849206349206348
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 28,
+    "defense": 31
+   },
+   "nflverseWp": 0.356236040592194,
+   "nflverseWpa": 0.0784369111061096,
+   "lowConfidence": false
+  }
+ ],
  "notable": [
   {
    "id": "2026_06_PIT_TB-4008",
@@ -33,52 +223,45 @@
    "snapClock": 106,
    "description": "(1:46) (Shotgun) 10-J.Daniels pass short right intended for 2-E.Egbuka INTERCEPTED by 35-J.Dean at TB 43. 35-J.Dean pushed ob at TB 3 for 40 yards (10-J.Daniels).",
    "call": "pass-sideline",
-   "wpCall": 0.604,
+   "wpCall": 0.614,
    "best": "pass-screen",
-   "wpBest": 0.6003333333333334,
+   "wpBest": 0.614,
    "cost": 0,
    "values": [
     {
-     "call": "pass-deep",
-     "wp": 0.604
-    },
-    {
      "call": "pass-screen",
-     "wp": 0.6003333333333334
-    },
-    {
-     "call": "pass-middle",
-     "wp": 0.5993333333333334
+     "wp": 0.614
     },
     {
      "call": "pass-play-action",
-     "wp": 0.593
+     "wp": 0.6133333333333333
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.61
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.6056666666666667
     },
     {
      "call": "pass-sideline",
-     "wp": 0.589
+     "wp": 0.5926666666666667
     },
     {
      "call": "run",
-     "wp": 0.5736666666666667
+     "wp": 0.5923333333333334
     },
     {
      "call": "spike",
-     "wp": 0.5273333333333333
-    },
-    {
-     "call": "kneel",
-     "wp": 0.5093333333333333
+     "wp": 0.5216666666666666
     }
    ],
    "reason": {
     "text": "A screen is the safest throw: it completes about 84% of the time and is almost never sacked or picked off, for steady yards.",
     "section": "play-model"
    },
-   "against": {
-    "text": "A deep pass completes only about 30% of the time and risks a sack or an interception; shorter throws were the better bet here.",
-    "section": "play-model"
-   },
+   "against": null,
    "aftermath": {
     "story": [
      "Tampa Bay threw an interception with 1:46 left.",
@@ -196,7 +379,7 @@
    "away": "SEA",
    "date": "2026-10-15",
    "situation": {
-    "clock": 109,
+    "clock": 128,
     "running": true,
     "down": 3,
     "toGo": 1,
@@ -208,51 +391,51 @@
    "snapClock": 91,
    "description": "(1:31) (No Huddle) 14-S.Darnold pass short left intended for 15-T.Horton INTERCEPTED by 31-K.Abrams-Draine at DEN 31. 31-K.Abrams-Draine to DEN 31 for no gain (15-T.Horton).",
    "call": "pass-sideline",
-   "wpCall": 0.39966666666666667,
-   "best": "run",
-   "wpBest": 0.4176666666666667,
-   "cost": 0.018000000000000016,
+   "wpCall": 0.4613333333333333,
+   "best": "fg",
+   "wpBest": 0.4613333333333333,
+   "cost": 0,
    "values": [
     {
-     "call": "run",
-     "wp": 0.4176666666666667
+     "call": "fg",
+     "wp": 0.4613333333333333
     },
     {
-     "call": "timeout",
-     "wp": 0.4096666666666667
+     "call": "run",
+     "wp": 0.4613333333333333
     },
     {
      "call": "pass-screen",
-     "wp": 0.39966666666666667
-    },
-    {
-     "call": "pass-play-action",
-     "wp": 0.38266666666666665
+     "wp": 0.4613333333333333
     },
     {
      "call": "pass-middle",
-     "wp": 0.37566666666666665
+     "wp": 0.4613333333333333
     },
     {
      "call": "pass-sideline",
-     "wp": 0.36766666666666664
+     "wp": 0.4613333333333333
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.4613333333333333
     },
     {
      "call": "pass-deep",
-     "wp": 0.3433333333333333
+     "wp": 0.4613333333333333
     },
     {
      "call": "spike",
-     "wp": 0.262
+     "wp": 0.4613333333333333
     },
     {
-     "call": "fg",
-     "wp": 0.25266666666666665
+     "call": "timeout",
+     "wp": 0.4613333333333333
     }
    ],
    "reason": {
-    "text": "On 3rd & 1, a run is the surest way to move the chains.",
-    "section": "play-model"
+    "text": "A 57-yard try is good about 65% of the time, and it ties it.",
+    "section": "field-goal-endgame"
    },
    "against": null,
    "aftermath": {
@@ -272,110 +455,7 @@
      "overtime": true
     }
    },
-   "detail": {
-    "their": {
-     "wp": 0.399,
-     "drive": [
-      {
-       "result": "Field goal",
-       "share": 0.6925
-      },
-      {
-       "result": "Missed field goal",
-       "share": 0.1815
-      },
-      {
-       "result": "Touchdown",
-       "share": 0.0945
-      }
-     ],
-     "theyGetBall": 0.5755,
-     "clockWhenTheyGetBall": 60.72726614538085,
-     "theyScore": 0.123,
-     "keep": 0.986,
-     "theirStart": 42.60326086956522,
-     "backAgain": 0.3245,
-     "clockBackAgain": 37.76185584660159,
-     "theyFieldGoal": 0.0925,
-     "theyTouchdown": 0.0305,
-     "handedOverNow": 0.008,
-     "nowClock": 86.125,
-     "nowStart": 30,
-     "byFirstDowns": [
-      {
-       "share": 0.4152910512597741,
-       "back": 0.6673640167364017,
-       "clock": 48.58498780912574
-      },
-      {
-       "share": 0.19374456993918332,
-       "back": 0.2242152466367713,
-       "clock": 33.96333333333334
-      },
-      {
-       "share": 0.16159860990443092,
-       "back": 0.6666666666666666,
-       "clock": 30.989247311827963
-      },
-      {
-       "share": 0.22936576889661164,
-       "back": 0.5909090909090909,
-       "clock": 22.230769230769226
-      }
-     ]
-    },
-    "best": {
-     "wp": 0.411,
-     "drive": [
-      {
-       "result": "Field goal",
-       "share": 0.677
-      },
-      {
-       "result": "Missed field goal",
-       "share": 0.1725
-      },
-      {
-       "result": "Touchdown",
-       "share": 0.1035
-      }
-     ],
-     "theyGetBall": 0.523,
-     "clockWhenTheyGetBall": 51.438177182919055,
-     "theyScore": 0.0965,
-     "keep": 0.994,
-     "theirStart": 41.896358543417364,
-     "backAgain": 0.2545,
-     "clockBackAgain": 31.346430910281597,
-     "theyFieldGoal": 0.0705,
-     "theyTouchdown": 0.026,
-     "handedOverNow": 0.004,
-     "nowClock": 86,
-     "nowStart": 38,
-     "byFirstDowns": [
-      {
-       "share": 0.4694072657743786,
-       "back": 0.5498981670061099,
-       "clock": 39.23827160493828
-      },
-      {
-       "share": 0.17877629063097514,
-       "back": 0.16042780748663102,
-       "clock": 27.4
-      },
-      {
-       "share": 0.14531548757170173,
-       "back": 0.5657894736842105,
-       "clock": 25.699612403100772
-      },
-      {
-       "share": 0.20650095602294455,
-       "back": 0.5694444444444444,
-       "clock": 18.933604336043363
-      }
-     ]
-    }
-   },
+   "detail": null,
    "playClockLeft": null,
    "score": {
     "offense": 11,
@@ -438,10 +518,6 @@
     {
      "call": "run",
      "wp": 0.5016666666666667
-    },
-    {
-     "call": "kneel",
-     "wp": 0.5
     }
    ],
    "reason": {
@@ -514,11 +590,11 @@
     },
     {
      "call": "pass-screen",
-     "wp": 0.02666666666666667
+     "wp": 0.028666666666666667
     },
     {
      "call": "run",
-     "wp": 0.016666666666666666
+     "wp": 0.019333333333333334
     },
     {
      "call": "pass-middle",
@@ -552,7 +628,7 @@
     "defense": 19
    },
    "nflverseWp": 0.220210701227188,
-   "nflverseWpa": 0.260641902685165,
+   "nflverseWpa": 0.254661172628403,
    "lowConfidence": false
   }
  ]

@@ -1,0 +1,820 @@
+{
+ "season": 2026,
+ "week": 8,
+ "generatedAt": "2026-11-10T01:10:51.447Z",
+ "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
+ "games": 14,
+ "evaluated": 107,
+ "agreement": {
+  "plays": 107,
+  "meanAbsDiff": 0.04086263629266082,
+  "within10": 0.9252336448598131
+ },
+ "worst": [
+  {
+   "id": "2026_08_KC_DEN-4443",
+   "gameId": "2026_08_KC_DEN",
+   "offense": "KC",
+   "defense": "DEN",
+   "home": "DEN",
+   "away": "KC",
+   "date": "2026-11-01",
+   "situation": {
+    "clock": 48,
+    "running": true,
+    "down": 1,
+    "toGo": 4,
+    "ytg": 4,
+    "margin": -4,
+    "timeouts": 2,
+    "oppTimeouts": 0
+   },
+   "snapClock": 35,
+   "description": "(:35) 9-K.Walker right end to DEN 1 for 3 yards (2-P.Surtain).",
+   "call": "run",
+   "wpCall": 0.47533333333333333,
+   "best": "pass-middle",
+   "wpBest": 0.5936666666666667,
+   "cost": 0.11833333333333335,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.5936666666666667
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.582
+    },
+    {
+     "call": "timeout",
+     "wp": 0.5786666666666667
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.574
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.554
+    },
+    {
+     "call": "run",
+     "wp": 0.47533333333333333
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.4666666666666667
+    },
+    {
+     "call": "spike",
+     "wp": 0.37566666666666665
+    },
+    {
+     "call": "fg",
+     "wp": 0.028666666666666667
+    }
+   ],
+   "reason": {
+    "text": "Coverage tightens in the red zone, but a quick throw over the middle still completes about 43% of the time from the 4.",
+    "section": "red-zone"
+   },
+   "against": {
+    "text": "A play that ends in bounds keeps the clock running when you're short on time.",
+    "section": "clock-rules"
+   },
+   "aftermath": {
+    "story": [
+     "Kansas City reached the Denver 1 and turned it over on downs with 0:04 left.",
+     "Denver won 28–24."
+    ],
+    "final": {
+     "home": 28,
+     "away": 24,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.48075,
+     "drive": [
+      {
+       "result": "Touchdown",
+       "share": 0.499
+      },
+      {
+       "result": "Turnover on downs",
+       "share": 0.3735
+      },
+      {
+       "result": "Interception",
+       "share": 0.1105
+      }
+     ],
+     "theyGetBall": 0.9725,
+     "clockWhenTheyGetBall": 16.790745501285347,
+     "theyScore": 0.03,
+     "keep": 0.767,
+     "theirStart": 8.992805755395683,
+     "backAgain": 0.0725,
+     "clockBackAgain": 7.220689655172414,
+     "theyFieldGoal": 0.0255,
+     "theyTouchdown": 0.0045,
+     "handedOverNow": 0.004,
+     "nowClock": 30,
+     "nowStart": 3,
+     "byFirstDowns": [
+      {
+       "share": 0.7197943444730077,
+       "back": 0.054285714285714284,
+       "clock": 8.368421052631579
+      },
+      {
+       "share": 0.20976863753213368,
+       "back": 0.12745098039215685,
+       "clock": 5.826923076923077
+      },
+      {
+       "share": 0.05861182519280206,
+       "back": 0.14912280701754385,
+       "clock": 6.352941176470588
+      },
+      {
+       "share": 0.011825192802056555,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.5945,
+     "drive": [
+      {
+       "result": "Touchdown",
+       "share": 0.6285
+      },
+      {
+       "result": "Turnover on downs",
+       "share": 0.251
+      },
+      {
+       "result": "Interception",
+       "share": 0.106
+      }
+     ],
+     "theyGetBall": 0.958,
+     "clockWhenTheyGetBall": 19.31471816283925,
+     "theyScore": 0.057,
+     "keep": 0.553,
+     "theirStart": 11.48882265275708,
+     "backAgain": 0.119,
+     "clockBackAgain": 7.9411764705882355,
+     "theyFieldGoal": 0.048,
+     "theyTouchdown": 0.009,
+     "handedOverNow": 0.0345,
+     "nowClock": 29.956521739130434,
+     "nowStart": 18.956521739130434,
+     "byFirstDowns": [
+      {
+       "share": 0.6450939457202505,
+       "back": 0.11488673139158576,
+       "clock": 9.450704225352112
+      },
+      {
+       "share": 0.25730688935281837,
+       "back": 0.15010141987829614,
+       "clock": 5.95945945945946
+      },
+      {
+       "share": 0.08194154488517745,
+       "back": 0.14012738853503184,
+       "clock": 4.863636363636363
+      },
+      {
+       "share": 0.015657620041753653,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 24,
+    "defense": 28
+   },
+   "nflverseWp": 0.621221661567688,
+   "nflverseWpa": -0.0772068500518799,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_08_MIN_DET-3887",
+   "gameId": "2026_08_MIN_DET",
+   "offense": "MIN",
+   "defense": "DET",
+   "home": "DET",
+   "away": "MIN",
+   "date": "2026-11-01",
+   "situation": {
+    "clock": 181,
+    "running": false,
+    "down": 4,
+    "toGo": 5,
+    "ytg": 67,
+    "margin": -4,
+    "timeouts": 3,
+    "oppTimeouts": 3
+   },
+   "snapClock": 181,
+   "description": "(3:01) 19-B.Thorson punts 50 yards to DET 17, Center-42-A.DePaola, fair catch by 86-D.Carter.",
+   "call": "punt",
+   "wpCall": 0.117,
+   "best": "pass-middle",
+   "wpBest": 0.20533333333333334,
+   "cost": 0.08833333333333333,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.20533333333333334
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.205
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.195
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.19133333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.17233333333333334
+    },
+    {
+     "call": "run",
+     "wp": 0.15133333333333332
+    },
+    {
+     "call": "punt",
+     "wp": 0.117
+    }
+   ],
+   "reason": {
+    "text": "A pass over the middle is the best mix of yards and safety, and the clock isn't the main problem yet.",
+    "section": "play-model"
+   },
+   "against": {
+    "text": "Punting gives the ball back when you need to score.",
+    "section": "fourth-down"
+   },
+   "aftermath": {
+    "story": [
+     "Minnesota punted 50 yards to the Detroit 17 with 3:01 left.",
+     "Detroit got 3 first downs and ran out the clock, while Minnesota used 3 timeouts.",
+     "Detroit won 19–15."
+    ],
+    "final": {
+     "home": 19,
+     "away": 15,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.12025,
+     "drive": [
+      {
+       "result": "Punt",
+       "share": 1
+      }
+     ],
+     "theyGetBall": 1,
+     "clockWhenTheyGetBall": 174,
+     "theyScore": 0.008,
+     "keep": 0,
+     "theirStart": 23,
+     "backAgain": 0.7105,
+     "clockBackAgain": 121.64250527797326,
+     "theyFieldGoal": 0.0075,
+     "theyTouchdown": 0.0005,
+     "handedOverNow": 1,
+     "nowClock": 174,
+     "nowStart": 23,
+     "byFirstDowns": [
+      {
+       "share": 0.4425,
+       "back": 1,
+       "clock": 154.43841807909604
+      },
+      {
+       "share": 0.2345,
+       "back": 1,
+       "clock": 71.32196162046908
+      },
+      {
+       "share": 0.28,
+       "back": 0.11785714285714285,
+       "clock": 41.28787878787879
+      },
+      {
+       "share": 0.043,
+       "back": 0.011627906976744186,
+       "clock": 1
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.2105,
+     "drive": [
+      {
+       "result": "Turnover on downs",
+       "share": 0.634
+      },
+      {
+       "result": "Touchdown",
+       "share": 0.239
+      },
+      {
+       "result": "Interception",
+       "share": 0.094
+      },
+      {
+       "result": "Fumble",
+       "share": 0.0325
+      }
+     ],
+     "theyGetBall": 0.9985,
+     "clockWhenTheyGetBall": 129.69904857285928,
+     "theyScore": 0.455,
+     "keep": 0.5225,
+     "theirStart": 53.71757735352205,
+     "backAgain": 0.6145,
+     "clockBackAgain": 94.57634933550311,
+     "theyFieldGoal": 0.3915,
+     "theyTouchdown": 0.0635,
+     "handedOverNow": 0.4775,
+     "nowClock": 175.99685863874345,
+     "nowStart": 67.84607329842932,
+     "byFirstDowns": [
+      {
+       "share": 0.4361542313470205,
+       "back": 0.764638346727899,
+       "clock": 123.52552552552552
+      },
+      {
+       "share": 0.2383575363044567,
+       "back": 0.7058823529411765,
+       "clock": 73.30059523809524
+      },
+      {
+       "share": 0.18828242363545317,
+       "back": 0.3271276595744681,
+       "clock": 61.724932249322485
+      },
+      {
+       "share": 0.13720580871306962,
+       "back": 0.3795620437956204,
+       "clock": 16.78044871794872
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 15,
+    "defense": 19
+   },
+   "nflverseWp": 0.178760901093483,
+   "nflverseWpa": 0.00120739638805389,
+   "lowConfidence": false
+  }
+ ],
+ "notable": [
+  {
+   "id": "2026_08_ARI_DAL-4667",
+   "gameId": "2026_08_ARI_DAL",
+   "offense": "ARI",
+   "defense": "DAL",
+   "home": "DAL",
+   "away": "ARI",
+   "date": "2026-11-01",
+   "situation": {
+    "clock": 10,
+    "running": false,
+    "down": 2,
+    "toGo": 10,
+    "ytg": 13,
+    "margin": -6,
+    "timeouts": 0,
+    "oppTimeouts": 1
+   },
+   "snapClock": 10,
+   "description": "(:10) (Shotgun) 15-G.Minshew pass short middle to 14-Mi.Wilson for 13 yards, TOUCHDOWN.",
+   "call": "pass-middle",
+   "wpCall": 0.233,
+   "best": "pass-play-action",
+   "wpBest": 0.233,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-play-action",
+     "wp": 0.233
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.20566666666666666
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.204
+    },
+    {
+     "call": "spike",
+     "wp": 0.204
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.182
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.167
+    },
+    {
+     "call": "run",
+     "wp": 0.063
+    },
+    {
+     "call": "fg",
+     "wp": 0.0013333333333333333
+    }
+   ],
+   "reason": {
+    "text": "A run fake pulls the linebackers up and opens the middle of the field: play-action completes about 51% of the time here, for 3+ yards.",
+    "section": "play-model"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Arizona got 1 first down and scored a touchdown with 0:10 left to tie it at 30.",
+     "Dallas got the ball at the Dallas 35 with 0:06 left and ran out the clock.",
+     "The game went to overtime.",
+     "Arizona got the ball at the Arizona 35 with 10:00 left in overtime and punted 48 yards to the Dallas 29 with 8:40 left in overtime.",
+     "Dallas punted 52 yards to the Arizona 32 with 7:13 left in overtime.",
+     "Arizona got 2 first downs, reached the Dallas 24, then kicked a 42-yard field goal with 2:58 left in overtime to lead 33–30.",
+     "Arizona won 33–30 in overtime."
+    ],
+    "final": {
+     "home": 30,
+     "away": 33,
+     "overtime": true
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 24,
+    "defense": 30
+   },
+   "nflverseWp": 0.2690449655056,
+   "nflverseWpa": 0.386889511025323,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_08_KC_DEN-4572",
+   "gameId": "2026_08_KC_DEN",
+   "offense": "KC",
+   "defense": "DEN",
+   "home": "DEN",
+   "away": "KC",
+   "date": "2026-11-01",
+   "situation": {
+    "clock": 4,
+    "running": false,
+    "down": 4,
+    "toGo": 6,
+    "ytg": 6,
+    "margin": -4,
+    "timeouts": 0,
+    "oppTimeouts": 0
+   },
+   "snapClock": 4,
+   "description": "(:04) (Shotgun) 15-P.Mahomes sacked at DEN 12 for -6 yards (97-M.Roach).",
+   "call": "pass-middle",
+   "wpCall": 0.3566666666666667,
+   "best": "pass-middle",
+   "wpBest": 0.3566666666666667,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.3566666666666667
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.31733333333333336
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.294
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.222
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.144
+    },
+    {
+     "call": "run",
+     "wp": 0.10266666666666667
+    },
+    {
+     "call": "fg",
+     "wp": 0
+    }
+   ],
+   "reason": {
+    "text": "Coverage tightens in the red zone, but a quick throw over the middle still completes about 46% of the time from the 6.",
+    "section": "red-zone"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Kansas City turned it over on downs with 0:04 left.",
+     "Denver won 28–24."
+    ],
+    "final": {
+     "home": 28,
+     "away": 24,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 24,
+    "defense": 28
+   },
+   "nflverseWp": 0.375307708978653,
+   "nflverseWpa": -0.375307708978653,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_08_KC_DEN-4235",
+   "gameId": "2026_08_KC_DEN",
+   "offense": "DEN",
+   "defense": "KC",
+   "home": "DEN",
+   "away": "KC",
+   "date": "2026-11-01",
+   "situation": {
+    "clock": 151,
+    "running": false,
+    "down": 1,
+    "toGo": 10,
+    "ytg": 56,
+    "margin": -3,
+    "timeouts": 2,
+    "oppTimeouts": 2
+   },
+   "snapClock": 151,
+   "description": "(2:31) (Shotgun) 10-B.Nix pass short right to 20-J.Coleman to KC 5 for 51 yards (20-N.Williams; 32-N.Bolton).",
+   "call": "pass-sideline",
+   "wpCall": 0.4246666666666667,
+   "best": "pass-middle",
+   "wpBest": 0.42033333333333334,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-play-action",
+     "wp": 0.4246666666666667
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.42033333333333334
+    },
+    {
+     "call": "run",
+     "wp": 0.413
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.4126666666666667
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.4076666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.4033333333333333
+    },
+    {
+     "call": "spike",
+     "wp": 0.374
+    }
+   ],
+   "reason": {
+    "text": "They're ahead late, so they're playing prevent: deep and soft. Throws over the middle complete about 65% of the time against it.",
+    "section": "prevent-defense"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Denver got 2 first downs, reached the Kansas City 5, then scored a touchdown with 2:00 left to lead 28–24.",
+     "Kansas City got the ball at the Kansas City 44 with 1:56 left, got 2 first downs, reached the Denver 1, then turned it over on downs with 0:04 left.",
+     "Denver won 28–24."
+    ],
+    "final": {
+     "home": 28,
+     "away": 24,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 21,
+    "defense": 24
+   },
+   "nflverseWp": 0.423302352428436,
+   "nflverseWpa": 0.236690402030945,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_08_KC_DEN-4352",
+   "gameId": "2026_08_KC_DEN",
+   "offense": "KC",
+   "defense": "DEN",
+   "home": "DEN",
+   "away": "KC",
+   "date": "2026-11-01",
+   "situation": {
+    "clock": 110,
+    "running": true,
+    "down": 2,
+    "toGo": 4,
+    "ytg": 50,
+    "margin": -4,
+    "timeouts": 2,
+    "oppTimeouts": 2
+   },
+   "snapClock": 92,
+   "description": "(1:32) (No Huddle, Shotgun) 15-P.Mahomes pass short right to 87-T.Kelce to DEN 18 for 32 yards (26-D.Key).",
+   "call": "pass-sideline",
+   "wpCall": 0.293,
+   "best": "run",
+   "wpBest": 0.295,
+   "cost": 0.0020000000000000018,
+   "values": [
+    {
+     "call": "run",
+     "wp": 0.295
+    },
+    {
+     "call": "timeout",
+     "wp": 0.2946666666666667
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.293
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.289
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.2886666666666667
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.2876666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.2793333333333333
+    },
+    {
+     "call": "spike",
+     "wp": 0.238
+    }
+   ],
+   "reason": {
+    "text": "A run gains steady yards with little risk of a turnover.",
+    "section": "play-model"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Kansas City got 2 first downs, reached the Denver 1, then turned it over on downs with 0:04 left.",
+     "Denver won 28–24."
+    ],
+    "final": {
+     "home": 28,
+     "away": 24,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 24,
+    "defense": 28
+   },
+   "nflverseWp": 0.283133119344711,
+   "nflverseWpa": 0.233382910490036,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_08_LV_NYJ-4182",
+   "gameId": "2026_08_LV_NYJ",
+   "offense": "NYJ",
+   "defense": "LV",
+   "home": "NYJ",
+   "away": "LV",
+   "date": "2026-11-01",
+   "situation": {
+    "clock": 14,
+    "running": false,
+    "down": 1,
+    "toGo": 10,
+    "ytg": 35,
+    "margin": -5,
+    "timeouts": 0,
+    "oppTimeouts": 1
+   },
+   "snapClock": 14,
+   "description": "(:14) (Shotgun) 7-G.Smith pass deep left intended for 5-G.Wilson INTERCEPTED by 11-J.Chinn [98-M.Crosby] at LV -6. Touchback.",
+   "call": "pass-deep",
+   "wpCall": 0.144,
+   "best": "pass-deep",
+   "wpBest": 0.144,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-deep",
+     "wp": 0.144
+    },
+    {
+     "call": "spike",
+     "wp": 0.144
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.076
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.07533333333333334
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.042666666666666665
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.036
+    },
+    {
+     "call": "run",
+     "wp": 0.016
+    },
+    {
+     "call": "fg",
+     "wp": 0.0013333333333333333
+    }
+   ],
+   "reason": {
+    "text": "You need a big play: 35 yards with 0:14 left is too far to go in small chunks. A deep pass completes about 28% of the time, for 20+ yards.",
+    "section": "prevent-defense"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "The Jets threw an interception with 0:14 left.",
+     "Las Vegas got the ball at the Las Vegas 20 with 0:07 left and knelt to run out the clock.",
+     "Las Vegas won 38–33."
+    ],
+    "final": {
+     "home": 33,
+     "away": 38,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 33,
+    "defense": 38
+   },
+   "nflverseWp": 0.206168875098228,
+   "nflverseWpa": -0.18000839650631,
+   "lowConfidence": false
+  }
+ ]
+}

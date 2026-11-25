@@ -1,0 +1,925 @@
+{
+ "season": 2026,
+ "week": 11,
+ "generatedAt": "2026-11-25T18:03:50.017Z",
+ "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
+ "games": 13,
+ "evaluated": 71,
+ "agreement": {
+  "plays": 71,
+  "meanAbsDiff": 0.05802690063647823,
+  "within10": 0.8309859154929577
+ },
+ "worst": [
+  {
+   "id": "2026_11_CIN_WAS-3780",
+   "gameId": "2026_11_CIN_WAS",
+   "offense": "WAS",
+   "defense": "CIN",
+   "home": "WAS",
+   "away": "CIN",
+   "date": "2026-11-23",
+   "situation": {
+    "clock": 189,
+    "running": true,
+    "down": 4,
+    "toGo": 1,
+    "ytg": 24,
+    "margin": -1,
+    "timeouts": 3,
+    "oppTimeouts": 3
+   },
+   "snapClock": 150,
+   "description": "(2:30) 19-D.Stevens 41 yard field goal is GOOD, Center-69-T.Ott, Holder-10-T.Way.",
+   "call": "fg",
+   "wpCall": 0.41,
+   "best": "run",
+   "wpBest": 0.6103333333333333,
+   "cost": 0.2003333333333333,
+   "values": [
+    {
+     "call": "run",
+     "wp": 0.6103333333333333
+    },
+    {
+     "call": "timeout",
+     "wp": 0.5876666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.5763333333333334
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.5066666666666667
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.49633333333333335
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.4856666666666667
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.41433333333333333
+    },
+    {
+     "call": "fg",
+     "wp": 0.41
+    }
+   ],
+   "reason": {
+    "text": "A field goal is enough and you're in range. A run drains the clock and protects the ball before the kick.",
+    "section": "field-goal-endgame"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Washington kicked a 41-yard field goal with 2:30 left to lead 19–17.",
+     "Cincinnati got the ball at the Cincinnati 23 with 2:26 left, got 2 first downs, reached the Washington 30, then kicked a 56-yard field goal with 0:50 left to lead 20–19.",
+     "Washington got the ball at the Washington 28 with 0:46 left, got 2 first downs, reached the Cincinnati 8, then kicked a 26-yard field goal with 0:04 left to lead 22–20.",
+     "Washington won 22–20."
+    ],
+    "final": {
+     "home": 22,
+     "away": 20,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.4015,
+     "drive": [
+      {
+       "result": "Field goal",
+       "share": 0.828
+      },
+      {
+       "result": "Missed field goal",
+       "share": 0.172
+      }
+     ],
+     "theyGetBall": 1,
+     "clockWhenTheyGetBall": 141.688,
+     "theyScore": 0.489,
+     "keep": 0,
+     "theirStart": 31,
+     "backAgain": 0.7025,
+     "clockBackAgain": 64.73032819296168,
+     "theyFieldGoal": 0.3515,
+     "theyTouchdown": 0.1375,
+     "handedOverNow": 0.172,
+     "nowClock": 145,
+     "nowStart": 31,
+     "byFirstDowns": [
+      {
+       "share": 0.216,
+       "back": 1,
+       "clock": 107.70833333333333
+      },
+      {
+       "share": 0.1075,
+       "back": 1,
+       "clock": 55.78759689922481
+      },
+      {
+       "share": 0.2065,
+       "back": 0.7191283292978208,
+       "clock": 57.01066217732883
+      },
+      {
+       "share": 0.47,
+       "back": 0.49042553191489363,
+       "clock": 33.60002410219329
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.60475,
+     "drive": [
+      {
+       "result": "Turnover on downs",
+       "share": 0.338
+      },
+      {
+       "result": "Touchdown",
+       "share": 0.3355
+      },
+      {
+       "result": "Field goal",
+       "share": 0.2985
+      }
+     ],
+     "theyGetBall": 0.926,
+     "clockWhenTheyGetBall": 96.84323254139669,
+     "theyScore": 0.167,
+     "keep": 0.702,
+     "theirStart": 22.795081967213115,
+     "backAgain": 0.5775,
+     "clockBackAgain": 55.8558441558441,
+     "theyFieldGoal": 0.0795,
+     "theyTouchdown": 0.0875,
+     "handedOverNow": 0.292,
+     "nowClock": 145.986301369863,
+     "nowStart": 25.05821917808219,
+     "byFirstDowns": [
+      {
+       "share": 0.3331533477321814,
+       "back": 0.8849270664505673,
+       "clock": 76.46754171754172
+      },
+      {
+       "share": 0.24244060475161988,
+       "back": 0.6659242761692651,
+       "clock": 40.014864362690446
+      },
+      {
+       "share": 0.24568034557235421,
+       "back": 0.34505494505494505,
+       "clock": 39.44373673036094
+      },
+      {
+       "share": 0.1787257019438445,
+       "back": 0.4622356495468278,
+       "clock": 30.098765432098762
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 16,
+    "defense": 17
+   },
+   "nflverseWp": 0.591391146183014,
+   "nflverseWpa": 0.0550943911075592,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_11_CIN_WAS-4047",
+   "gameId": "2026_11_CIN_WAS",
+   "offense": "WAS",
+   "defense": "CIN",
+   "home": "WAS",
+   "away": "CIN",
+   "date": "2026-11-23",
+   "situation": {
+    "clock": 34,
+    "running": true,
+    "down": 1,
+    "toGo": 10,
+    "ytg": 50,
+    "margin": -1,
+    "timeouts": 0,
+    "oppTimeouts": 2
+   },
+   "snapClock": 24,
+   "description": "(:24) (No Huddle) 5-J.Daniels spiked the ball to stop the clock.",
+   "call": "spike",
+   "wpCall": 0.3273333333333333,
+   "best": "pass-middle",
+   "wpBest": 0.422,
+   "cost": 0.09466666666666668,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.422
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.4046666666666667
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.38133333333333336
+    },
+    {
+     "call": "run",
+     "wp": 0.37533333333333335
+    },
+    {
+     "call": "spike",
+     "wp": 0.3273333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.32
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.30733333333333335
+    }
+   ],
+   "reason": {
+    "text": "They're ahead late, so they're playing prevent: deep and soft. Throws over the middle complete about 65% of the time against it.",
+    "section": "prevent-defense"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Washington got 1 first down, reached the Cincinnati 8, then kicked a 26-yard field goal with 0:04 left to lead 22–20.",
+     "Washington won 22–20."
+    ],
+    "final": {
+     "home": 22,
+     "away": 20,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.326,
+     "drive": [
+      {
+       "result": "Field goal",
+       "share": 0.2775
+      },
+      {
+       "result": "Time ran out",
+       "share": 0.2555
+      },
+      {
+       "result": "Turnover on downs",
+       "share": 0.2355
+      },
+      {
+       "result": "Interception",
+       "share": 0.137
+      }
+     ],
+     "theyGetBall": 0.486,
+     "clockWhenTheyGetBall": 7.434156378600823,
+     "theyScore": 0.0015,
+     "keep": 1,
+     "theirStart": 41.65183246073298,
+     "backAgain": 0.0025,
+     "clockBackAgain": 1.4,
+     "theyFieldGoal": 0,
+     "theyTouchdown": 0.0015,
+     "handedOverNow": 0,
+     "nowClock": null,
+     "nowStart": null,
+     "byFirstDowns": [
+      {
+       "share": 0.926954732510288,
+       "back": 0.005549389567147614,
+       "clock": 1.4
+      },
+      {
+       "share": 0.06995884773662552,
+       "back": 0,
+       "clock": null
+      },
+      {
+       "share": 0.0030864197530864196,
+       "back": 0,
+       "clock": null
+      },
+      {
+       "share": 0,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.4265,
+     "drive": [
+      {
+       "result": "Field goal",
+       "share": 0.4105
+      },
+      {
+       "result": "Missed field goal",
+       "share": 0.2505
+      },
+      {
+       "result": "Time ran out",
+       "share": 0.1445
+      },
+      {
+       "result": "Turnover on downs",
+       "share": 0.1005
+      }
+     ],
+     "theyGetBall": 0.1085,
+     "clockWhenTheyGetBall": 8.110599078341014,
+     "theyScore": 0.0005,
+     "keep": 0.969,
+     "theirStart": 38.50555555555555,
+     "backAgain": 0.0005,
+     "clockBackAgain": 1,
+     "theyFieldGoal": 0,
+     "theyTouchdown": 0.0005,
+     "handedOverNow": 0.028,
+     "nowClock": 15.946428571428571,
+     "nowStart": 39.339285714285715,
+     "byFirstDowns": [
+      {
+       "share": 0.9170506912442397,
+       "back": 0.005025125628140704,
+       "clock": 1
+      },
+      {
+       "share": 0.07834101382488479,
+       "back": 0,
+       "clock": null
+      },
+      {
+       "share": 0.004608294930875576,
+       "back": 0,
+       "clock": null
+      },
+      {
+       "share": 0,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 19,
+    "defense": 20
+   },
+   "nflverseWp": 0.464407742023468,
+   "nflverseWpa": -0.0400789678096771,
+   "lowConfidence": false
+  }
+ ],
+ "notable": [
+  {
+   "id": "2026_11_CIN_WAS-4070",
+   "gameId": "2026_11_CIN_WAS",
+   "offense": "WAS",
+   "defense": "CIN",
+   "home": "WAS",
+   "away": "CIN",
+   "date": "2026-11-23",
+   "situation": {
+    "clock": 23,
+    "running": false,
+    "down": 2,
+    "toGo": 10,
+    "ytg": 50,
+    "margin": -1,
+    "timeouts": 0,
+    "oppTimeouts": 2
+   },
+   "snapClock": 23,
+   "description": "(:23) (Shotgun) 5-J.Daniels pass deep middle to 14-A.Williams to CIN 8 for 42 yards (0-D.Turner).",
+   "call": "pass-deep",
+   "wpCall": 0.428,
+   "best": "pass-middle",
+   "wpBest": 0.428,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.428
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.41
+    },
+    {
+     "call": "run",
+     "wp": 0.37066666666666664
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.3606666666666667
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.3273333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.31666666666666665
+    },
+    {
+     "call": "spike",
+     "wp": 0.22733333333333333
+    }
+   ],
+   "reason": {
+    "text": "They're ahead late, so they're playing prevent: deep and soft. Throws over the middle complete about 65% of the time against it.",
+    "section": "prevent-defense"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Washington got 1 first down, reached the Cincinnati 8, then kicked a 26-yard field goal with 0:04 left to lead 22–20.",
+     "Washington won 22–20."
+    ],
+    "final": {
+     "home": 22,
+     "away": 20,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 19,
+    "defense": 20
+   },
+   "nflverseWp": 0.424328774213791,
+   "nflverseWpa": 0.372926861047745,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_11_BAL_CAR-4502",
+   "gameId": "2026_11_BAL_CAR",
+   "offense": "BAL",
+   "defense": "CAR",
+   "home": "CAR",
+   "away": "BAL",
+   "date": "2026-11-22",
+   "situation": {
+    "clock": 49,
+    "running": true,
+    "down": 1,
+    "toGo": 10,
+    "ytg": 68,
+    "margin": -2,
+    "timeouts": 2,
+    "oppTimeouts": 2
+   },
+   "snapClock": 36,
+   "description": "(:36) (No Huddle, Shotgun) 11-J.Brissett pass short right intended for 7-R.Bateman INTERCEPTED by 33-T.Dodson (24-W.Lee) [98-T.Wharton] at BAL 44. 33-T.Dodson to BAL 44 for no gain.",
+   "call": "pass-sideline",
+   "wpCall": 0.404,
+   "best": "timeout",
+   "wpBest": 0.428,
+   "cost": 0.023999999999999966,
+   "values": [
+    {
+     "call": "timeout",
+     "wp": 0.428
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.404
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.39266666666666666
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.38266666666666665
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.372
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.3606666666666667
+    },
+    {
+     "call": "spike",
+     "wp": 0.3566666666666667
+    },
+    {
+     "call": "run",
+     "wp": 0.34
+    }
+   ],
+   "reason": {
+    "text": "The clock was running with 0:49 left. A timeout saves the 13 seconds a hurry-up snap would burn.",
+    "section": "timeouts"
+   },
+   "against": {
+    "text": "They're ahead late and playing prevent, with safeties deep: a deep pass completes only about 28% of the time and is picked off about 8%. Shorter throws were the better bet.",
+    "section": "prevent-defense"
+   },
+   "aftermath": {
+    "story": [
+     "Baltimore threw an interception with 0:36 left.",
+     "Carolina got the ball at the Baltimore 44 with 0:24 left and knelt to run out the clock, while Baltimore used a timeout.",
+     "Carolina won 35–33."
+    ],
+    "final": {
+     "home": 35,
+     "away": 33,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.394,
+     "drive": [
+      {
+       "result": "Field goal",
+       "share": 0.362
+      },
+      {
+       "result": "Turnover on downs",
+       "share": 0.232
+      },
+      {
+       "result": "Interception",
+       "share": 0.207
+      },
+      {
+       "result": "Missed field goal",
+       "share": 0.1065
+      }
+     ],
+     "theyGetBall": 0.6105,
+     "clockWhenTheyGetBall": 13.819000819000818,
+     "theyScore": 0.001,
+     "keep": 0.9205,
+     "theirStart": 53.45614035087719,
+     "backAgain": 0.003,
+     "clockBackAgain": 3,
+     "theyFieldGoal": 0,
+     "theyTouchdown": 0.001,
+     "handedOverNow": 0.0725,
+     "nowClock": 29.896551724137932,
+     "nowStart": 44.04827586206896,
+     "byFirstDowns": [
+      {
+       "share": 0.9557739557739557,
+       "back": 0.004284490145672665,
+       "clock": 3.4
+      },
+      {
+       "share": 0.03767403767403767,
+       "back": 0,
+       "clock": null
+      },
+      {
+       "share": 0.006552006552006552,
+       "back": 0.125,
+       "clock": 1
+      },
+      {
+       "share": 0,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.411,
+     "drive": [
+      {
+       "result": "Field goal",
+       "share": 0.3795
+      },
+      {
+       "result": "Turnover on downs",
+       "share": 0.2675
+      },
+      {
+       "result": "Interception",
+       "share": 0.1555
+      },
+      {
+       "result": "Missed field goal",
+       "share": 0.101
+      }
+     ],
+     "theyGetBall": 0.5385,
+     "clockWhenTheyGetBall": 21.69359331476323,
+     "theyScore": 0.006,
+     "keep": 1,
+     "theirStart": 54.903803131991054,
+     "backAgain": 0.012,
+     "clockBackAgain": 6.625,
+     "theyFieldGoal": 0.005,
+     "theyTouchdown": 0.001,
+     "handedOverNow": 0,
+     "nowClock": null,
+     "nowStart": null,
+     "byFirstDowns": [
+      {
+       "share": 0.9322191272051996,
+       "back": 0.018924302788844622,
+       "clock": 7.157894736842105
+      },
+      {
+       "share": 0.04642525533890436,
+       "back": 0.06,
+       "clock": 4
+      },
+      {
+       "share": 0.017641597028783658,
+       "back": 0.10526315789473684,
+       "clock": 5.5
+      },
+      {
+       "share": 0.003714020427112349,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 33,
+    "defense": 35
+   },
+   "nflverseWp": 0.341030120849609,
+   "nflverseWpa": -0.308879494667053,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_11_CIN_WAS-3966",
+   "gameId": "2026_11_CIN_WAS",
+   "offense": "CIN",
+   "defense": "WAS",
+   "home": "WAS",
+   "away": "CIN",
+   "date": "2026-11-23",
+   "situation": {
+    "clock": 50,
+    "running": false,
+    "down": 4,
+    "toGo": 14,
+    "ytg": 37,
+    "margin": -2,
+    "timeouts": 2,
+    "oppTimeouts": 0
+   },
+   "snapClock": 50,
+   "description": "(:50) 2-E.McPherson 56 yard field goal is GOOD, Center-46-W.Wagner, Holder-8-R.Rehkow.",
+   "call": "fg",
+   "wpCall": 0.456,
+   "best": "fg",
+   "wpBest": 0.456,
+   "cost": 0,
+   "values": [
+    {
+     "call": "fg",
+     "wp": 0.456
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.24066666666666667
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.202
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.14
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.13266666666666665
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.13066666666666665
+    },
+    {
+     "call": "run",
+     "wp": 0.04933333333333333
+    }
+   ],
+   "reason": {
+    "text": "A 55-yard try is good about 68% of the time, and it wins it.",
+    "section": "field-goal-endgame"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Cincinnati kicked a 56-yard field goal with 0:50 left to lead 20–19.",
+     "Washington got the ball at the Washington 28 with 0:46 left, got 2 first downs, reached the Cincinnati 8, then kicked a 26-yard field goal with 0:04 left to lead 22–20.",
+     "Washington won 22–20."
+    ],
+    "final": {
+     "home": 22,
+     "away": 20,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 17,
+    "defense": 19
+   },
+   "nflverseWp": 0.360892951488495,
+   "nflverseWpa": 0.246062278747559,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_11_CIN_WAS-4118",
+   "gameId": "2026_11_CIN_WAS",
+   "offense": "WAS",
+   "defense": "CIN",
+   "home": "WAS",
+   "away": "CIN",
+   "date": "2026-11-23",
+   "situation": {
+    "clock": 4,
+    "running": false,
+    "down": 2,
+    "toGo": 8,
+    "ytg": 8,
+    "margin": -1,
+    "timeouts": 0,
+    "oppTimeouts": 2
+   },
+   "snapClock": 4,
+   "description": "(:04) 19-D.Stevens 26 yard field goal is GOOD, Center-69-T.Ott, Holder-10-T.Way.",
+   "call": "fg",
+   "wpCall": 0.9833333333333333,
+   "best": "fg",
+   "wpBest": 0.9833333333333333,
+   "cost": 0,
+   "values": [
+    {
+     "call": "fg",
+     "wp": 0.9833333333333333
+    },
+    {
+     "call": "spike",
+     "wp": 0.9833333333333333
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.322
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.292
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.24
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.20933333333333334
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.14133333333333334
+    },
+    {
+     "call": "run",
+     "wp": 0.06866666666666667
+    }
+   ],
+   "reason": {
+    "text": "A 26-yard try is good about 98% of the time, and it wins it.",
+    "section": "field-goal-endgame"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Washington kicked a 26-yard field goal with 0:04 left to lead 22–20.",
+     "Washington won 22–20."
+    ],
+    "final": {
+     "home": 22,
+     "away": 20,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 19,
+    "defense": 20
+   },
+   "nflverseWp": 0.754405915737152,
+   "nflverseWpa": 0.245594084262848,
+   "lowConfidence": true
+  },
+  {
+   "id": "2026_11_CIN_WAS-3848",
+   "gameId": "2026_11_CIN_WAS",
+   "offense": "CIN",
+   "defense": "WAS",
+   "home": "WAS",
+   "away": "CIN",
+   "date": "2026-11-23",
+   "situation": {
+    "clock": 120,
+    "running": false,
+    "down": 1,
+    "toGo": 10,
+    "ytg": 65,
+    "margin": -2,
+    "timeouts": 3,
+    "oppTimeouts": 3
+   },
+   "snapClock": 120,
+   "description": "(2:00) (Shotgun) 9-J.Burrow pass deep right to 88-M.Gesicki to WAS 33 for 32 yards (39-J.Reaves).",
+   "call": "pass-deep",
+   "wpCall": 0.5796666666666667,
+   "best": "run",
+   "wpBest": 0.5753333333333334,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.5796666666666667
+    },
+    {
+     "call": "run",
+     "wp": 0.5753333333333334
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.5696666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.5633333333333334
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.555
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.5496666666666666
+    },
+    {
+     "call": "spike",
+     "wp": 0.5196666666666667
+    }
+   ],
+   "reason": {
+    "text": "A run gains steady yards with little risk, and you have time to spare.",
+    "section": "play-model"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Cincinnati got 1 first down, reached the Washington 30, then kicked a 56-yard field goal with 0:50 left to lead 20–19.",
+     "Washington got the ball at the Washington 28 with 0:46 left, got 2 first downs, reached the Cincinnati 8, then kicked a 26-yard field goal with 0:04 left to lead 22–20.",
+     "Washington won 22–20."
+    ],
+    "final": {
+     "home": 22,
+     "away": 20,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 17,
+    "defense": 19
+   },
+   "nflverseWp": 0.356164276599884,
+   "nflverseWpa": 0.167810797691345,
+   "lowConfidence": true
+  }
+ ]
+}

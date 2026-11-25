@@ -1,10 +1,10 @@
 {
  "season": 2026,
- "generatedAt": "2026-11-10T01:10:51.447Z",
+ "generatedAt": "2026-11-25T18:03:50.017Z",
  "weeks": [
   {
    "week": 1,
-   "worst": 2
+   "worst": 3
   },
   {
    "week": 2,
@@ -12,31 +12,39 @@
   },
   {
    "week": 3,
-   "worst": 2
-  },
-  {
-   "week": 4,
-   "worst": 1
-  },
-  {
-   "week": 5,
-   "worst": 3
-  },
-  {
-   "week": 6,
    "worst": 0
   },
   {
-   "week": 7,
-   "worst": 1
-  },
-  {
-   "week": 8,
+   "week": 4,
    "worst": 2
   },
   {
-   "week": 9,
+   "week": 5,
+   "worst": 2
+  },
+  {
+   "week": 6,
    "worst": 1
+  },
+  {
+   "week": 7,
+   "worst": 0
+  },
+  {
+   "week": 8,
+   "worst": 1
+  },
+  {
+   "week": 9,
+   "worst": 2
+  },
+  {
+   "week": 10,
+   "worst": 0
+  },
+  {
+   "week": 11,
+   "worst": 2
   }
  ]
 }

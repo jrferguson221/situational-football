@@ -1,14 +1,14 @@
 {
  "season": 2026,
  "week": 1,
- "generatedAt": "2026-11-10T01:10:51.447Z",
+ "generatedAt": "2026-11-25T18:03:50.017Z",
  "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
  "games": 16,
  "evaluated": 107,
  "agreement": {
   "plays": 107,
-  "meanAbsDiff": 0.03440701229308625,
-  "within10": 0.9532710280373832
+  "meanAbsDiff": 0.04226581274664668,
+  "within10": 0.9158878504672897
  },
  "worst": [
   {
@@ -32,10 +32,10 @@
    "snapClock": 6,
    "description": "(:06) (Shotgun) 6-T.Shough pass incomplete short right.",
    "call": "pass-sideline",
-   "wpCall": 0.6563333333333333,
+   "wpCall": 0.611,
    "best": "spike",
    "wpBest": 0.75,
-   "cost": 0.09366666666666668,
+   "cost": 0.139,
    "values": [
     {
      "call": "spike",
@@ -47,23 +47,23 @@
     },
     {
      "call": "pass-sideline",
-     "wp": 0.6563333333333333
+     "wp": 0.611
     },
     {
      "call": "pass-middle",
-     "wp": 0.643
+     "wp": 0.5626666666666666
     },
     {
      "call": "pass-screen",
-     "wp": 0.5973333333333334
-    },
-    {
-     "call": "run",
-     "wp": 0.536
+     "wp": 0.5533333333333333
     },
     {
      "call": "pass-deep",
      "wp": 0.522
+    },
+    {
+     "call": "run",
+     "wp": 0.5183333333333333
     },
     {
      "call": "pass-play-action",
@@ -95,19 +95,19 @@
    },
    "detail": {
     "their": {
-     "wp": 0.65625,
+     "wp": 0.6105,
      "drive": [
       {
        "result": "Time ran out",
-       "share": 0.4255
+       "share": 0.5485
       },
       {
        "result": "Field goal",
-       "share": 0.3125
+       "share": 0.221
       },
       {
        "result": "Missed field goal",
-       "share": 0.2385
+       "share": 0.207
       }
      ],
      "theyGetBall": 0.023,
@@ -203,6 +203,203 @@
    "lowConfidence": false
   },
   {
+   "id": "2026_01_NO_DET-4601",
+   "gameId": "2026_01_NO_DET",
+   "offense": "NO",
+   "defense": "DET",
+   "home": "DET",
+   "away": "NO",
+   "date": "2026-09-13",
+   "situation": {
+    "clock": 73,
+    "running": true,
+    "down": 1,
+    "toGo": 9,
+    "ytg": 9,
+    "margin": -7,
+    "timeouts": 2,
+    "oppTimeouts": 3
+   },
+   "snapClock": 73,
+   "description": "Timeout #2 by NO at 01:13.",
+   "call": "timeout",
+   "wpCall": 0.243,
+   "best": "pass-middle",
+   "wpBest": 0.343,
+   "cost": 0.10000000000000003,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.343
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.3383333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.3343333333333333
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.331
+    },
+    {
+     "call": "run",
+     "wp": 0.32033333333333336
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.3
+    },
+    {
+     "call": "timeout",
+     "wp": 0.243
+    },
+    {
+     "call": "spike",
+     "wp": 0.20333333333333334
+    },
+    {
+     "call": "fg",
+     "wp": 0.013333333333333334
+    }
+   ],
+   "reason": {
+    "text": "Coverage tightens in the red zone, but a quick throw over the middle still completes about 50% of the time from the 9.",
+    "section": "red-zone"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "New Orleans got 1 first down and scored a touchdown with 1:13 left to tie it at 24.",
+     "Detroit got the ball at the Detroit 35 with 1:07 left and punted 56 yards to the New Orleans 20 with 0:37 left.",
+     "New Orleans got 2 first downs and missed a 62-yard field goal with 0:02 left.",
+     "The game went to overtime.",
+     "Detroit got the ball at the Detroit 30 with 10:00 left in overtime, got 5 first downs, reached the New Orleans 4, then scored a touchdown with 5:07 left in overtime to lead 31–24.",
+     "New Orleans got the ball at the New Orleans 20 with 5:04 left in overtime, got 4 first downs, reached the Detroit 2, then scored a touchdown with 1:34 left in overtime to make it 30–31.",
+     "Detroit won 31–30 in overtime."
+    ],
+    "final": {
+     "home": 31,
+     "away": 30,
+     "overtime": true
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.24175,
+     "drive": [
+      {
+       "result": "Touchdown",
+       "share": 0.726
+      },
+      {
+       "result": "Turnover on downs",
+       "share": 0.1955
+      },
+      {
+       "result": "Interception",
+       "share": 0.0645
+      }
+     ],
+     "theyGetBall": 0.9995,
+     "clockWhenTheyGetBall": 57.74287143571786,
+     "theyScore": 0.272,
+     "keep": 1,
+     "theirStart": 11.38,
+     "backAgain": 0.419,
+     "clockBackAgain": 27.84069212410501,
+     "theyFieldGoal": 0.245,
+     "theyTouchdown": 0.027,
+     "handedOverNow": 0,
+     "nowClock": null,
+     "nowStart": null,
+     "byFirstDowns": [
+      {
+       "share": 0.5482741370685342,
+       "back": 0.4352189781021898,
+       "clock": 33.15723270440252
+      },
+      {
+       "share": 0.0720360180090045,
+       "back": 0.4652777777777778,
+       "clock": 17.97761194029851
+      },
+      {
+       "share": 0.1535767883941971,
+       "back": 0.6938110749185668,
+       "clock": 23.544600938967136
+      },
+      {
+       "share": 0.22611305652826413,
+       "back": 0.17920353982300885,
+       "clock": 15.987654320987655
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.34625,
+     "drive": [
+      {
+       "result": "Touchdown",
+       "share": 0.725
+      },
+      {
+       "result": "Turnover on downs",
+       "share": 0.1955
+      },
+      {
+       "result": "Interception",
+       "share": 0.063
+      }
+     ],
+     "theyGetBall": 0.9995,
+     "clockWhenTheyGetBall": 23.595797898949474,
+     "theyScore": 0,
+     "keep": 0.6765,
+     "theirStart": 11.26086956521739,
+     "backAgain": 0,
+     "clockBackAgain": null,
+     "theyFieldGoal": 0,
+     "theyTouchdown": 0,
+     "handedOverNow": 0.0345,
+     "nowClock": 33.95652173913044,
+     "nowStart": 18.318840579710145,
+     "byFirstDowns": [
+      {
+       "share": 1,
+       "back": 0,
+       "clock": null
+      },
+      {
+       "share": 0,
+       "back": 0,
+       "clock": null
+      },
+      {
+       "share": 0,
+       "back": 0,
+       "clock": null
+      },
+      {
+       "share": 0,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    }
+   },
+   "playClockLeft": 36,
+   "score": {
+    "offense": 17,
+    "defense": 24
+   },
+   "nflverseWp": 0.234813630580902,
+   "nflverseWpa": null,
+   "lowConfidence": false
+  },
+  {
    "id": "2026_01_NO_DET-4687",
    "gameId": "2026_01_NO_DET",
    "offense": "DET",
@@ -225,24 +422,24 @@
    "call": "punt",
    "wpCall": 0.5,
    "best": "run",
-   "wpBest": 0.587,
-   "cost": 0.08699999999999997,
+   "wpBest": 0.585,
+   "cost": 0.08499999999999996,
    "values": [
     {
      "call": "run",
-     "wp": 0.587
+     "wp": 0.585
     },
     {
      "call": "pass-screen",
-     "wp": 0.554
+     "wp": 0.5493333333333333
     },
     {
      "call": "pass-middle",
-     "wp": 0.516
+     "wp": 0.507
     },
     {
      "call": "pass-play-action",
-     "wp": 0.515
+     "wp": 0.5053333333333333
     },
     {
      "call": "punt",
@@ -250,15 +447,11 @@
     },
     {
      "call": "pass-sideline",
-     "wp": 0.4713333333333333
+     "wp": 0.4693333333333333
     },
     {
      "call": "pass-deep",
-     "wp": 0.413
-    },
-    {
-     "call": "kneel",
-     "wp": 0.20366666666666666
+     "wp": 0.403
     }
    ],
    "reason": {
@@ -329,57 +522,57 @@
      ]
     },
     "best": {
-     "wp": 0.57825,
+     "wp": 0.58175,
      "drive": [
       {
        "result": "Field goal",
-       "share": 0.3495
+       "share": 0.304
       },
       {
        "result": "Turnover on downs",
-       "share": 0.29
-      },
-      {
-       "result": "Missed field goal",
-       "share": 0.121
+       "share": 0.288
       },
       {
        "result": "Punt",
-       "share": 0.116
+       "share": 0.131
+      },
+      {
+       "result": "Time ran out",
+       "share": 0.104
       }
      ],
-     "theyGetBall": 0.7375,
-     "clockWhenTheyGetBall": 19.45491525423729,
-     "theyScore": 0.224,
+     "theyGetBall": 0.552,
+     "clockWhenTheyGetBall": 23.502717391304348,
+     "theyScore": 0.1895,
      "keep": 0.708,
-     "theirStart": 46.01347449470645,
-     "backAgain": 0.2995,
-     "clockBackAgain": 10.48914858096828,
-     "theyFieldGoal": 0.21,
-     "theyTouchdown": 0.014,
+     "theirStart": 41.375,
+     "backAgain": 0.116,
+     "clockBackAgain": 11.90948275862069,
+     "theyFieldGoal": 0.1725,
+     "theyTouchdown": 0.017,
      "handedOverNow": 0.292,
      "nowClock": 32.986301369863014,
      "nowStart": 57.05821917808219,
      "byFirstDowns": [
       {
-       "share": 0.5905084745762712,
-       "back": 0.22043628013777267,
-       "clock": 12.442708333333334
+       "share": 0.6440217391304348,
+       "back": 0.30239099859353025,
+       "clock": 12.130232558139534
       },
       {
-       "share": 0.31864406779661014,
-       "back": 0.6957446808510638,
-       "clock": 10
+       "share": 0.24456521739130435,
+       "back": 0.06296296296296296,
+       "clock": 9.117647058823529
       },
       {
-       "share": 0.08813559322033898,
-       "back": 0.5923076923076923,
-       "clock": 7.935064935064935
+       "share": 0.09963768115942029,
+       "back": 0,
+       "clock": null
       },
       {
-       "share": 0.002711864406779661,
-       "back": 0.75,
-       "clock": 4.333333333333333
+       "share": 0.01177536231884058,
+       "back": 0,
+       "clock": null
       }
      ]
     }
@@ -416,34 +609,34 @@
    "snapClock": 26,
    "description": "(:26) (Shotgun) 10-D.Maye pass deep right intended for 13-M.Hollins INTERCEPTED by 29-J.Jobe [0-D.Lawrence] at SEA -3. Touchback.",
    "call": "pass-sideline",
-   "wpCall": 0.5626666666666666,
-   "best": "pass-deep",
-   "wpBest": 0.5626666666666666,
+   "wpCall": 0.5616666666666666,
+   "best": "pass-play-action",
+   "wpBest": 0.5616666666666666,
    "cost": 0,
    "values": [
     {
+     "call": "pass-play-action",
+     "wp": 0.5616666666666666
+    },
+    {
      "call": "pass-deep",
-     "wp": 0.5626666666666666
+     "wp": 0.56
     },
     {
      "call": "pass-middle",
-     "wp": 0.5403333333333333
+     "wp": 0.5533333333333333
     },
     {
      "call": "pass-screen",
-     "wp": 0.5323333333333333
-    },
-    {
-     "call": "pass-play-action",
-     "wp": 0.527
+     "wp": 0.543
     },
     {
      "call": "pass-sideline",
-     "wp": 0.5263333333333333
+     "wp": 0.5376666666666666
     },
     {
      "call": "run",
-     "wp": 0.5033333333333333
+     "wp": 0.5133333333333333
     },
     {
      "call": "fg",
@@ -452,11 +645,15 @@
     {
      "call": "spike",
      "wp": 0.468
+    },
+    {
+     "call": "kneel",
+     "wp": 0.4613333333333333
     }
    ],
    "reason": {
-    "text": "From the 16 there's no deep field: a deep pass is a throw into the end zone, and it scores about 23% of the time.",
-    "section": "red-zone"
+    "text": "A run fake pulls the linebackers up and opens the middle of the field: play-action completes about 54% of the time here, for 3+ yards.",
+    "section": "play-model"
    },
    "against": null,
    "aftermath": {
@@ -502,42 +699,42 @@
    "snapClock": 101,
    "description": "(1:41) (Shotgun) 17-J.Allen pass deep middle to 5-J.Palmer for 34 yards, TOUCHDOWN.",
    "call": "pass-deep",
-   "wpCall": 0.5146666666666667,
+   "wpCall": 0.5603333333333333,
    "best": "pass-play-action",
-   "wpBest": 0.5146666666666667,
+   "wpBest": 0.5603333333333333,
    "cost": 0,
    "values": [
     {
      "call": "pass-play-action",
-     "wp": 0.5146666666666667
-    },
-    {
-     "call": "pass-screen",
-     "wp": 0.496
+     "wp": 0.5603333333333333
     },
     {
      "call": "pass-middle",
-     "wp": 0.496
-    },
-    {
-     "call": "pass-sideline",
-     "wp": 0.4726666666666667
-    },
-    {
-     "call": "pass-deep",
-     "wp": 0.4703333333333333
+     "wp": 0.545
     },
     {
      "call": "run",
-     "wp": 0.44033333333333335
+     "wp": 0.5203333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.5093333333333333
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.5083333333333333
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.46166666666666667
     },
     {
      "call": "fg",
-     "wp": 0.38066666666666665
+     "wp": 0.37433333333333335
     },
     {
      "call": "spike",
-     "wp": 0.378
+     "wp": 0.371
     }
    ],
    "reason": {
@@ -565,7 +762,7 @@
     "defense": 31
    },
    "nflverseWp": 0.503744661808014,
-   "nflverseWpa": 0.32445606553182,
+   "nflverseWpa": 0.309629342705011,
    "lowConfidence": false
   },
   {
@@ -604,11 +801,11 @@
     },
     {
      "call": "pass-sideline",
-     "wp": 0.17133333333333334
+     "wp": 0.184
     },
     {
      "call": "pass-play-action",
-     "wp": 0.164
+     "wp": 0.17533333333333334
     },
     {
      "call": "pass-middle",
@@ -616,7 +813,7 @@
     },
     {
      "call": "pass-screen",
-     "wp": 0.13266666666666665
+     "wp": 0.13466666666666666
     },
     {
      "call": "run",
@@ -675,42 +872,42 @@
    "snapClock": 25,
    "description": "(:25) (Shotgun) 7-C.Stroud sacked at BUF 18 for -9 yards (96-D.Walker).",
    "call": "pass-middle",
-   "wpCall": 0.5146666666666667,
+   "wpCall": 0.613,
    "best": "pass-middle",
-   "wpBest": 0.5146666666666667,
+   "wpBest": 0.613,
    "cost": 0,
    "values": [
     {
      "call": "pass-middle",
-     "wp": 0.5146666666666667
+     "wp": 0.613
     },
     {
      "call": "pass-play-action",
-     "wp": 0.503
-    },
-    {
-     "call": "pass-sideline",
-     "wp": 0.4703333333333333
-    },
-    {
-     "call": "pass-deep",
-     "wp": 0.4673333333333333
+     "wp": 0.6123333333333333
     },
     {
      "call": "pass-screen",
-     "wp": 0.4523333333333333
+     "wp": 0.596
     },
     {
-     "call": "spike",
-     "wp": 0.3943333333333333
+     "call": "pass-sideline",
+     "wp": 0.5906666666666667
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.562
     },
     {
      "call": "run",
-     "wp": 0.378
+     "wp": 0.558
+    },
+    {
+     "call": "spike",
+     "wp": 0.5273333333333333
     },
     {
      "call": "fg",
-     "wp": 0.018666666666666668
+     "wp": 0.021333333333333333
     }
    ],
    "reason": {
@@ -761,42 +958,42 @@
    "snapClock": 120,
    "description": "(2:00) (Shotgun) 10-D.Maye pass short right to 13-M.Hollins to SEA 36 for 11 yards (13-E.Jones).",
    "call": "pass-sideline",
-   "wpCall": 0.25733333333333336,
+   "wpCall": 0.257,
    "best": "pass-play-action",
-   "wpBest": 0.25733333333333336,
+   "wpBest": 0.257,
    "cost": 0,
    "values": [
     {
      "call": "pass-play-action",
-     "wp": 0.25733333333333336
-    },
-    {
-     "call": "pass-deep",
-     "wp": 0.22633333333333333
+     "wp": 0.257
     },
     {
      "call": "pass-middle",
-     "wp": 0.22333333333333333
+     "wp": 0.218
     },
     {
      "call": "pass-sideline",
      "wp": 0.217
     },
     {
-     "call": "fg",
-     "wp": 0.20266666666666666
+     "call": "pass-deep",
+     "wp": 0.217
     },
     {
      "call": "pass-screen",
-     "wp": 0.20066666666666666
+     "wp": 0.19866666666666666
+    },
+    {
+     "call": "fg",
+     "wp": 0.19766666666666666
     },
     {
      "call": "punt",
-     "wp": 0.16133333333333333
+     "wp": 0.17
     },
     {
      "call": "run",
-     "wp": 0.15566666666666668
+     "wp": 0.162
     }
    ],
    "reason": {

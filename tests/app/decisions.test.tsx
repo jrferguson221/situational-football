@@ -1,6 +1,6 @@
 import { expect, it } from "bun:test";
 import { renderAt } from "./render";
-import { localDecisions } from "./decisionsFixture";
+import { frozenDecisions, localDecisions } from "./decisionsFixture";
 import { teamName } from "../../src/teamPalette";
 
 it("opens on the latest week, with its costliest calls, biggest swings and credits", async () => {
@@ -39,16 +39,16 @@ it("shows an error, not a crash, when the data can't be loaded", async () => {
 });
 
 it("shows each team's abbreviation on its own colors, with the full name", async () => {
-  const { html } = await renderAt("/decisions?week=8");
+  const { html } = await renderAt("/decisions?week=8", frozenDecisions);
   expect(html).toMatch(/<abbr class="team-chip team-colors" style="--team-accent-light:#[0-9a-f]{6};--team-on-accent-light:#[0-9a-f]{6};--team-accent-dark:#[0-9a-f]{6};--team-on-accent-dark:#[0-9a-f]{6}" title="Minnesota Vikings">MIN<\/abbr>/);
   expect(html).toContain("team-card team-colors costly");
 });
 
 it("shows each call as situation, their call, best call, why, then the result, with the real score", async () => {
-  const week = await localDecisions.week(2026, 8);
+  const week = await frozenDecisions.week(2026, 8);
   const top = week.worst[0];
   if (top === undefined || top.score === null) throw new Error("week 8 should have a costly call with a score");
-  const { html } = await renderAt("/decisions?week=8");
+  const { html } = await renderAt("/decisions?week=8", frozenDecisions);
   // The scorebug: both teams' actual points, not a margin.
   expect(html).toContain(`aria-label="${teamName(top.offense)} ${top.score.offense}"`);
   expect(html).toContain(`aria-label="${teamName(top.defense)} ${top.score.defense}"`);
@@ -59,10 +59,10 @@ it("shows each call as situation, their call, best call, why, then the result, w
 });
 
 it("has a longer explanation behind Read more, collapsed at first", async () => {
-  const week = await localDecisions.week(2026, 8);
+  const week = await frozenDecisions.week(2026, 8);
   const top = week.worst[0];
   if (top === undefined || top.detail === null) throw new Error("week 8's top call should have the longer explanation");
-  const { html } = await renderAt("/decisions?week=8");
+  const { html } = await renderAt("/decisions?week=8", frozenDecisions);
   expect(html).toContain('aria-expanded="false"');
   expect(html).toContain(">Read more</button>");
   // Collapsed: the walk-through isn't rendered until it's opened.
@@ -72,25 +72,25 @@ it("has a longer explanation behind Read more, collapsed at first", async () => 
 it("names other options that also beat their call by a wide margin", async () => {
   // Week 8: KC ran when a pass was best, and a timeout was within noise of the pass. Minnesota punted when
   // going for it was best, and a run would also have clearly beaten the punt.
-  const { html } = await renderAt("/decisions?week=8");
+  const { html } = await renderAt("/decisions?week=8", frozenDecisions);
   expect(html).toMatch(/About as good: Timeout \(\d+%\)\. The difference is within the model/);
   expect(html).toContain("Also better than their call:");
   expect(html).toMatch(/<strong>Run<\/strong> \(\d+%, \d+ points? better\): A run gains steady yards/);
 });
 
 it("has what happened after the call behind its own Read more, collapsed at first", async () => {
-  const { html } = await renderAt("/decisions?week=8");
+  const { html } = await renderAt("/decisions?week=8", frozenDecisions);
   expect(html).toContain('aria-label="Read more about what happened"');
   expect(html).toContain('aria-label="Read more about why"');
   // Collapsed: the story isn't rendered until it's opened.
-  const week = await localDecisions.week(2026, 8);
+  const week = await frozenDecisions.week(2026, 8);
   const story = week.worst[0]?.aftermath?.story[0];
   if (story === undefined) throw new Error("week 8's top call should have a story");
   expect(html).not.toContain(story);
 });
 
 it("explains why in plain logic: what they need, what each call leads to, and what decides it", async () => {
-  const { html } = await renderAt("/decisions?week=8");
+  const { html } = await renderAt("/decisions?week=8", frozenDecisions);
   const text = html.replace(/<[^>]+>/g, "");
   expect(text).toContain("Down 4 with 3:01 left, the Vikings need a touchdown.");
   expect(text).toMatch(/Their call, a punt: The Lions take over around their own \d+/);

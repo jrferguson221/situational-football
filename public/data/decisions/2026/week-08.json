@@ -1,211 +1,16 @@
 {
  "season": 2026,
  "week": 8,
- "generatedAt": "2026-11-10T01:10:51.447Z",
+ "generatedAt": "2026-11-25T18:03:50.017Z",
  "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
  "games": 14,
  "evaluated": 107,
  "agreement": {
   "plays": 107,
-  "meanAbsDiff": 0.04086263629266082,
-  "within10": 0.9252336448598131
+  "meanAbsDiff": 0.04773933464921196,
+  "within10": 0.897196261682243
  },
  "worst": [
-  {
-   "id": "2026_08_KC_DEN-4443",
-   "gameId": "2026_08_KC_DEN",
-   "offense": "KC",
-   "defense": "DEN",
-   "home": "DEN",
-   "away": "KC",
-   "date": "2026-11-01",
-   "situation": {
-    "clock": 48,
-    "running": true,
-    "down": 1,
-    "toGo": 4,
-    "ytg": 4,
-    "margin": -4,
-    "timeouts": 2,
-    "oppTimeouts": 0
-   },
-   "snapClock": 35,
-   "description": "(:35) 9-K.Walker right end to DEN 1 for 3 yards (2-P.Surtain).",
-   "call": "run",
-   "wpCall": 0.47533333333333333,
-   "best": "pass-middle",
-   "wpBest": 0.5936666666666667,
-   "cost": 0.11833333333333335,
-   "values": [
-    {
-     "call": "pass-middle",
-     "wp": 0.5936666666666667
-    },
-    {
-     "call": "pass-play-action",
-     "wp": 0.582
-    },
-    {
-     "call": "timeout",
-     "wp": 0.5786666666666667
-    },
-    {
-     "call": "pass-sideline",
-     "wp": 0.574
-    },
-    {
-     "call": "pass-screen",
-     "wp": 0.554
-    },
-    {
-     "call": "run",
-     "wp": 0.47533333333333333
-    },
-    {
-     "call": "pass-deep",
-     "wp": 0.4666666666666667
-    },
-    {
-     "call": "spike",
-     "wp": 0.37566666666666665
-    },
-    {
-     "call": "fg",
-     "wp": 0.028666666666666667
-    }
-   ],
-   "reason": {
-    "text": "Coverage tightens in the red zone, but a quick throw over the middle still completes about 43% of the time from the 4.",
-    "section": "red-zone"
-   },
-   "against": {
-    "text": "A play that ends in bounds keeps the clock running when you're short on time.",
-    "section": "clock-rules"
-   },
-   "aftermath": {
-    "story": [
-     "Kansas City reached the Denver 1 and turned it over on downs with 0:04 left.",
-     "Denver won 28–24."
-    ],
-    "final": {
-     "home": 28,
-     "away": 24,
-     "overtime": false
-    }
-   },
-   "detail": {
-    "their": {
-     "wp": 0.48075,
-     "drive": [
-      {
-       "result": "Touchdown",
-       "share": 0.499
-      },
-      {
-       "result": "Turnover on downs",
-       "share": 0.3735
-      },
-      {
-       "result": "Interception",
-       "share": 0.1105
-      }
-     ],
-     "theyGetBall": 0.9725,
-     "clockWhenTheyGetBall": 16.790745501285347,
-     "theyScore": 0.03,
-     "keep": 0.767,
-     "theirStart": 8.992805755395683,
-     "backAgain": 0.0725,
-     "clockBackAgain": 7.220689655172414,
-     "theyFieldGoal": 0.0255,
-     "theyTouchdown": 0.0045,
-     "handedOverNow": 0.004,
-     "nowClock": 30,
-     "nowStart": 3,
-     "byFirstDowns": [
-      {
-       "share": 0.7197943444730077,
-       "back": 0.054285714285714284,
-       "clock": 8.368421052631579
-      },
-      {
-       "share": 0.20976863753213368,
-       "back": 0.12745098039215685,
-       "clock": 5.826923076923077
-      },
-      {
-       "share": 0.05861182519280206,
-       "back": 0.14912280701754385,
-       "clock": 6.352941176470588
-      },
-      {
-       "share": 0.011825192802056555,
-       "back": 0,
-       "clock": null
-      }
-     ]
-    },
-    "best": {
-     "wp": 0.5945,
-     "drive": [
-      {
-       "result": "Touchdown",
-       "share": 0.6285
-      },
-      {
-       "result": "Turnover on downs",
-       "share": 0.251
-      },
-      {
-       "result": "Interception",
-       "share": 0.106
-      }
-     ],
-     "theyGetBall": 0.958,
-     "clockWhenTheyGetBall": 19.31471816283925,
-     "theyScore": 0.057,
-     "keep": 0.553,
-     "theirStart": 11.48882265275708,
-     "backAgain": 0.119,
-     "clockBackAgain": 7.9411764705882355,
-     "theyFieldGoal": 0.048,
-     "theyTouchdown": 0.009,
-     "handedOverNow": 0.0345,
-     "nowClock": 29.956521739130434,
-     "nowStart": 18.956521739130434,
-     "byFirstDowns": [
-      {
-       "share": 0.6450939457202505,
-       "back": 0.11488673139158576,
-       "clock": 9.450704225352112
-      },
-      {
-       "share": 0.25730688935281837,
-       "back": 0.15010141987829614,
-       "clock": 5.95945945945946
-      },
-      {
-       "share": 0.08194154488517745,
-       "back": 0.14012738853503184,
-       "clock": 4.863636363636363
-      },
-      {
-       "share": 0.015657620041753653,
-       "back": 0,
-       "clock": null
-      }
-     ]
-    }
-   },
-   "playClockLeft": null,
-   "score": {
-    "offense": 24,
-    "defense": 28
-   },
-   "nflverseWp": 0.621221661567688,
-   "nflverseWpa": -0.0772068500518799,
-   "lowConfidence": false
-  },
   {
    "id": "2026_08_MIN_DET-3887",
    "gameId": "2026_08_MIN_DET",
@@ -227,38 +32,38 @@
    "snapClock": 181,
    "description": "(3:01) 19-B.Thorson punts 50 yards to DET 17, Center-42-A.DePaola, fair catch by 86-D.Carter.",
    "call": "punt",
-   "wpCall": 0.117,
+   "wpCall": 0.14866666666666667,
    "best": "pass-middle",
-   "wpBest": 0.20533333333333334,
-   "cost": 0.08833333333333333,
+   "wpBest": 0.244,
+   "cost": 0.09533333333333333,
    "values": [
     {
      "call": "pass-middle",
-     "wp": 0.20533333333333334
+     "wp": 0.244
     },
     {
      "call": "pass-play-action",
-     "wp": 0.205
+     "wp": 0.23766666666666666
     },
     {
      "call": "pass-sideline",
-     "wp": 0.195
+     "wp": 0.22533333333333333
     },
     {
      "call": "pass-deep",
-     "wp": 0.19133333333333333
+     "wp": 0.21733333333333332
     },
     {
      "call": "pass-screen",
-     "wp": 0.17233333333333334
+     "wp": 0.20266666666666666
     },
     {
      "call": "run",
-     "wp": 0.15133333333333332
+     "wp": 0.18533333333333332
     },
     {
      "call": "punt",
-     "wp": 0.117
+     "wp": 0.14866666666666667
     }
    ],
    "reason": {
@@ -283,7 +88,7 @@
    },
    "detail": {
     "their": {
-     "wp": 0.12025,
+     "wp": 0.146,
      "drive": [
       {
        "result": "Punt",
@@ -309,74 +114,74 @@
        "clock": 154.43841807909604
       },
       {
-       "share": 0.2345,
+       "share": 0.2235,
        "back": 1,
-       "clock": 71.32196162046908
+       "clock": 72.40492170022371
       },
       {
-       "share": 0.28,
-       "back": 0.11785714285714285,
-       "clock": 41.28787878787879
+       "share": 0.2115,
+       "back": 0.09929078014184398,
+       "clock": 47.57142857142857
       },
       {
-       "share": 0.043,
-       "back": 0.011627906976744186,
-       "clock": 1
+       "share": 0.1225,
+       "back": 0.19183673469387755,
+       "clock": 38.57446808510638
       }
      ]
     },
     "best": {
-     "wp": 0.2105,
+     "wp": 0.2505,
      "drive": [
       {
        "result": "Turnover on downs",
-       "share": 0.634
+       "share": 0.632
       },
       {
        "result": "Touchdown",
-       "share": 0.239
+       "share": 0.245
       },
       {
        "result": "Interception",
-       "share": 0.094
+       "share": 0.091
       },
       {
        "result": "Fumble",
-       "share": 0.0325
+       "share": 0.0315
       }
      ],
-     "theyGetBall": 0.9985,
-     "clockWhenTheyGetBall": 129.69904857285928,
-     "theyScore": 0.455,
+     "theyGetBall": 0.998,
+     "clockWhenTheyGetBall": 120.20991983967936,
+     "theyScore": 0.424,
      "keep": 0.5225,
-     "theirStart": 53.71757735352205,
-     "backAgain": 0.6145,
-     "clockBackAgain": 94.57634933550311,
-     "theyFieldGoal": 0.3915,
-     "theyTouchdown": 0.0635,
+     "theirStart": 54.2393899204244,
+     "backAgain": 0.623,
+     "clockBackAgain": 91.29373996789727,
+     "theyFieldGoal": 0.3655,
+     "theyTouchdown": 0.0585,
      "handedOverNow": 0.4775,
      "nowClock": 175.99685863874345,
      "nowStart": 67.84607329842932,
      "byFirstDowns": [
       {
-       "share": 0.4361542313470205,
-       "back": 0.764638346727899,
-       "clock": 123.52552552552552
+       "share": 0.4318637274549098,
+       "back": 0.8607888631090487,
+       "clock": 111.41644204851752
       },
       {
-       "share": 0.2383575363044567,
-       "back": 0.7058823529411765,
-       "clock": 73.30059523809524
+       "share": 0.2925851703406814,
+       "back": 0.6267123287671232,
+       "clock": 68.21448087431693
       },
       {
-       "share": 0.18828242363545317,
-       "back": 0.3271276595744681,
-       "clock": 61.724932249322485
+       "share": 0.1598196392785571,
+       "back": 0.29153605015673983,
+       "clock": 48.68458781362006
       },
       {
-       "share": 0.13720580871306962,
-       "back": 0.3795620437956204,
-       "clock": 16.78044871794872
+       "share": 0.11573146292585171,
+       "back": 0.19480519480519481,
+       "clock": 35.262962962962966
       }
      ]
     }
@@ -413,38 +218,38 @@
    "snapClock": 10,
    "description": "(:10) (Shotgun) 15-G.Minshew pass short middle to 14-Mi.Wilson for 13 yards, TOUCHDOWN.",
    "call": "pass-middle",
-   "wpCall": 0.233,
+   "wpCall": 0.26,
    "best": "pass-play-action",
-   "wpBest": 0.233,
+   "wpBest": 0.26,
    "cost": 0,
    "values": [
     {
      "call": "pass-play-action",
-     "wp": 0.233
-    },
-    {
-     "call": "pass-middle",
-     "wp": 0.20566666666666666
-    },
-    {
-     "call": "pass-deep",
-     "wp": 0.204
+     "wp": 0.26
     },
     {
      "call": "spike",
-     "wp": 0.204
+     "wp": 0.26
     },
     {
      "call": "pass-sideline",
-     "wp": 0.182
+     "wp": 0.23733333333333334
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.22733333333333333
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.22033333333333333
     },
     {
      "call": "pass-screen",
-     "wp": 0.167
+     "wp": 0.183
     },
     {
      "call": "run",
-     "wp": 0.063
+     "wp": 0.07033333333333333
     },
     {
      "call": "fg",
@@ -479,7 +284,7 @@
     "defense": 30
    },
    "nflverseWp": 0.2690449655056,
-   "nflverseWpa": 0.386889511025323,
+   "nflverseWpa": 0.385052585812807,
    "lowConfidence": false
   },
   {
@@ -584,38 +389,38 @@
    "snapClock": 151,
    "description": "(2:31) (Shotgun) 10-B.Nix pass short right to 20-J.Coleman to KC 5 for 51 yards (20-N.Williams; 32-N.Bolton).",
    "call": "pass-sideline",
-   "wpCall": 0.4246666666666667,
+   "wpCall": 0.4166666666666667,
    "best": "pass-middle",
-   "wpBest": 0.42033333333333334,
+   "wpBest": 0.4166666666666667,
    "cost": 0,
    "values": [
     {
-     "call": "pass-play-action",
-     "wp": 0.4246666666666667
-    },
-    {
      "call": "pass-middle",
-     "wp": 0.42033333333333334
+     "wp": 0.4166666666666667
     },
     {
-     "call": "run",
-     "wp": 0.413
+     "call": "pass-play-action",
+     "wp": 0.41333333333333333
     },
     {
      "call": "pass-sideline",
-     "wp": 0.4126666666666667
-    },
-    {
-     "call": "pass-deep",
-     "wp": 0.4076666666666667
+     "wp": 0.411
     },
     {
      "call": "pass-screen",
      "wp": 0.4033333333333333
     },
     {
+     "call": "pass-deep",
+     "wp": 0.403
+    },
+    {
+     "call": "run",
+     "wp": 0.39766666666666667
+    },
+    {
      "call": "spike",
-     "wp": 0.374
+     "wp": 0.37833333333333335
     }
    ],
    "reason": {
@@ -666,42 +471,42 @@
    "snapClock": 92,
    "description": "(1:32) (No Huddle, Shotgun) 15-P.Mahomes pass short right to 87-T.Kelce to DEN 18 for 32 yards (26-D.Key).",
    "call": "pass-sideline",
-   "wpCall": 0.293,
+   "wpCall": 0.3486666666666667,
    "best": "run",
-   "wpBest": 0.295,
-   "cost": 0.0020000000000000018,
+   "wpBest": 0.3456666666666667,
+   "cost": 0,
    "values": [
     {
+     "call": "pass-middle",
+     "wp": 0.3486666666666667
+    },
+    {
      "call": "run",
-     "wp": 0.295
+     "wp": 0.3456666666666667
     },
     {
      "call": "timeout",
-     "wp": 0.2946666666666667
-    },
-    {
-     "call": "pass-middle",
-     "wp": 0.293
-    },
-    {
-     "call": "pass-play-action",
-     "wp": 0.289
-    },
-    {
-     "call": "pass-deep",
-     "wp": 0.2886666666666667
+     "wp": 0.3456666666666667
     },
     {
      "call": "pass-sideline",
-     "wp": 0.2876666666666667
+     "wp": 0.3353333333333333
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.333
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.32966666666666666
     },
     {
      "call": "pass-screen",
-     "wp": 0.2793333333333333
+     "wp": 0.329
     },
     {
      "call": "spike",
-     "wp": 0.238
+     "wp": 0.2976666666666667
     }
    ],
    "reason": {
@@ -751,26 +556,26 @@
    "snapClock": 14,
    "description": "(:14) (Shotgun) 7-G.Smith pass deep left intended for 5-G.Wilson INTERCEPTED by 11-J.Chinn [98-M.Crosby] at LV -6. Touchback.",
    "call": "pass-deep",
-   "wpCall": 0.144,
+   "wpCall": 0.162,
    "best": "pass-deep",
-   "wpBest": 0.144,
+   "wpBest": 0.162,
    "cost": 0,
    "values": [
     {
      "call": "pass-deep",
-     "wp": 0.144
+     "wp": 0.162
     },
     {
      "call": "spike",
-     "wp": 0.144
+     "wp": 0.15733333333333333
     },
     {
      "call": "pass-sideline",
-     "wp": 0.076
+     "wp": 0.08066666666666666
     },
     {
      "call": "pass-play-action",
-     "wp": 0.07533333333333334
+     "wp": 0.07866666666666666
     },
     {
      "call": "pass-middle",
@@ -778,11 +583,11 @@
     },
     {
      "call": "pass-screen",
-     "wp": 0.036
+     "wp": 0.038
     },
     {
      "call": "run",
-     "wp": 0.016
+     "wp": 0.016666666666666666
     },
     {
      "call": "fg",

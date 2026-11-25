@@ -1,16 +1,201 @@
 {
  "season": 2026,
  "week": 4,
- "generatedAt": "2026-11-10T01:10:51.447Z",
+ "generatedAt": "2026-11-25T18:03:50.017Z",
  "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
  "games": 16,
  "evaluated": 194,
  "agreement": {
   "plays": 194,
-  "meanAbsDiff": 0.04379126503597627,
-  "within10": 0.9072164948453608
+  "meanAbsDiff": 0.04548143564041739,
+  "within10": 0.9123711340206185
  },
  "worst": [
+  {
+   "id": "2026_04_ARI_NYG-4019",
+   "gameId": "2026_04_ARI_NYG",
+   "offense": "NYG",
+   "defense": "ARI",
+   "home": "NYG",
+   "away": "ARI",
+   "date": "2026-10-04",
+   "situation": {
+    "clock": 136,
+    "running": false,
+    "down": 4,
+    "toGo": 5,
+    "ytg": 34,
+    "margin": 3,
+    "timeouts": 3,
+    "oppTimeouts": 1
+   },
+   "snapClock": 136,
+   "description": "(2:16) 34-D.Zvada 52 yard field goal is GOOD, Center-58-B.Mann, Holder-15-J.Stout.",
+   "call": "fg",
+   "wpCall": 0.7353333333333333,
+   "best": "pass-middle",
+   "wpBest": 0.8306666666666667,
+   "cost": 0.09533333333333338,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.8306666666666667
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.8043333333333333
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.799
+    },
+    {
+     "call": "run",
+     "wp": 0.7693333333333333
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.7673333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.7593333333333333
+    },
+    {
+     "call": "fg",
+     "wp": 0.7353333333333333
+    }
+   ],
+   "reason": {
+    "text": "Going for it on 4th & 5: a first down lets you keep the ball and the clock. A punt gives them 2:16 and 1 timeout to drive for the field goal they need, which is nearly as bad as failing here. A pass over the middle completes about 65% of the time.",
+    "section": "fourth-down"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "The Giants kicked a 52-yard field goal with 2:16 left to lead 30–24.",
+     "Arizona got the ball at the Arizona 33 with 2:11 left, got 3 first downs, reached the Giants 4, then gave up a defensive touchdown with 0:11 left.",
+     "The Giants won 36–24."
+    ],
+    "final": {
+     "home": 36,
+     "away": 24,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.722,
+     "drive": [
+      {
+       "result": "Field goal",
+       "share": 0.7355
+      },
+      {
+       "result": "Missed field goal",
+       "share": 0.2645
+      }
+     ],
+     "theyGetBall": 1,
+     "clockWhenTheyGetBall": 128.058,
+     "theyScore": 0.453,
+     "keep": 0,
+     "theirStart": 41,
+     "backAgain": 0.853,
+     "clockBackAgain": 58.31734401458903,
+     "theyFieldGoal": 0.1255,
+     "theyTouchdown": 0.3275,
+     "handedOverNow": 0.2645,
+     "nowClock": 131,
+     "nowStart": 41,
+     "byFirstDowns": [
+      {
+       "share": 0.1685,
+       "back": 1,
+       "clock": 106.25816023738872
+      },
+      {
+       "share": 0.1285,
+       "back": 0.9377431906614786,
+       "clock": 66.0746887966805
+      },
+      {
+       "share": 0.2135,
+       "back": 0.8641686182669789,
+       "clock": 57.30894308943088
+      },
+      {
+       "share": 0.4895,
+       "back": 0.7752808988764045,
+       "clock": 35.058483384570344
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.82525,
+     "drive": [
+      {
+       "result": "Turnover on downs",
+       "share": 0.5165
+      },
+      {
+       "result": "Ran out the clock",
+       "share": 0.3395
+      },
+      {
+       "result": "Touchdown",
+       "share": 0.0555
+      },
+      {
+       "result": "Interception",
+       "share": 0.0345
+      }
+     ],
+     "theyGetBall": 0.6605,
+     "clockWhenTheyGetBall": 108.33080999242998,
+     "theyScore": 0.307,
+     "keep": 0.512,
+     "theirStart": 31.267950963222418,
+     "backAgain": 0.3795,
+     "clockBackAgain": 49.54421021812331,
+     "theyFieldGoal": 0.224,
+     "theyTouchdown": 0.083,
+     "handedOverNow": 0.4765,
+     "nowClock": 131.08184679958026,
+     "nowStart": 33.71878279118573,
+     "byFirstDowns": [
+      {
+       "share": 0.23391370174110523,
+       "back": 0.8478964401294499,
+       "clock": 76.19465648854961
+      },
+      {
+       "share": 0.16956850870552612,
+       "back": 0.5580357142857143,
+       "clock": 44.818666666666665
+      },
+      {
+       "share": 0.22407267221801666,
+       "back": 0.5371621621621622,
+       "clock": 49.86582809224319
+      },
+      {
+       "share": 0.372445117335352,
+       "back": 0.4329268292682927,
+       "clock": 19.296035472091802
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 27,
+    "defense": 24
+   },
+   "nflverseWp": 0.8499755859375,
+   "nflverseWpa": -0.0362555384635925,
+   "lowConfidence": false
+  },
   {
    "id": "2026_04_KC_LV-3687",
    "gameId": "2026_04_KC_LV",
@@ -20,7 +205,7 @@
    "away": "KC",
    "date": "2026-10-04",
    "situation": {
-    "clock": 313,
+    "clock": 337,
     "running": true,
     "down": 4,
     "toGo": 2,
@@ -32,47 +217,47 @@
    "snapClock": 298,
    "description": "(4:58) 14-M.Gay 48 yard field goal is GOOD, Center-47-A.Ward, Holder-6-A.Cole.",
    "call": "fg",
-   "wpCall": 0.439,
-   "best": "run",
-   "wpBest": 0.49933333333333335,
-   "cost": 0.06033333333333335,
+   "wpCall": 0.4216666666666667,
+   "best": "pass-screen",
+   "wpBest": 0.511,
+   "cost": 0.08933333333333332,
    "values": [
     {
-     "call": "run",
-     "wp": 0.49933333333333335
+     "call": "pass-screen",
+     "wp": 0.511
     },
     {
-     "call": "pass-screen",
-     "wp": 0.486
+     "call": "run",
+     "wp": 0.505
     },
     {
      "call": "pass-play-action",
-     "wp": 0.4846666666666667
+     "wp": 0.5033333333333333
     },
     {
      "call": "pass-middle",
-     "wp": 0.482
-    },
-    {
-     "call": "timeout",
-     "wp": 0.475
+     "wp": 0.502
     },
     {
      "call": "pass-sideline",
-     "wp": 0.4656666666666667
+     "wp": 0.481
     },
     {
-     "call": "fg",
-     "wp": 0.439
+     "call": "timeout",
+     "wp": 0.48033333333333333
     },
     {
      "call": "pass-deep",
-     "wp": 0.43666666666666665
+     "wp": 0.448
+    },
+    {
+     "call": "fg",
+     "wp": 0.4216666666666667
     }
    ],
    "reason": {
-    "text": "A field goal is enough and you're in range. A run drains the clock and protects the ball before the kick.",
-    "section": "field-goal-endgame"
+    "text": "A screen is the safest throw: it completes about 86% of the time and is almost never sacked or picked off, for steady yards.",
+    "section": "play-model"
    },
    "against": null,
    "aftermath": {
@@ -94,7 +279,7 @@
    },
    "detail": {
     "their": {
-     "wp": 0.43675,
+     "wp": 0.42275,
      "drive": [
       {
        "result": "Field goal",
@@ -107,13 +292,13 @@
      ],
      "theyGetBall": 1,
      "clockWhenTheyGetBall": 289.968,
-     "theyScore": 0.495,
+     "theyScore": 0.4255,
      "keep": 0,
      "theirStart": 37,
-     "backAgain": 0.9305,
-     "clockBackAgain": 154.72725237327606,
-     "theyFieldGoal": 0.3225,
-     "theyTouchdown": 0.1725,
+     "backAgain": 0.8215,
+     "clockBackAgain": 149.63459457631706,
+     "theyFieldGoal": 0.2075,
+     "theyTouchdown": 0.218,
      "handedOverNow": 0.242,
      "nowClock": 293,
      "nowStart": 37,
@@ -124,70 +309,70 @@
        "clock": 225.39644970414201
       },
       {
-       "share": 0.1925,
+       "share": 0.1465,
        "back": 1,
-       "clock": 182.75584415584416
+       "clock": 185.35836177474403
       },
       {
-       "share": 0.1835,
-       "back": 0.9591280653950953,
-       "clock": 148.6903409090909
+       "share": 0.1355,
+       "back": 0.9520295202952029,
+       "clock": 136.80620155038758
       },
       {
-       "share": 0.3705,
-       "back": 0.8326585695006747,
-       "clock": 82.61169638033496
+       "share": 0.4645,
+       "back": 0.6297093649085038,
+       "clock": 71.73955365622032
       }
      ]
     },
     "best": {
-     "wp": 0.5075,
+     "wp": 0.5015,
      "drive": [
       {
        "result": "Turnover on downs",
-       "share": 0.3605
-      },
-      {
-       "result": "Field goal",
-       "share": 0.3405
+       "share": 0.5075
       },
       {
        "result": "Touchdown",
-       "share": 0.2565
+       "share": 0.271
+      },
+      {
+       "result": "Field goal",
+       "share": 0.193
       }
      ],
-     "theyGetBall": 1,
-     "clockWhenTheyGetBall": 210.459,
-     "theyScore": 0.311,
-     "keep": 0.6315,
-     "theirStart": 29.5136476426799,
-     "backAgain": 0.867,
-     "clockBackAgain": 103.81125849032424,
-     "theyFieldGoal": 0.1865,
-     "theyTouchdown": 0.1245,
-     "handedOverNow": 0.3645,
-     "nowClock": 269.98902606310014,
-     "nowStart": 30.26474622770919,
+     "theyGetBall": 0.994,
+     "clockWhenTheyGetBall": 229.7857142857143,
+     "theyScore": 0.2095,
+     "keep": 0.519,
+     "theirStart": 27.800373134328357,
+     "backAgain": 0.767,
+     "clockBackAgain": 121.25065189048236,
+     "theyFieldGoal": 0.0825,
+     "theyTouchdown": 0.127,
+     "handedOverNow": 0.4615,
+     "nowClock": 293.4019501625135,
+     "nowStart": 29.85373781148429,
      "byFirstDowns": [
       {
-       "share": 0.27,
-       "back": 0.9851851851851852,
-       "clock": 181.35902255639098
+       "share": 0.32796780684104626,
+       "back": 0.9938650306748467,
+       "clock": 174.2201646090535
       },
       {
-       "share": 0.1935,
-       "back": 0.979328165374677,
-       "clock": 113.00263852242745
+       "share": 0.1790744466800805,
+       "back": 0.9410112359550562,
+       "clock": 120.236815920398
       },
       {
-       "share": 0.1975,
-       "back": 0.8531645569620253,
-       "clock": 64.16666666666666
+       "share": 0.14336016096579476,
+       "back": 0.7578947368421053,
+       "clock": 71.48842592592594
       },
       {
-       "share": 0.339,
-       "back": 0.7168141592920354,
-       "clock": 39.245999085505275
+       "share": 0.34959758551307846,
+       "back": 0.48201438848920863,
+       "clock": 51.88955223880597
       }
      ]
     }
@@ -198,7 +383,7 @@
     "defense": 17
    },
    "nflverseWp": 0.54519534111023,
-   "nflverseWpa": 0.0708056688308716,
+   "nflverseWpa": 0.065120130777359,
    "lowConfidence": false
   }
  ],
@@ -224,46 +409,46 @@
    "snapClock": 215,
    "description": "(3:35) (Shotgun) 15-P.Mahomes pass deep left to 2-T.Thornton to LV 5 for 55 yards (31-T.Stukes). KC-2-T.Thornton was injured during the play. PENALTY on LV-7-Q.Walker, Unnecessary Roughness, 3 yards, enforced at LV 5.",
    "call": "pass-deep",
-   "wpCall": 0.5303333333333333,
-   "best": "run",
-   "wpBest": 0.5283333333333333,
+   "wpCall": 0.5546666666666666,
+   "best": "pass-middle",
+   "wpBest": 0.5546666666666666,
    "cost": 0,
    "values": [
     {
      "call": "pass-middle",
-     "wp": 0.5303333333333333
-    },
-    {
-     "call": "run",
-     "wp": 0.5283333333333333
+     "wp": 0.5546666666666666
     },
     {
      "call": "pass-play-action",
-     "wp": 0.52
+     "wp": 0.5523333333333333
     },
     {
      "call": "pass-sideline",
-     "wp": 0.5146666666666667
+     "wp": 0.5496666666666666
     },
     {
-     "call": "timeout",
-     "wp": 0.5083333333333333
+     "call": "run",
+     "wp": 0.539
     },
     {
      "call": "pass-screen",
-     "wp": 0.5076666666666667
+     "wp": 0.5366666666666666
+    },
+    {
+     "call": "timeout",
+     "wp": 0.5336666666666666
     },
     {
      "call": "pass-deep",
-     "wp": 0.492
+     "wp": 0.5283333333333333
     },
     {
      "call": "spike",
-     "wp": 0.444
+     "wp": 0.455
     }
    ],
    "reason": {
-    "text": "A run gains steady yards with little risk, and you have time to spare.",
+    "text": "A pass over the middle is the best mix of yards and safety, and the clock isn't the main problem yet.",
     "section": "play-model"
    },
    "against": null,
@@ -294,92 +479,6 @@
    "lowConfidence": true
   },
   {
-   "id": "2026_04_DAL_HOU-4336",
-   "gameId": "2026_04_DAL_HOU",
-   "offense": "DAL",
-   "defense": "HOU",
-   "home": "HOU",
-   "away": "DAL",
-   "date": "2026-10-04",
-   "situation": {
-    "clock": 43,
-    "running": false,
-    "down": 2,
-    "toGo": 10,
-    "ytg": 12,
-    "margin": -3,
-    "timeouts": 2,
-    "oppTimeouts": 0
-   },
-   "snapClock": 43,
-   "description": "(:43) (Shotgun) 4-D.Prescott pass short middle to 88-C.Lamb for 12 yards, TOUCHDOWN.",
-   "call": "pass-middle",
-   "wpCall": 0.621,
-   "best": "pass-middle",
-   "wpBest": 0.619,
-   "cost": 0,
-   "values": [
-    {
-     "call": "pass-play-action",
-     "wp": 0.621
-    },
-    {
-     "call": "pass-middle",
-     "wp": 0.619
-    },
-    {
-     "call": "pass-screen",
-     "wp": 0.605
-    },
-    {
-     "call": "pass-sideline",
-     "wp": 0.5953333333333334
-    },
-    {
-     "call": "pass-deep",
-     "wp": 0.5806666666666667
-    },
-    {
-     "call": "run",
-     "wp": 0.58
-    },
-    {
-     "call": "spike",
-     "wp": 0.53
-    },
-    {
-     "call": "fg",
-     "wp": 0.44733333333333336
-    }
-   ],
-   "reason": {
-    "text": "Coverage tightens in the red zone, but a quick throw over the middle still completes about 54% of the time from the 12.",
-    "section": "red-zone"
-   },
-   "against": null,
-   "aftermath": {
-    "story": [
-     "Dallas got 1 first down and scored a touchdown with 0:43 left to lead 34–30.",
-     "Houston got the ball at the Houston 28 with 0:40 left, got 1 first down and ran out of time, while Dallas used a timeout.",
-     "Dallas won 34–30."
-    ],
-    "final": {
-     "home": 30,
-     "away": 34,
-     "overtime": false
-    }
-   },
-   "detail": null,
-   "playClockLeft": null,
-   "score": {
-    "offense": 27,
-    "defense": 30
-   },
-   "nflverseWp": 0.554354250431061,
-   "nflverseWpa": 0.293420968991094,
-   "lowConfidence": false
-  },
-  {
    "id": "2026_04_NE_BUF-4424",
    "gameId": "2026_04_NE_BUF",
    "offense": "BUF",
@@ -400,38 +499,38 @@
    "snapClock": 74,
    "description": "(1:14) (Shotgun) 17-J.Allen pass deep left intended for 5-J.Palmer INTERCEPTED by 4-C.Woodson at NE 19. 4-C.Woodson to NE 19 for no gain (5-J.Palmer).",
    "call": "pass-deep",
-   "wpCall": 0.35333333333333333,
+   "wpCall": 0.3586666666666667,
    "best": "pass-middle",
-   "wpBest": 0.35333333333333333,
+   "wpBest": 0.3586666666666667,
    "cost": 0,
    "values": [
     {
      "call": "pass-middle",
-     "wp": 0.35333333333333333
+     "wp": 0.3586666666666667
     },
     {
      "call": "pass-play-action",
-     "wp": 0.3476666666666667
-    },
-    {
-     "call": "run",
-     "wp": 0.33766666666666667
+     "wp": 0.354
     },
     {
      "call": "pass-sideline",
-     "wp": 0.33766666666666667
+     "wp": 0.3433333333333333
     },
     {
      "call": "pass-deep",
-     "wp": 0.33366666666666667
+     "wp": 0.3423333333333333
     },
     {
      "call": "pass-screen",
-     "wp": 0.322
+     "wp": 0.337
+    },
+    {
+     "call": "run",
+     "wp": 0.334
     },
     {
      "call": "spike",
-     "wp": 0.2853333333333333
+     "wp": 0.291
     }
    ],
    "reason": {
@@ -482,38 +581,38 @@
    "snapClock": 56,
    "description": "(:56) (Shotgun) 9-J.Burrow pass short middle to 30-C.Brown to JAX 12 for 9 yards (25-R.Lane).",
    "call": "pass-middle",
-   "wpCall": 0.166,
+   "wpCall": 0.18833333333333332,
    "best": "pass-play-action",
-   "wpBest": 0.166,
+   "wpBest": 0.18833333333333332,
    "cost": 0,
    "values": [
     {
      "call": "pass-play-action",
-     "wp": 0.166
+     "wp": 0.18833333333333332
     },
     {
      "call": "pass-deep",
-     "wp": 0.166
+     "wp": 0.168
     },
     {
      "call": "pass-middle",
-     "wp": 0.13666666666666666
+     "wp": 0.15833333333333333
     },
     {
      "call": "pass-sideline",
-     "wp": 0.125
+     "wp": 0.14433333333333334
     },
     {
      "call": "pass-screen",
-     "wp": 0.10833333333333334
+     "wp": 0.13
     },
     {
      "call": "run",
-     "wp": 0.05533333333333333
+     "wp": 0.06333333333333334
     },
     {
      "call": "fg",
-     "wp": 0.028
+     "wp": 0.026
     }
    ],
    "reason": {
@@ -544,6 +643,96 @@
    "lowConfidence": false
   },
   {
+   "id": "2026_04_DAL_HOU-4336",
+   "gameId": "2026_04_DAL_HOU",
+   "offense": "DAL",
+   "defense": "HOU",
+   "home": "HOU",
+   "away": "DAL",
+   "date": "2026-10-04",
+   "situation": {
+    "clock": 43,
+    "running": false,
+    "down": 2,
+    "toGo": 10,
+    "ytg": 12,
+    "margin": -3,
+    "timeouts": 2,
+    "oppTimeouts": 0
+   },
+   "snapClock": 43,
+   "description": "(:43) (Shotgun) 4-D.Prescott pass short middle to 88-C.Lamb for 12 yards, TOUCHDOWN.",
+   "call": "pass-middle",
+   "wpCall": 0.629,
+   "best": "pass-middle",
+   "wpBest": 0.629,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.629
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.6256666666666667
+    },
+    {
+     "call": "run",
+     "wp": 0.6236666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.6183333333333333
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.604
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.574
+    },
+    {
+     "call": "spike",
+     "wp": 0.5283333333333333
+    },
+    {
+     "call": "kneel",
+     "wp": 0.5183333333333333
+    },
+    {
+     "call": "fg",
+     "wp": 0.41
+    }
+   ],
+   "reason": {
+    "text": "Coverage tightens in the red zone, but a quick throw over the middle still completes about 54% of the time from the 12.",
+    "section": "red-zone"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Dallas got 1 first down and scored a touchdown with 0:43 left to lead 34–30.",
+     "Houston got the ball at the Houston 28 with 0:40 left, got 1 first down and ran out of time, while Dallas used a timeout.",
+     "Dallas won 34–30."
+    ],
+    "final": {
+     "home": 30,
+     "away": 34,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 27,
+    "defense": 30
+   },
+   "nflverseWp": 0.554354250431061,
+   "nflverseWpa": 0.245243799014091,
+   "lowConfidence": false
+  },
+  {
    "id": "2026_04_DAL_HOU-3957",
    "gameId": "2026_04_DAL_HOU",
    "offense": "HOU",
@@ -564,46 +753,46 @@
    "snapClock": 154,
    "description": "(2:34) (Shotgun) 7-C.Stroud pass short right to 86-D.Schultz to DAL 25 for 2 yards. Lateral to 32-D.Montgomery pushed ob at DAL 6 for 19 yards (53-D.Winters; 23-A.Speed).",
    "call": "pass-sideline",
-   "wpCall": 0.27466666666666667,
-   "best": "pass-play-action",
-   "wpBest": 0.27466666666666667,
+   "wpCall": 0.2976666666666667,
+   "best": "pass-screen",
+   "wpBest": 0.29533333333333334,
    "cost": 0,
    "values": [
     {
      "call": "pass-play-action",
-     "wp": 0.27466666666666667
+     "wp": 0.2976666666666667
     },
     {
      "call": "pass-screen",
-     "wp": 0.2643333333333333
+     "wp": 0.29533333333333334
     },
     {
      "call": "pass-deep",
-     "wp": 0.261
+     "wp": 0.2813333333333333
     },
     {
      "call": "pass-sideline",
-     "wp": 0.25533333333333336
+     "wp": 0.274
     },
     {
      "call": "pass-middle",
-     "wp": 0.25433333333333336
+     "wp": 0.2723333333333333
     },
     {
      "call": "run",
-     "wp": 0.245
+     "wp": 0.26266666666666666
     },
     {
      "call": "fg",
-     "wp": 0.216
+     "wp": 0.23433333333333334
     },
     {
      "call": "spike",
-     "wp": 0.15733333333333333
+     "wp": 0.18733333333333332
     }
    ],
    "reason": {
-    "text": "A run fake pulls the linebackers up and opens the middle of the field: play-action completes about 59% of the time here, for 3+ yards.",
+    "text": "They're playing soft, so a screen gets the ball out fast into open space: it completes about 86% of the time and is almost never sacked or picked off.",
     "section": "prevent-defense"
    },
    "against": null,
