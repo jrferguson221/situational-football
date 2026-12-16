@@ -9,7 +9,7 @@ import {
 } from "@mantine/core";
 import { getRouteApi } from "@tanstack/react-router";
 import {
-  LIBRARY, PERSONNEL, PLAYBOOK_FORMATIONS, addPoint, blankPlay, coverageName, formationsFor, libraryConcept, personnelFor,
+  LIBRARY, PERSONNEL, PLAYBOOK_FORMATIONS, addPoint, lineup, playerLabel, blankPlay, coverageName, formationsFor, libraryConcept, personnelFor,
   playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withPersonnel,
   type ConceptKind, type LibraryConcept, type ProgressionStep, type PathKind, type Play, type PlayerId, type PersonnelId, type PlaybookFormationId,
 } from "./playbook";
@@ -206,12 +206,24 @@ function ProgressionList({ steps, names, who }: { steps: readonly ProgressionSte
   );
 }
 
+/** Who's on the line of scrimmage in the formation, and who's off it, in words. */
+function LineupText({ formation, personnel }: { formation: PlaybookFormationId; personnel: PersonnelId }) {
+  const { on, off } = lineup(formation);
+  const letters = (ps: PlayerId[]) => ps.filter((p) => !["LT", "LG", "C", "RG", "RT"].includes(p)).map((p) => playerLabel(p, personnel));
+  const list = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
+  return (
+    <Text size="sm">
+      <b>On the line ({on.length}):</b> the five linemen, {list(letters(on))}. <b>Off the line:</b> {list(letters(off))}.
+    </Text>
+  );
+}
+
 /** What the letters on a run's diagram stand for. */
 function RunKey() {
   return (
     <Text size="xs" c="dimmed" className="run-key">
       <span className="key-defense">Defense</span>: E end, N nose tackle, T tackle, W M S linebackers (Will, Mike, Sam),
-      $ strong safety. <span className="key-gaps">Gaps</span>: A between the center and guard, B guard and tackle, C tackle
+      $ strong safety, FS free safety. <span className="key-gaps">Gaps</span>: A between the center and guard, B guard and tackle, C tackle
       and tight end, D outside him.
     </Text>
   );
@@ -292,6 +304,7 @@ function Editor({ play, onChange, onDelete, onBack }: {
               onChange={(e) => onChange(withFormation(play, e.currentTarget.value as PlaybookFormationId))}
             />
           </SimpleGrid>
+          <LineupText formation={play.formation} personnel={play.personnel} />
           <Switch
             label="Flip: run it to the other side" checked={play.flip}
             onChange={(e) => onChange({ ...play, flip: e.currentTarget.checked })}
@@ -348,6 +361,8 @@ function Editor({ play, onChange, onDelete, onBack }: {
           <span><span className="legend-swatch route" /> Route</span>
           <span><span className="legend-swatch block" /> Block</span>
           <span><span className="legend-swatch carry" /> Ball carrier</span>
+          <span><span className="legend-player on-line" /> On the line</span>
+          <span><span className="legend-player" /> Off the line</span>
         </Group>
         {showDefense && <RunKey />}
         <Text size="xs" c="dimmed" mt={4}>Drawn plays aren't graded. Paths follow each player when you change the formation.</Text>

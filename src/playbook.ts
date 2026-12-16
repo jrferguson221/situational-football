@@ -9,7 +9,7 @@
 import {
   PLAYER_IDS, type Path, type PathKind, type PersonnelId, type Play, type PlaybookFormationId, type PlayerId,
 } from "@situational-football/schemas";
-import { CONCEPT_IDS, CONCEPTS, COVERAGES, COVERAGE_IDS, FORMATIONS, MATCHUPS, type ConceptId, type CoverageId, type Point } from "./coverage";
+import { CONCEPT_IDS, CONCEPTS, COVERAGES, COVERAGE_IDS, MATCHUPS, type ConceptId, type CoverageId, type Point } from "./coverage";
 
 export type { Path, PathKind, PersonnelId, Play, PlaybookFormationId, PlayerId };
 
@@ -45,55 +45,74 @@ export interface Formation {
   spots: Readonly<Record<SkillId, Point>>;
 }
 
-const DOUBLES = FORMATIONS.doubles;
+/**
+ * Off the line: a clear step behind the line of scrimmage, so it can't be mistaken for on it. Every formation
+ * has seven on the line, the five linemen and the two end men; with a tight end on the line, the receiver on
+ * his side is off it (the flanker), or the tight end would be covered up and ineligible.
+ */
+const OFF = -1.8;
 
 export const PLAYBOOK_FORMATIONS: Readonly<Record<PlaybookFormationId, Formation>> = {
-  "gun-doubles": { name: "Shotgun Doubles", personnel: ["10", "11", "12"], qb: [0, -5], spots: DOUBLES },
+  "gun-doubles": {
+    name: "Shotgun Doubles", personnel: ["10", "11", "12"], qb: [0, -5],
+    spots: { X: [-21, 0], H: [-13, OFF], Y: [13, OFF], Z: [21, 0], RB: [2, -5] },
+  },
   "gun-trips": {
     name: "Shotgun Trips Right", personnel: ["10", "11"], qb: [0, -5],
-    spots: { X: [-21, 0], H: [9, -1], Y: [15, -1], Z: [22, 0], RB: [-2, -5] },
+    spots: { X: [-21, 0], H: [9, OFF], Y: [15, OFF], Z: [22, 0], RB: [-2, -5] },
   },
   "gun-bunch": {
     name: "Shotgun Bunch Right", personnel: ["10", "11"], qb: [0, -5],
-    spots: { X: [-21, 0], Y: [10.5, -1.4], Z: [12, 0], H: [13.5, -1.4], RB: [-2, -5] },
+    spots: { X: [-21, 0], Y: [10.5, OFF], Z: [12, 0], H: [13.5, OFF], RB: [-2, -5] },
   },
   "gun-trey": {
     name: "Shotgun Trey Right", personnel: ["11", "12"], qb: [0, -5],
-    spots: { X: [-21, 0], Y: [6, 0], H: [13, -1], Z: [21, 0], RB: [-2, -5] },
+    spots: { X: [-21, 0], Y: [6, 0], H: [13, OFF], Z: [21, OFF], RB: [-2, -5] },
   },
   "gun-empty": {
     name: "Shotgun Empty", personnel: ["10", "11"], qb: [0, -5],
-    spots: { X: [-21, 0], RB: [-13, -1], H: [9, -1], Y: [15, -1], Z: [22, 0] },
+    spots: { X: [-21, 0], RB: [-13, OFF], H: [9, OFF], Y: [15, OFF], Z: [22, 0] },
   },
   pistol: {
     name: "Pistol", personnel: ["11", "12"], qb: [0, -4],
-    spots: { X: [-21, 0], H: [-13, -1], Y: [6, 0], Z: [21, 0], RB: [0, -7] },
+    spots: { X: [-21, 0], H: [-13, OFF], Y: [6, 0], Z: [21, OFF], RB: [0, -7] },
   },
   singleback: {
     name: "Singleback", personnel: ["11", "12"], qb: [0, -2.3],
-    spots: { X: [-21, 0], H: [-13, -1], Y: [6, 0], Z: [21, 0], RB: [0, -7] },
+    spots: { X: [-21, 0], H: [-13, OFF], Y: [6, 0], Z: [21, OFF], RB: [0, -7] },
   },
   ace: {
     name: "Ace (twin tight ends)", personnel: ["12"], qb: [0, -2.3],
-    spots: { X: [-21, 0], H: [-6, 0], Y: [6, 0], Z: [21, 0], RB: [0, -7] },
+    spots: { X: [-21, OFF], H: [-6, 0], Y: [6, 0], Z: [21, OFF], RB: [0, -7] },
   },
   wing: {
     name: "Wing Right", personnel: ["12"], qb: [0, -2.3],
-    spots: { X: [-21, 0], Y: [6, 0], H: [8, -1], Z: [21, 0], RB: [0, -7] },
+    spots: { X: [-21, 0], Y: [6, 0], H: [8, OFF], Z: [21, OFF], RB: [0, -7] },
   },
   "i-form": {
     name: "I-Formation", personnel: ["21"], qb: [0, -2.3],
-    spots: { X: [-21, 0], Y: [6, 0], Z: [21, 0], H: [0, -4.5], RB: [0, -7] },
+    spots: { X: [-21, 0], Y: [6, 0], Z: [21, OFF], H: [0, -4.5], RB: [0, -7] },
   },
   "offset-i": {
     name: "Strong I (fullback offset right)", personnel: ["21"], qb: [0, -2.3],
-    spots: { X: [-21, 0], Y: [6, 0], Z: [21, 0], H: [2, -4.5], RB: [0, -7] },
+    spots: { X: [-21, 0], Y: [6, 0], Z: [21, OFF], H: [2, -4.5], RB: [0, -7] },
   },
   "heavy-i": {
     name: "Heavy I", personnel: ["22"], qb: [0, -2.3],
-    spots: { X: [-6, 0], Y: [6, 0], Z: [21, 0], H: [0, -4.5], RB: [0, -7] },
+    spots: { X: [-6, 0], Y: [6, 0], Z: [21, OFF], H: [0, -4.5], RB: [0, -7] },
   },
 };
+
+/** On the line of scrimmage, as against off it: the linemen and the end men. */
+export const ON_LINE_DEPTH = -0.5;
+export const isOnLine = ([, y]: Point) => y > ON_LINE_DEPTH;
+
+/** Who's on the line in a formation, and who's off it. */
+export function lineup(f: PlaybookFormationId): { on: PlayerId[]; off: PlayerId[] } {
+  const spots = spotsOf(f);
+  const ids = Object.keys(spots) as PlayerId[];
+  return { on: ids.filter((p) => isOnLine(spots[p])), off: ids.filter((p) => !isOnLine(spots[p])) };
+}
 
 export const FORMATION_IDS = Object.keys(PLAYBOOK_FORMATIONS) as PlaybookFormationId[];
 
@@ -478,7 +497,7 @@ export const RUN_FRONT: Readonly<Record<FrontId, { label: string; name: string; 
   MIKE: { label: "M", name: "Mike linebacker", at: [0.6, 4.6] },
   SAM: { label: "S", name: "Sam linebacker", at: [7.8, 2.1] },
   SS: { label: "$", name: "Strong safety", at: [8.4, 7.4] },
-  FS: { label: "F", name: "Free safety", at: [-2, 12] },
+  FS: { label: "FS", name: "Free safety", at: [-2, 12] },
 };
 
 /** The gaps, each side of the ball: A between center and guard, B guard and tackle, C tackle and tight end, D outside him. */

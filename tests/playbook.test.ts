@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { PERSONNEL_IDS, playbookSchema } from "@situational-football/schemas";
 import {
-  FORMATION_IDS, GAPS, LIBRARY, RUN_FRONT, playerLabel, PLAYBOOK_FORMATIONS, addPoint, blankPlay, canRun, formationsFor, libraryConcept, movePaths,
+  FORMATION_IDS, GAPS, LIBRARY, RUN_FRONT, lineup, playerLabel, PLAYBOOK_FORMATIONS, addPoint, blankPlay, canRun, formationsFor, libraryConcept, movePaths,
   playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withPersonnel,
 } from "../src/playbook";
 
@@ -164,5 +164,25 @@ describe("player letters", () => {
     expect(playerLabel("X", "11")).toBe("X");
     // 22 personnel: the X spot is a third tight end.
     expect(playerLabel("X", "22")).toBe("U");
+  });
+});
+
+describe("on and off the line", () => {
+  it("every formation has seven on the line: the five linemen and the two end men", () => {
+    for (const f of FORMATION_IDS) {
+      const { on } = lineup(f);
+      expect(`${f}: ${on.length}`).toBe(`${f}: 7`);
+      for (const p of ["LT", "LG", "C", "RG", "RT"] as const) expect(on).toContain(p);
+      // The two skill players on the line are its end men, one on each side: neither is covered up.
+      const spots = spotsOf(f);
+      const ends = on.filter((p) => !["LT", "LG", "C", "RG", "RT"].includes(p)).map((p) => spots[p][0]);
+      expect(ends.some((x) => x < -4) && ends.some((x) => x > 4)).toBe(true);
+    }
+  });
+
+  it("puts every player off the line a clear step behind it", () => {
+    for (const f of FORMATION_IDS) {
+      for (const p of lineup(f).off) expect(spotsOf(f)[p][1]).toBeLessThanOrEqual(-1.8);
+    }
   });
 });

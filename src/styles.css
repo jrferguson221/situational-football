@@ -1018,6 +1018,10 @@ nav[aria-label="Guide sections"] .mantine-List-item {
   font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: 1.25px; text-anchor: middle;
   fill: light-dark(#1a2030, #e6eaed); pointer-events: none;
 }
+.pa-player.on-line { fill: light-dark(#1a2030, #e6eaed); }
+.pb-label.on-line { fill: light-dark(#fffffc, #1b2228); }
+.legend-player { display: inline-block; width: rem(12px); height: rem(12px); border-radius: 50%; vertical-align: middle; margin-right: rem(4px); border: 2px solid light-dark(#1a2030, #e6eaed); }
+.legend-player.on-line { background: light-dark(#1a2030, #e6eaed); }
 .pa-player.selected, .pa-lineman.selected { fill: var(--highlight); stroke-width: 0.35; }
 .pb-path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .pb-path.route { stroke: var(--mantine-color-blue-6); stroke-width: 0.38; }

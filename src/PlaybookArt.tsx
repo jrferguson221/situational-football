@@ -4,7 +4,7 @@
 
 import { useId, useRef, type PointerEvent } from "react";
 import type { Point } from "./coverage";
-import { GAPS, PERSONNEL, PLAYER_IDS, RUN_FRONT, playerLabel, spotsOf, type Path, type PersonnelId, type PlaybookFormationId, type PlayerId } from "./playbook";
+import { GAPS, PERSONNEL, PLAYER_IDS, RUN_FRONT, isOnLine, playerLabel, spotsOf, type Path, type PersonnelId, type PlaybookFormationId, type PlayerId } from "./playbook";
 
 const SIDELINE = 26.7;
 /** Half the field's width shown when zoomed to the box: the line, the backs and the tight ends. */
@@ -122,13 +122,15 @@ export default function PlaybookArt({
         const c = at(spots[p]);
         const text = playerLabel(p, personnel);
         const isSelected = selected === p;
+        // A skill player on the line is drawn solid; one off it, open.
+        const online = !LINEMEN.has(p) && p !== "QB" && isOnLine(spots[p]);
         const shape = LINEMEN.has(p)
           ? <rect x={c.x - 0.8} y={c.y - 0.8} width={1.6} height={1.6} className={`pa-lineman${isSelected ? " selected" : ""}`} />
-          : <circle cx={c.x} cy={c.y} r={1.05} className={`pa-player${isSelected ? " selected" : ""}`} />;
+          : <circle cx={c.x} cy={c.y} r={1.05} className={`pa-player${online ? " on-line" : ""}${isSelected ? " selected" : ""}`} />;
         return (
           <g key={p}>
             {shape}
-            {text && <text x={c.x} y={c.y} className="pb-label" dominantBaseline="central">{text}</text>}
+            {text && <text x={c.x} y={c.y} className={`pb-label${online && !isSelected ? " on-line" : ""}`} dominantBaseline="central">{text}</text>}
             {onPlayer && (
               <circle
                 cx={c.x} cy={c.y} r={LINEMEN.has(p) ? 1 : 1.8} className="pb-hit" role="button" tabIndex={0}
