@@ -464,7 +464,8 @@ describe("kick or go for two", () => {
         if (Math.abs(v.two - v.kick) >= CLOSE) expect(`${m}@${clock}:${tryPolicy(m)}`).toBe(`${m}@${clock}:${v.best}`);
       }
     }
-  });
+    // 50 situations at 2,000 games each: a few seconds here, longer than Bun's 5-second default on a CI runner.
+  }, 30_000);
 
   it("break-even conversion rate sits on the right side of the league rate", () => {
     const two = evaluateTry(after(-2, 120));
