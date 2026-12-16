@@ -30,6 +30,7 @@ import "@mantine/core/styles/Badge.css";
 import "@mantine/core/styles/List.css";
 import "@mantine/core/styles/Progress.css";
 import "@mantine/core/styles/Table.css";
-import "@mantine/core/styles/Tabs.css";
+import "@mantine/core/styles/Popover.css";
+import "@mantine/core/styles/Menu.css";
 import "@mantine/core/styles/Accordion.css";
 import "@mantine/core/styles/Loader.css";

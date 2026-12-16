@@ -1,42 +1,54 @@
-// The page frame: the call-sheet header (an X-and-O mark, the title, the binder-tab modes) and the color-scheme toggle, and the active mode below.
+// The page frame: the call-sheet header (an X-and-O mark, the title, the binder-tab modes, like modes grouped in dropdowns) and the color-scheme toggle, and the active mode below.
 
 import {
-  ActionIcon, Anchor, Box, Container, Group, Stack, Tabs, Text, Title, useComputedColorScheme, useMantineColorScheme,
+  ActionIcon, Anchor, Box, Container, Group, Menu, Stack, Text, Title, UnstyledButton, useComputedColorScheme, useMantineColorScheme,
 } from "@mantine/core";
 import { useEffect } from "react";
-import { Link, Outlet, useLocation, useNavigate } from "@tanstack/react-router";
+import { Link, Outlet, useLocation } from "@tanstack/react-router";
 
-/** The header's tabs. The trainer's tab covers both its pages: leading and trailing, switched at the top. */
-const MODES = [
-  { to: "/", short: "Trainer", label: "Play-calling trainer", also: "/trailing" },
-  { to: "/best-call", short: "Best call", label: "Best call" },
-  { to: "/two-point", short: "Go for 2?", label: "Kick or go for 2" },
-  { to: "/scenarios", short: "Players", label: "Player decisions" },
-  { to: "/coverage", short: "Coverage", label: "Beat the coverage" },
-  { to: "/decisions", short: "Week", label: "Decisions of the week" },
-  { to: "/guide", short: "Guide", label: "Strategy guide" },
-] as const;
+interface Page {
+  to: string;
+  short: string;
+  label: string;
+  /** Another path this page covers: the trainer's leading and trailing pages share one entry. */
+  also?: string;
+}
+
+/** The header's modes: a page of its own, or a group of like pages behind a dropdown. */
+type Mode = { page: Page } | { group: string; short: string; pages: Page[] };
+
+const MODES: Mode[] = [
+  {
+    group: "Drills", short: "Drills",
+    pages: [
+      { to: "/", short: "Trainer", label: "Play-calling trainer", also: "/trailing" },
+      { to: "/coverage", short: "Coverage", label: "Beat the coverage" },
+    ],
+  },
+  {
+    group: "Simulations", short: "Sims",
+    pages: [
+      { to: "/best-call", short: "Best call", label: "Best call" },
+      { to: "/two-point", short: "Go for 2?", label: "Kick or go for 2" },
+      { to: "/scenarios", short: "Players", label: "Player decisions" },
+    ],
+  },
+  { page: { to: "/decisions", short: "Week", label: "Decisions of the week" } },
+  { page: { to: "/guide", short: "Guide", label: "Strategy guide" } },
+];
+
+const isAt = (page: Page, pathname: string) => page.to === pathname || page.also === pathname;
 
 export default function Layout() {
   const pathname = useLocation({ select: (l) => l.pathname });
-  const navigate = useNavigate();
-  const active = MODES.find((m) => m.to === pathname || ("also" in m && m.also === pathname))?.to ?? null;
 
   // On a phone the tabs scroll sideways: keep the current one in view.
   useEffect(() => {
     document.querySelector(".mode-tab[data-active]")?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [active]);
+  }, [pathname]);
 
   return (
-    <Tabs
-      value={active}
-      onChange={(value) => {
-        const mode = MODES.find((m) => m.to === value);
-        if (mode) void navigate({ to: mode.to });
-      }}
-      variant="unstyled"
-      classNames={{ list: "mode-tabs", tab: "mode-tab" }}
-    >
+    <>
       <header className="field-header">
         <Container size="xl" px={{ base: "sm", sm: "lg" }}>
           <Group justify="space-between" align="center" wrap="nowrap" pt={{ base: "md", sm: "lg" }} pb="sm">
@@ -49,20 +61,66 @@ export default function Layout() {
             </Group>
             <ColorSchemeToggle />
           </Group>
-          <Tabs.List aria-label="Mode">
-            {MODES.map((m) => (
-              <Tabs.Tab key={m.to} value={m.to}>
-                <Box component="span" hiddenFrom="sm">{m.short}</Box>
-                <Box component="span" visibleFrom="sm">{m.label}</Box>
-              </Tabs.Tab>
-            ))}
-          </Tabs.List>
+          <nav aria-label="Mode" className="mode-tabs">
+            {MODES.map((m) => ("page" in m
+              ? <PageTab key={m.page.to} page={m.page} active={isAt(m.page, pathname)} />
+              : <GroupTab key={m.group} mode={m} pathname={pathname} />))}
+          </nav>
         </Container>
       </header>
       <Container component="main" size="xl" px={{ base: "sm", sm: "lg" }} py="lg">
-        {active === null ? <Outlet /> : <Tabs.Panel value={active}><Outlet /></Tabs.Panel>}
+        <Outlet />
       </Container>
-    </Tabs>
+    </>
+  );
+}
+
+function PageTab({ page, active }: { page: Page; active: boolean }) {
+  return (
+    <Link to={page.to} className="mode-tab" data-active={active || undefined} aria-current={active ? "page" : undefined}>
+      <span className="mode-tab-label">
+        <Box component="span" hiddenFrom="sm">{page.short}</Box>
+        <Box component="span" visibleFrom="sm">{page.label}</Box>
+      </span>
+    </Link>
+  );
+}
+
+/** A tab that opens a menu of its pages. While one of them is open, the tab names it too. */
+function GroupTab({ mode, pathname }: { mode: Extract<Mode, { group: string }>; pathname: string }) {
+  const current = mode.pages.find((p) => isAt(p, pathname));
+  return (
+    <Menu position="bottom-start" offset={2} withinPortal>
+      <Menu.Target>
+        <UnstyledButton className="mode-tab" data-active={current ? true : undefined} aria-current={current ? "page" : undefined}>
+          <span className="mode-tab-label">
+            <Box component="span" hiddenFrom="sm">{current?.short ?? mode.short}</Box>
+            <Box component="span" visibleFrom="sm">{current ? `${mode.group}: ${current.label}` : mode.group}</Box>
+          </span>
+          <ChevronIcon />
+        </UnstyledButton>
+      </Menu.Target>
+      <Menu.Dropdown>
+        {mode.pages.map((p) => (
+          <Menu.Item
+            key={p.to} component={Link} to={p.to}
+            className="mode-menu-item" data-current={isAt(p, pathname) || undefined}
+            aria-current={isAt(p, pathname) ? "page" : undefined}
+          >
+            {p.label}
+          </Menu.Item>
+        ))}
+      </Menu.Dropdown>
+    </Menu>
+  );
+}
+
+function ChevronIcon() {
+  return (
+    <svg className="mode-tab-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden focusable="false">
+      <path d="M6 9l6 6 6-6" />
+    </svg>
   );
 }
 

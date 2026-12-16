@@ -5,7 +5,7 @@
 
 import {
   Accordion, Alert, Badge, Button, Card, createTheme, NativeSelect, NumberInput, Paper, Progress, SegmentedControl, Switch,
-  Table, Tabs, TextInput, Title, type CSSVariablesResolver, type MantineColorsTuple,
+  Table, TextInput, Title, type CSSVariablesResolver, type MantineColorsTuple,
 } from "@mantine/core";
 
 /** Blue dry-erase marker: primary actions, your call. Shade 7 is the ink of a fresh marker (8.6:1 with white). */
@@ -97,9 +97,6 @@ export const theme = createTheme({
     Table: Table.extend({ defaultProps: { verticalSpacing: "xs", horizontalSpacing: "sm" } }),
     Accordion: Accordion.extend({
       styles: { label: { fontFamily: DISPLAY, fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" } },
-    }),
-    Tabs: Tabs.extend({
-      styles: { tab: { fontFamily: DISPLAY, fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" } },
     }),
   },
 });

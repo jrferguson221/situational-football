@@ -5,9 +5,19 @@ it("marks the current mode's tab as selected", async () => {
   // At 0:00 there's nothing to simulate, so this render is quick.
   const { html } = await renderAt("/best-call?clock=0:00");
   expect(html).toContain("Situational Football");
-  const selected = html.match(/<button[^>]*aria-selected="true"[^>]*>(.*?)<\/button>/s);
-  expect(selected?.[1]).toContain("Best call");
+  const selected = html.match(/<button[^>]*aria-current="page"[^>]*>(.*?)<\/button>/s);
+  expect(selected?.[1]).toContain("Simulations: Best call");
   expect(html).toContain("The clock is at 0:00: the game is over.");
+});
+
+it("groups like modes behind dropdowns, and links the rest directly", async () => {
+  const { html } = await renderAt("/guide");
+  const nav = html.match(/<nav aria-label="Mode"[^>]*>(.*?)<\/nav>/s)?.[1] ?? "";
+  expect(nav).toContain(">Drills<");
+  expect(nav).toContain(">Simulations<");
+  expect(nav).toMatch(/<a[^>]*aria-current="page"[^>]*>.*Strategy guide/s);
+  expect(nav).toContain("Decisions of the week");
+  expect(nav).not.toContain("Beat the coverage");
 });
 
 it("shows a not-found page with a way home for unknown paths", async () => {
@@ -17,8 +27,8 @@ it("shows a not-found page with a way home for unknown paths", async () => {
 
 it("one trainer tab covers both leading and trailing, picked by the score", async () => {
   const { html } = await renderAt("/trailing?clock=0:00");
-  const selected = html.match(/<button[^>]*aria-selected="true"[^>]*>(.*?)<\/button>/s);
-  expect(selected?.[1]).toContain("Play-calling trainer");
+  const selected = html.match(/<button[^>]*aria-current="page"[^>]*>(.*?)<\/button>/s);
+  expect(selected?.[1]).toContain("Drills: Play-calling trainer");
   expect(html).not.toContain(">Leading: run out the clock<");
   expect(html).not.toContain('aria-label="Are you leading or trailing?"');
   expect(html).toContain("behind or tied");

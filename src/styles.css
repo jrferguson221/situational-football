@@ -93,8 +93,17 @@ p, li { text-wrap: pretty; }
 
 .mode-tab {
   flex: 0 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: rem(6px);
   padding: rem(9px) rem(16px) rem(10px);
   color: #d5d9e1;
+  text-decoration: none;
+  white-space: nowrap;
+  font-family: var(--mantine-font-family-headings);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   font-size: var(--mantine-font-size-md);
   border-radius: var(--mantine-radius-md) var(--mantine-radius-md) 0 0;
   background: rgba(255, 255, 255, 0.07);
@@ -106,7 +115,7 @@ p, li { text-wrap: pretty; }
     color: var(--mantine-color-text);
     background: var(--board);
   }
-  &[data-active] .mantine-Tabs-tabLabel {
+  &[data-active] .mode-tab-label {
     padding: 0 0.12em;
     margin: 0 -0.12em;
     background: linear-gradient(180deg, transparent 58%, var(--highlight) 58%, var(--highlight) 96%, transparent 96%);
@@ -126,6 +135,11 @@ p, li { text-wrap: pretty; }
     padding: rem(9px) rem(12px) rem(10px);
   }
 }
+
+.mode-tab-chevron { flex: none; opacity: 0.8; }
+
+/* The page that's open, in a mode tab's dropdown. */
+.mode-menu-item[data-current] { font-weight: 700; background: var(--mantine-color-default-hover); }
 
 /* ---------- Sheets ---------- */
 
