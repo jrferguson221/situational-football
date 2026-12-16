@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { PERSONNEL_IDS, playbookSchema } from "@situational-football/schemas";
 import {
   FORMATION_IDS, LIBRARY, PLAYBOOK_FORMATIONS, addPoint, blankPlay, canRun, formationsFor, libraryConcept, movePaths,
-  playFromConcept, playKind, playPaths, removeLastPoint, spotsOf, withFormation, withPersonnel,
+  playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withPersonnel,
 } from "../src/playbook";
 
 describe("the library", () => {
@@ -106,5 +106,30 @@ describe("drawing", () => {
     const plays = [playFromConcept(LIBRARY[0]!, "a1"), { ...blankPlay("a2"), paths: addPoint({}, "X", [0, 12], "route") }];
     expect(playbookSchema.safeParse(JSON.parse(JSON.stringify(plays))).success).toBe(true);
     expect(playbookSchema.safeParse([{ ...plays[0], formation: "wishbone" }]).success).toBe(false);
+  });
+});
+
+describe("editing the progression", () => {
+  it("uses the concept's until it's edited, and the edited one after", () => {
+    const smash = playFromConcept(libraryConcept("smash")!, "s1");
+    expect(playProgression(smash)).toEqual(libraryConcept("smash")!.progression);
+    const edited = { ...smash, progression: [{ player: "X" as const, what: "Hitch first" }, { player: "H" as const, what: "Corner" }] };
+    expect(playProgression(edited).map((s) => s.player)).toEqual(["X", "H"]);
+    expect(readOrder(playProgression(edited))).toEqual({ X: 1, H: 2 });
+    // Reset: back to the concept's.
+    expect(playProgression({ ...edited, progression: null })).toEqual(libraryConcept("smash")!.progression);
+  });
+
+  it("numbers each player by his first read, and a drawn play starts with none", () => {
+    expect(readOrder([{ player: "RB", what: "" }, { player: "Y", what: "" }, { player: "RB", what: "" }])).toEqual({ RB: 1, Y: 2 });
+    expect(playProgression(blankPlay("b2"))).toEqual([]);
+  });
+
+  it("plays saved before progressions could be edited still load", () => {
+    const { progression: _, ...old } = playFromConcept(LIBRARY[0]!, "o1");
+    expect(playbookSchema.safeParse([old]).success).toBe(true);
+    const withSteps = { ...old, progression: [{ player: "Z", what: "Go" }] };
+    expect(playbookSchema.safeParse([withSteps]).success).toBe(true);
+    expect(playbookSchema.safeParse([{ ...old, progression: [{ player: "LB", what: "?" }] }]).success).toBe(false);
   });
 });

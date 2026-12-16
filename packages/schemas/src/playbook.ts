@@ -33,6 +33,13 @@ export const pathSchema = z.object({
 });
 export type Path = z.output<typeof pathSchema>;
 
+/** One read in a progression: whose route (or, for a run, the back), and what he's looking for. */
+export const progressionStepSchema = z.object({
+  player: playerIdSchema,
+  what: z.string().check(z.maxLength(200)),
+});
+export type ProgressionStepInput = z.output<typeof progressionStepSchema>;
+
 export const playIdSchema = z.string().check(z.regex(/^[a-z0-9]{1,16}$/));
 
 export const playSchema = z.object({
@@ -47,6 +54,8 @@ export const playSchema = z.object({
   /** The paths as drawn, from each player's spot in the formation; null keeps the concept's own. */
   paths: z.nullable(z.partialRecord(playerIdSchema, pathSchema)),
   notes: z.string().check(z.maxLength(2000)),
+  /** The read order as edited; missing or null keeps the concept's own. Plays saved before it existed have none. */
+  progression: z.optional(z.nullable(z.array(progressionStepSchema).check(z.maxLength(12)))),
 });
 export type Play = z.output<typeof playSchema>;
 

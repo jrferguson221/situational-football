@@ -10,8 +10,8 @@ import {
 import { getRouteApi } from "@tanstack/react-router";
 import {
   LIBRARY, PERSONNEL, PLAYBOOK_FORMATIONS, addPoint, blankPlay, coverageName, formationsFor, libraryConcept, personnelFor,
-  playFromConcept, playKind, playPaths, removeLastPoint, spotsOf, withFormation, withPersonnel,
-  type ConceptKind, type LibraryConcept, type PathKind, type Play, type PlayerId, type PersonnelId, type PlaybookFormationId,
+  playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withPersonnel,
+  type ConceptKind, type LibraryConcept, type ProgressionStep, type PathKind, type Play, type PlayerId, type PersonnelId, type PlaybookFormationId,
 } from "./playbook";
 import { usePlaybook } from "./playbookStore";
 import PlaybookArt, { playerName } from "./PlaybookArt";
@@ -108,6 +108,11 @@ function MyPlays({ plays, onOpen, onRemove, onDraw, onImport }: {
               </UnstyledButton>
               <Text className="concept-name">{p.name || "Untitled play"}</Text>
               <Text size="sm" c="dimmed">{formationLine(p)}</Text>
+              {playProgression(p).length > 0 && (
+                <div className="print-only">
+                  <ProgressionList steps={playProgression(p)} names={playKind(p) !== "run"} who={(x) => playerName(x, p.personnel)} />
+                </div>
+              )}
               {p.notes && <Text size="sm" className="print-only">{p.notes}</Text>}
               <Group gap="xs" mt={4} className="playbook-actions">
                 <Button size="compact-sm" variant="light" onClick={() => onOpen(p.id)}>Open</Button>
@@ -143,7 +148,7 @@ function Library({ shelf, plays, onShelf, onAdd }: {
             <div key={c.id} className="concept-card library-card">
               <PlaybookArt
                 formation={c.formation} personnel={c.personnel} paths={c.paths}
-                order={c.kind === "pass" ? readOrder(c) : undefined} box={c.kind === "run"} label={`${c.name} diagram`}
+                order={c.kind === "pass" ? readOrder(c.progression) : undefined} box={c.kind === "run"} label={`${c.name} diagram`}
               />
               <Group justify="space-between" align="baseline" gap="xs">
                 <Title order={3} className="concept-name">{c.name}</Title>
@@ -165,26 +170,17 @@ function Library({ shelf, plays, onShelf, onAdd }: {
   );
 }
 
-/** The progression's order, by player: a pass concept's reads, numbered on its art. */
-function readOrder(c: LibraryConcept): Partial<Record<PlayerId, number>> {
-  const order: Partial<Record<PlayerId, number>> = {};
-  c.progression.forEach((s, i) => { order[s.player] ??= i + 1; });
-  return order;
-}
-
 /** When to call it, its progression, and (for a pass) the coverages it beats and the ones that stop it. */
-function ConceptNotes({ concept: c, personnel }: { concept: LibraryConcept; personnel?: PersonnelId }) {
+function ConceptNotes({ concept: c, personnel, progression = true }: { concept: LibraryConcept; personnel?: PersonnelId; progression?: boolean }) {
   const who = (p: PlayerId) => playerName(p, personnel ?? c.personnel);
   return (
     <Stack gap={6} mt={4}>
       <Section title="When to call it"><Text size="sm">{c.when}</Text></Section>
-      <Section title={c.kind === "pass" ? "Progression" : "The back's read"}>
-        <List type="ordered" size="sm" spacing={2}>
-          {c.progression.map((s, i) => (
-            <List.Item key={i}>{c.kind === "pass" ? <><b>{who(s.player)}</b>: {s.what}</> : s.what}</List.Item>
-          ))}
-        </List>
-      </Section>
+      {progression && (
+        <Section title={c.kind === "pass" ? "Progression" : "The back's read"}>
+          <ProgressionList steps={c.progression} names={c.kind === "pass"} who={who} />
+        </Section>
+      )}
       {c.beats && c.beats.length > 0 && (
         <Section title="Beats">
           <Group gap={4}>{c.beats.map((v) => <Badge key={v} color="green" variant="light">{coverageName(v)}</Badge>)}</Group>
@@ -196,6 +192,16 @@ function ConceptNotes({ concept: c, personnel }: { concept: LibraryConcept; pers
         </Section>
       )}
     </Stack>
+  );
+}
+
+function ProgressionList({ steps, names, who }: { steps: readonly ProgressionStep[]; names: boolean; who: (p: PlayerId) => string }) {
+  return (
+    <List type="ordered" size="sm" spacing={2}>
+      {steps.map((s, i) => (
+        <List.Item key={i}>{names ? <><b>{who(s.player)}</b>{s.what && `: ${s.what}`}</> : s.what}</List.Item>
+      ))}
+    </List>
   );
 }
 
@@ -314,7 +320,7 @@ function Editor({ play, onChange, onDelete, onBack }: {
         </Group>
         <PlaybookArt
           formation={play.formation} personnel={play.personnel} paths={paths} flip={play.flip}
-          order={concept?.kind === "pass" ? readOrder(concept) : undefined}
+          order={kind === "run" ? undefined : readOrder(playProgression(play))}
           selected={selected} onPlayer={pick} depth={box ? undefined : 30} box={box}
           onField={(at) => {
             if (!selected) return;
@@ -336,9 +342,11 @@ function Editor({ play, onChange, onDelete, onBack }: {
         <Card>
           <Text className="eyebrow">{concept.name}</Text>
           <Text size="sm" mt={4}>{concept.idea}</Text>
-          <ConceptNotes concept={concept} personnel={play.personnel} />
+          <ConceptNotes concept={concept} personnel={play.personnel} progression={false} />
         </Card>
       )}
+
+      <ProgressionEditor play={play} run={kind === "run" || playKind(play) === "run"} onChange={onChange} />
 
       <Card>
         <Text className="eyebrow">Notes</Text>
@@ -348,5 +356,67 @@ function Editor({ play, onChange, onDelete, onBack }: {
         />
       </Card>
     </Stack>
+  );
+}
+
+/** The players a read can be for: the five skill players and the quarterback. */
+const READ_PLAYERS: readonly PlayerId[] = ["X", "H", "Y", "Z", "RB", "QB"];
+
+/** The play's progression, to reorder, rewrite, add to and take from; a concept's can go back to the original. */
+function ProgressionEditor({ play, run, onChange }: { play: Play; run: boolean; onChange: (p: Play) => void }) {
+  const concept = libraryConcept(play.concept);
+  const steps = playProgression(play);
+  const set = (next: ProgressionStep[]) => onChange({ ...play, progression: next });
+  const edit = (i: number, step: Partial<ProgressionStep>) => set(steps.map((s, j) => (j === i ? { ...s, ...step } : s)));
+  const move = (i: number, by: -1 | 1) => {
+    const next = [...steps];
+    [next[i], next[i + by]] = [next[i + by]!, next[i]!];
+    set(next);
+  };
+  const paths = playPaths(play);
+  const add = () => {
+    // The next receiver with a path who isn't read yet; for a run, the back.
+    const player = run ? "RB" : READ_PLAYERS.find((p) => paths[p] && !steps.some((s) => s.player === p)) ?? "RB";
+    set([...steps, { player, what: "" }]);
+  };
+  const title = run ? "The back's read" : "Progression";
+
+  return (
+    <Card>
+      <Text className="eyebrow">{title}</Text>
+      <Text size="sm" mt={4} mb="sm" c="dimmed">
+        {run
+          ? "What the ball carrier reads, in order."
+          : "The order the quarterback reads, first to last. The numbers on the diagram follow it."}
+        {concept && play.progression != null && " Edited from the original."}
+      </Text>
+      <Stack gap="xs">
+        {steps.length === 0 && <Text size="sm">No reads yet.</Text>}
+        {steps.map((s, i) => (
+          <Group key={i} gap="xs" wrap="nowrap" align="flex-end" className="progression-row">
+            <span className="progression-number" aria-hidden>{i + 1}</span>
+            <NativeSelect
+              aria-label={`Read ${i + 1}: player`} value={s.player} className="progression-player"
+              data={READ_PLAYERS.map((p) => ({ value: p, label: playerName(p, play.personnel) }))}
+              onChange={(e) => edit(i, { player: e.currentTarget.value as PlayerId })}
+            />
+            <TextInput
+              aria-label={`Read ${i + 1}: what he's looking for`} value={s.what} maxLength={200} style={{ flex: 1 }}
+              placeholder={run ? "e.g. Read the play-side linebacker" : "e.g. Corner route: if the cornerback sits low"}
+              onChange={(e) => edit(i, { what: e.currentTarget.value })}
+            />
+            <Button size="compact-md" variant="subtle" disabled={i === 0} onClick={() => move(i, -1)} aria-label={`Move read ${i + 1} up`}>↑</Button>
+            <Button size="compact-md" variant="subtle" disabled={i === steps.length - 1} onClick={() => move(i, 1)} aria-label={`Move read ${i + 1} down`}>↓</Button>
+            <Button size="compact-md" variant="subtle" color="red" onClick={() => set(steps.filter((_, j) => j !== i))} aria-label={`Remove read ${i + 1}`}>✕</Button>
+          </Group>
+        ))}
+      </Stack>
+      <Group gap="xs" mt="sm">
+        <Button variant="light" onClick={add} disabled={steps.length >= 12}>Add a read</Button>
+        {concept && play.progression != null && (
+          <Button variant="subtle" onClick={() => onChange({ ...play, progression: null })}>Reset to {concept.name}'s</Button>
+        )}
+      </Group>
+    </Card>
   );
 }

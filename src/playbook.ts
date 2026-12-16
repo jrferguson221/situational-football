@@ -504,6 +504,18 @@ export function playPaths(play: Pick<Play, "concept" | "formation" | "paths">): 
   return c ? movePaths(c.paths, c.formation, play.formation) : {};
 }
 
+/** A play's progression: as edited, or its concept's, or none for a drawn play no one has written one for. */
+export function playProgression(play: Pick<Play, "concept" | "progression">): readonly ProgressionStep[] {
+  return play.progression ?? libraryConcept(play.concept)?.progression ?? [];
+}
+
+/** The read order by player, for numbering the art: each player's first read. */
+export function readOrder(steps: readonly ProgressionStep[]): Partial<Record<PlayerId, number>> {
+  const order: Partial<Record<PlayerId, number>> = {};
+  steps.forEach((s, i) => { order[s.player] ??= i + 1; });
+  return order;
+}
+
 /** The kind of play: its concept's, or a pass for one drawn from scratch with a route and no carrier. */
 export function playKind(play: Pick<Play, "concept" | "formation" | "paths">): ConceptKind | null {
   const c = libraryConcept(play.concept);

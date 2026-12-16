@@ -4,7 +4,8 @@ import { decodePlays, encodePlays, exportFile, parseFile, shareUrl } from "../sr
 
 const plays = [
   ...LIBRARY.map((c, i) => playFromConcept(c, `c${i}`)),
-  { ...blankPlay("d1"), name: "Double move", notes: "After two hitches.", flip: true, paths: addPoint({}, "Z", [0, 12], "route") },
+  { ...blankPlay("d1"), name: "Double move", notes: "After two hitches.", flip: true, paths: addPoint({}, "Z", [0, 12], "route"),
+    progression: [{ player: "Z" as const, what: "Sluggo: if the corner bites" }] },
 ];
 const strip = (ps: { id: string }[]) => ps.map(({ id: _, ...rest }) => rest);
 

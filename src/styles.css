@@ -989,6 +989,18 @@ nav[aria-label="Guide sections"] .mantine-List-item {
   paint-order: stroke; stroke: light-dark(#fbfbf7, #1b2228); stroke-width: 0.4;
 }
 .pb-yards.box text { font-size: 1.05px; stroke-width: 0.3; }
+.progression-number {
+  flex: none; width: rem(26px); height: rem(26px); margin-bottom: rem(5px); border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--mantine-color-green-7); color: #fff; font-family: var(--mantine-font-family-headings); font-weight: 700;
+}
+.progression-player { flex: 0 0 rem(170px); }
+@media (max-width: $mantine-breakpoint-sm) {
+  .progression-row { flex-wrap: wrap !important; }
+  .progression-player { flex: 1 1 0; min-width: 0; }
+  .progression-row .mantine-Button-root { padding-inline: rem(8px); }
+  .progression-row .mantine-TextInput-root { flex: 1 1 100% !important; order: 5; }
+}
 .pb-label {
   font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: 1.25px; text-anchor: middle;
   fill: light-dark(#1a2030, #e6eaed); pointer-events: none;
