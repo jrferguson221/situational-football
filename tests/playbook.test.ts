@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { PERSONNEL_IDS, playbookSchema } from "@situational-football/schemas";
 import {
-  FORMATION_IDS, GAPS, LIBRARY, RUN_FRONT, PLAYBOOK_FORMATIONS, addPoint, blankPlay, canRun, formationsFor, libraryConcept, movePaths,
+  FORMATION_IDS, GAPS, LIBRARY, RUN_FRONT, playerLabel, PLAYBOOK_FORMATIONS, addPoint, blankPlay, canRun, formationsFor, libraryConcept, movePaths,
   playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withPersonnel,
 } from "../src/playbook";
 
@@ -150,5 +150,19 @@ describe("runs against the defense", () => {
 
   it("names the A to D gaps on both sides of the ball", () => {
     expect(GAPS.map((g) => g.label).join("")).toBe("AABBCCDD");
+  });
+});
+
+describe("player letters", () => {
+  it("the back is the H and the second back or move player is the F, in every personnel grouping", () => {
+    for (const p of PERSONNEL_IDS) {
+      expect(playerLabel("RB", p)).toBe("H");
+      expect(playerLabel("H", p)).toBe("F");
+      expect(playerLabel("Y", p)).toBe("Y");
+      expect(playerLabel("Z", p)).toBe("Z");
+    }
+    expect(playerLabel("X", "11")).toBe("X");
+    // 22 personnel: the X spot is a third tight end.
+    expect(playerLabel("X", "22")).toBe("U");
   });
 });

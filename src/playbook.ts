@@ -117,14 +117,18 @@ export function spotsOf(f: PlaybookFormationId): Record<PlayerId, Point> {
   return { ...LINE_SPOTS, QB: form.qb, ...form.spots };
 }
 
-/** The letter in a player's circle: X and Z for receivers, Y and U for tight ends, F and R for backs. */
+/**
+ * The letter in a player's circle, the way most NFL playbooks letter them: X, Y and Z, the F (the second back,
+ * or the move player who lines up in his spot: a slot, a second tight end, the fullback), and the H, the
+ * halfback. In 22 personnel the X spot is a third tight end, the U.
+ */
 export function playerLabel(p: PlayerId, personnel: PersonnelId): string {
   if (p === "QB") return "Q";
   if (p === "LT" || p === "LG" || p === "C" || p === "RG" || p === "RT") return p === "C" ? "C" : "";
   const role = PERSONNEL[personnel].roles[p];
-  if (role === "RB") return "R";
-  if (role === "FB") return "F";
-  if (role === "TE" && p !== "Y") return "U";
+  if (role === "RB") return "H";
+  if (p === "H") return "F";
+  if (role === "TE" && p === "X") return "U";
   return p;
 }
 
