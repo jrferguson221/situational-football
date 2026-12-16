@@ -85,6 +85,14 @@ export default function PlaybookArt({
         ))}
       </g>
       <line x1={0} x2={X1 - X0} y1={top} y2={top} className="pa-los" />
+      {/* Yards past the line of scrimmage, on both sides, so every route's depth can be read off. */}
+      <g className={`pb-yards${box ? " box" : ""}`} aria-hidden>
+        {[[0, "LOS"] as const, ...yardLines.map((y) => [y, String(y)] as const)].map(([y, text]) => (
+          [0.25, X1 - X0 - 0.25].map((x, side) => (
+            <text key={`${y}-${side}`} x={x} y={top - y} dominantBaseline="central" textAnchor={side ? "end" : "start"}>{text}</text>
+          ))
+        ))}
+      </g>
 
       {/* Paths: blocks under routes, the ball carrier on top. */}
       {(["block", "route", "carry"] as const).flatMap((kind) => (Object.entries(paths) as [PlayerId, Path][])

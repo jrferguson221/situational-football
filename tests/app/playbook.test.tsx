@@ -36,3 +36,10 @@ it("a shared link opens on the shared plays (read in the browser)", async () => 
   const { html } = await renderAt("/playbook?shared=1abc");
   expect(html).toContain("Opening the shared plays");
 });
+
+it("numbers the yard lines on every play, from the line of scrimmage", async () => {
+  const { html } = await renderAt("/playbook");
+  const smash = html.match(/<svg[^>]*aria-label="Smash diagram"[^>]*>(.*?)<\/svg>/s)?.[1] ?? "";
+  const yards = [...smash.matchAll(/<text[^>]*>(LOS|\d+)<\/text>/g)].map((m) => m[1]);
+  for (const y of ["LOS", "5", "10", "15", "20"]) expect(yards.filter((t) => t === y).length).toBe(2);
+});

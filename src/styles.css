@@ -983,6 +983,12 @@ nav[aria-label="Guide sections"] .mantine-List-item {
 .pa-arrowhead-def { fill: light-dark(var(--mantine-color-red-7), var(--mantine-color-red-4)); }
 
 /* Build your own playbook: the eleven on the whiteboard, their paths, and the read order. */
+.pb-yards text {
+  font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: 1.5px; pointer-events: none;
+  fill: light-dark(rgba(26, 32, 48, 0.55), rgba(230, 234, 237, 0.55));
+  paint-order: stroke; stroke: light-dark(#fbfbf7, #1b2228); stroke-width: 0.4;
+}
+.pb-yards.box text { font-size: 1.05px; stroke-width: 0.3; }
 .pb-label {
   font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: 1.25px; text-anchor: middle;
   fill: light-dark(#1a2030, #e6eaed); pointer-events: none;
