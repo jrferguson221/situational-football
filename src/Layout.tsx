@@ -34,8 +34,13 @@ const MODES: Mode[] = [
     ],
   },
   { page: { to: "/playbook", short: "Plays", label: "Playbook" } },
-  { page: { to: "/decisions", short: "Week", label: "Decisions of the week" } },
-  { page: { to: "/guide", short: "Guide", label: "Strategy guide" } },
+  {
+    group: "Learn", short: "Learn",
+    pages: [
+      { to: "/decisions", short: "Week", label: "Decisions of the week" },
+      { to: "/guide", short: "Guide", label: "Strategy guide" },
+    ],
+  },
 ];
 
 const isAt = (page: Page, pathname: string) => page.to === pathname || page.also === pathname;

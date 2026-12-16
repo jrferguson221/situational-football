@@ -15,8 +15,9 @@ it("groups like modes behind dropdowns, and links the rest directly", async () =
   const nav = html.match(/<nav aria-label="Mode"[^>]*>(.*?)<\/nav>/s)?.[1] ?? "";
   expect(nav).toContain(">Drills<");
   expect(nav).toContain(">Simulations<");
-  expect(nav).toMatch(/<a[^>]*aria-current="page"[^>]*>.*Strategy guide/s);
-  expect(nav).toContain("Decisions of the week");
+  expect(nav).toContain(">Learn: Strategy guide<");
+  expect(nav).toContain(">Playbook<");
+  expect(nav).not.toContain("Decisions of the week");
   expect(nav).not.toContain("Beat the coverage");
 });
 

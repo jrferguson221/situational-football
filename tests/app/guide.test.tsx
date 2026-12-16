@@ -27,9 +27,11 @@ it("opens at a linked section, and ignores an unknown one", async () => {
   expect(unknown.html).toContain("How win probability works");
 });
 
-it("is in the mode tabs", async () => {
+it("is in the mode tabs, under Learn", async () => {
   const { html } = await renderAt("/");
-  expect(html).toContain("Strategy guide");
+  expect(html).toContain(">Learn<");
+  const guide = await renderAt("/guide");
+  expect(guide.html).toContain(">Learn: Strategy guide<");
 });
 
 it("Best call's reasons link to guide sections", async () => {
