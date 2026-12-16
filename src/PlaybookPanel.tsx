@@ -103,7 +103,7 @@ function MyPlays({ plays, onOpen, onRemove, onDraw, onImport }: {
               <UnstyledButton onClick={() => onOpen(p.id)} aria-label={`Open ${p.name || "untitled play"}`}>
                 <PlaybookArt
                   formation={p.formation} personnel={p.personnel} paths={playPaths(p)} flip={p.flip}
-                  box={playKind(p) === "run"} label={`${p.name} diagram`}
+                  box={playKind(p) === "run"} defense={playKind(p) === "run"} label={`${p.name} diagram`}
                 />
               </UnstyledButton>
               <Text className="concept-name">{p.name || "Untitled play"}</Text>
@@ -141,14 +141,15 @@ function Library({ shelf, plays, onShelf, onAdd }: {
         value={shelf} onChange={onShelf}
         data={[{ value: "pass", label: "Pass concepts" }, { value: "run", label: "Run concepts" }]}
       />
-      <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="md">
+      {shelf === "run" && <RunKey />}
+      <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="md" mt={shelf === "run" ? "sm" : 0}>
         {concepts.map((c) => {
           const count = plays.filter((p) => p.concept === c.id).length;
           return (
             <div key={c.id} className="concept-card library-card">
               <PlaybookArt
                 formation={c.formation} personnel={c.personnel} paths={c.paths}
-                order={c.kind === "pass" ? readOrder(c.progression) : undefined} box={c.kind === "run"} label={`${c.name} diagram`}
+                order={c.kind === "pass" ? readOrder(c.progression) : undefined} box={c.kind === "run"} defense={c.kind === "run"} label={`${c.name} diagram`}
               />
               <Group justify="space-between" align="baseline" gap="xs">
                 <Title order={3} className="concept-name">{c.name}</Title>
@@ -205,6 +206,17 @@ function ProgressionList({ steps, names, who }: { steps: readonly ProgressionSte
   );
 }
 
+/** What the letters on a run's diagram stand for. */
+function RunKey() {
+  return (
+    <Text size="xs" c="dimmed" className="run-key">
+      <span className="key-defense">Defense</span>: E end, N nose tackle, T tackle, W M S linebackers (Will, Mike, Sam),
+      $ strong safety. <span className="key-gaps">Gaps</span>: A between the center and guard, B guard and tackle, C tackle
+      and tight end, D outside him.
+    </Text>
+  );
+}
+
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div>
@@ -229,7 +241,8 @@ function Editor({ play, onChange, onDelete, onBack }: {
   const [selected, setSelected] = useState<PlayerId | null>(null);
   const [pen, setPen] = useState<PathKind>("route");
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [box, setBox] = useState(kind === "run");
+  const [box, setBox] = useState(kind === "run" || playKind(play) === "run");
+  const [showDefense, setShowDefense] = useState(kind === "run" || playKind(play) === "run");
   const spots = spotsOf(play.formation);
   const shareable = useMemo(() => [play], [play]);
 
@@ -314,6 +327,7 @@ function Editor({ play, onChange, onDelete, onBack }: {
             size="sm" aria-label="View" value={box ? "box" : "field"} onChange={(v) => setBox(v === "box")}
             data={[{ value: "field", label: "Whole field" }, { value: "box", label: "The box" }]}
           />
+          <Switch label="Show the defense" checked={showDefense} onChange={(e) => setShowDefense(e.currentTarget.checked)} />
           {concept && play.paths !== null && (
             <Button size="compact-md" variant="subtle" onClick={() => setPaths(null)}>Reset to {concept.name}</Button>
           )}
@@ -321,7 +335,7 @@ function Editor({ play, onChange, onDelete, onBack }: {
         <PlaybookArt
           formation={play.formation} personnel={play.personnel} paths={paths} flip={play.flip}
           order={kind === "run" ? undefined : readOrder(playProgression(play))}
-          selected={selected} onPlayer={pick} depth={box ? undefined : 30} box={box}
+          selected={selected} onPlayer={pick} depth={box ? undefined : 30} box={box} defense={showDefense}
           onField={(at) => {
             if (!selected) return;
             const [sx, sy] = spots[selected];
@@ -335,6 +349,7 @@ function Editor({ play, onChange, onDelete, onBack }: {
           <span><span className="legend-swatch block" /> Block</span>
           <span><span className="legend-swatch carry" /> Ball carrier</span>
         </Group>
+        {showDefense && <RunKey />}
         <Text size="xs" c="dimmed" mt={4}>Drawn plays aren't graded. Paths follow each player when you change the formation.</Text>
       </Card>
 

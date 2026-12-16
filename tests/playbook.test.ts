@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { PERSONNEL_IDS, playbookSchema } from "@situational-football/schemas";
 import {
-  FORMATION_IDS, LIBRARY, PLAYBOOK_FORMATIONS, addPoint, blankPlay, canRun, formationsFor, libraryConcept, movePaths,
+  FORMATION_IDS, GAPS, LIBRARY, RUN_FRONT, PLAYBOOK_FORMATIONS, addPoint, blankPlay, canRun, formationsFor, libraryConcept, movePaths,
   playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withPersonnel,
 } from "../src/playbook";
 
@@ -131,5 +131,24 @@ describe("editing the progression", () => {
     const withSteps = { ...old, progression: [{ player: "Z", what: "Go" }] };
     expect(playbookSchema.safeParse([withSteps]).success).toBe(true);
     expect(playbookSchema.safeParse([{ ...old, progression: [{ player: "LB", what: "?" }] }]).success).toBe(false);
+  });
+});
+
+describe("runs against the defense", () => {
+  it("every block on a run ends on a defender, so it's clear who blocks whom", () => {
+    const front = Object.values(RUN_FRONT).map((d) => d.at);
+    for (const c of LIBRARY.filter((c) => c.kind === "run" && c.id !== "draw")) {
+      const spots = spotsOf(c.formation);
+      for (const [p, path] of Object.entries(c.paths)) {
+        if (path.kind !== "block" || !["LT", "LG", "C", "RG", "RT", "Y", "H"].includes(p) || Math.abs(spots[p as "Y"][0]) > 10) continue;
+        const [x, y] = spots[p as "Y"], [dx, dy] = path.points.at(-1)!;
+        const near = Math.min(...front.map(([fx, fy]) => Math.hypot(x + dx - fx, y + dy - fy)));
+        expect(`${c.id} ${p}: ${near.toFixed(1)}`).toBe(`${c.id} ${p}: ${Math.min(near, 1).toFixed(1)}`);
+      }
+    }
+  });
+
+  it("names the A to D gaps on both sides of the ball", () => {
+    expect(GAPS.map((g) => g.label).join("")).toBe("AABBCCDD");
   });
 });

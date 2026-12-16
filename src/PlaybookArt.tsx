@@ -4,11 +4,11 @@
 
 import { useId, useRef, type PointerEvent } from "react";
 import type { Point } from "./coverage";
-import { PERSONNEL, PLAYER_IDS, playerLabel, spotsOf, type Path, type PersonnelId, type PlaybookFormationId, type PlayerId } from "./playbook";
+import { GAPS, PERSONNEL, PLAYER_IDS, RUN_FRONT, playerLabel, spotsOf, type Path, type PersonnelId, type PlaybookFormationId, type PlayerId } from "./playbook";
 
-const SIDELINE = 26.7, BOTTOM = -10;
+const SIDELINE = 26.7;
 /** Half the field's width shown when zoomed to the box: the line, the backs and the tight ends. */
-export const BOX_SPAN = 12;
+export const BOX_SPAN = 9.5;
 const LINEMEN = new Set<PlayerId>(["LT", "LG", "C", "RG", "RT"]);
 
 export interface PlaybookArtProps {
@@ -26,14 +26,16 @@ export interface PlaybookArtProps {
   onField?: (at: Point) => void;
   /** Downfield yards shown; by default enough for the deepest path. */
   depth?: number | undefined;
-  /** Zoomed in on the box (for runs), instead of the whole field. */
+  /** Zoomed in on the box (for runs), instead of the whole field: the line, the backs and the linebackers, with the gaps named. */
   box?: boolean;
+  /** The defense a run is blocked against. */
+  defense?: boolean;
   label: string;
   className?: string;
 }
 
 export default function PlaybookArt({
-  formation, personnel, paths, flip = false, order, selected = null, onPlayer, onField, depth, box = false, label, className,
+  formation, personnel, paths, flip = false, order, selected = null, onPlayer, onField, depth, box = false, defense = false, label, className,
 }: PlaybookArtProps) {
   const X1 = box ? BOX_SPAN : SIDELINE, X0 = -X1;
   const id = useId().replace(/:/g, "");
@@ -45,7 +47,9 @@ export default function PlaybookArt({
     return [[sx, sy], ...path.points.map(([dx, dy]) => [sx + dx, sy + dy] as Point)];
   };
   const deepest = Math.max(box ? 5 : 10, ...(Object.entries(paths) as [PlayerId, Path][]).flatMap(([p, path]) => absolute(p, path).map(([, y]) => y)));
-  const top = depth ?? Math.min(box ? 15 : 32, Math.ceil((deepest + 3) / 5) * 5);
+  // The box shows from just behind the deepest back to just past the linebackers; downfield doesn't matter there.
+  const BOTTOM = box ? -8.3 : -10;
+  const top = box ? 8.5 : depth ?? Math.min(32, Math.ceil((deepest + 3) / 5) * 5);
   const height = top - BOTTOM;
   const at = ([x, y]: Point) => ({ x: fx(x) - X0, y: top - y });
   const pts = (ps: readonly Point[]) => ps.map((p) => { const c = at(p); return `${c.x.toFixed(2)},${c.y.toFixed(2)}`; }).join(" ");
@@ -77,7 +81,7 @@ export default function PlaybookArt({
       <rect x={0} y={0} width={X1 - X0} height={height} className="pa-field" onClick={drawing ? fieldTap : undefined} />
       {yardLines.map((y) => <line key={y} x1={0} x2={X1 - X0} y1={top - y} y2={top - y} className="pa-yardline" />)}
       <g className="pa-hash">
-        {Array.from({ length: top - BOTTOM }, (_, i) => i + BOTTOM).map((y) => (
+        {Array.from({ length: Math.floor(top - BOTTOM) }, (_, i) => Math.ceil(BOTTOM) + i).map((y) => (
           <g key={y}>
             <line x1={-3.1 - X0 - 0.5} x2={-3.1 - X0 + 0.5} y1={top - y} y2={top - y} />
             <line x1={3.1 - X0 - 0.5} x2={3.1 - X0 + 0.5} y1={top - y} y2={top - y} />
@@ -136,6 +140,23 @@ export default function PlaybookArt({
           </g>
         );
       })}
+
+      {/* The gaps, named just behind the line. */}
+      {box && (
+        <g className="pb-gaps" aria-hidden>
+          {GAPS.map((g) => <text key={g.x} x={at([g.x, -1.05]).x} y={at([g.x, -1.05]).y} dominantBaseline="central">{g.label}</text>)}
+        </g>
+      )}
+
+      {/* The defense, where it lines up. */}
+      {defense && (
+        <g className={`pb-defense${box ? " box" : ""}`}>
+          {Object.entries(RUN_FRONT).map(([d, man]) => {
+            const c = at(man.at);
+            return <text key={d} x={c.x} y={c.y} dominantBaseline="central"><title>{man.name}</title>{man.label}</text>;
+          })}
+        </g>
+      )}
 
       {/* The read order, at the end of each read's path. */}
       {order && (Object.entries(order) as [PlayerId, number][]).map(([p, n]) => {

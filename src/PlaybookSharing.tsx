@@ -138,7 +138,7 @@ export function SharedPlaybook({ code, onAdd, onClose }: { code: string; onAdd: 
       <SimpleGrid cols={{ base: 2, sm: 3, lg: 4 }} spacing="sm">
         {plays.map((p) => (
           <div key={p.id} className="concept-card playbook-card">
-            <PlaybookArt formation={p.formation} personnel={p.personnel} paths={playPaths(p)} flip={p.flip} box={playKind(p) === "run"} label={`${p.name} diagram`} />
+            <PlaybookArt formation={p.formation} personnel={p.personnel} paths={playPaths(p)} flip={p.flip} box={playKind(p) === "run"} defense={playKind(p) === "run"} label={`${p.name} diagram`} />
             <Text className="concept-name">{p.name || "Untitled play"}</Text>
           </div>
         ))}

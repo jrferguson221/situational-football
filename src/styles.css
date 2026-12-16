@@ -1001,6 +1001,19 @@ nav[aria-label="Guide sections"] .mantine-List-item {
   .progression-row .mantine-Button-root { padding-inline: rem(8px); }
   .progression-row .mantine-TextInput-root { flex: 1 1 100% !important; order: 5; }
 }
+.pb-defense text {
+  font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: 2.1px; text-anchor: middle;
+  fill: light-dark(var(--mantine-color-red-7), var(--mantine-color-red-4));
+  paint-order: stroke; stroke: light-dark(#fbfbf7, #1b2228); stroke-width: 0.45;
+}
+.pb-defense.box text { font-size: 1.45px; stroke-width: 0.35; }
+.pb-gaps text {
+  font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: 1.05px; text-anchor: middle;
+  fill: light-dark(var(--mantine-color-green-8), var(--mantine-color-green-4)); pointer-events: none;
+  paint-order: stroke; stroke: light-dark(#fbfbf7, #1b2228); stroke-width: 0.25;
+}
+.run-key .key-defense { font-weight: 700; color: light-dark(var(--mantine-color-red-7), var(--mantine-color-red-4)); }
+.run-key .key-gaps { font-weight: 700; color: light-dark(var(--mantine-color-green-8), var(--mantine-color-green-4)); }
 .pb-label {
   font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: 1.25px; text-anchor: middle;
   fill: light-dark(#1a2030, #e6eaed); pointer-events: none;
