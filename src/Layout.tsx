@@ -33,6 +33,7 @@ const MODES: Mode[] = [
       { to: "/scenarios", short: "Players", label: "Player decisions" },
     ],
   },
+  { page: { to: "/playbook", short: "Plays", label: "Playbook" } },
   { page: { to: "/decisions", short: "Week", label: "Decisions of the week" } },
   { page: { to: "/guide", short: "Guide", label: "Strategy guide" } },
 ];

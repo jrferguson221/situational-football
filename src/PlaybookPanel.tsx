@@ -1,0 +1,335 @@
+// Build your own playbook: pick pass and run concepts from the library (each with when to call it and its
+// progression), change a play's personnel and formation, and draw plays of your own. The playbook is saved
+// in the browser; drawn plays aren't graded.
+
+import { useState, type ReactNode } from "react";
+import {
+  Alert, Badge, Button, Card, Group, List, NativeSelect, SegmentedControl, SimpleGrid, Stack, Switch, Text, TextInput, Textarea, Title,
+  UnstyledButton,
+} from "@mantine/core";
+import { getRouteApi } from "@tanstack/react-router";
+import {
+  LIBRARY, PERSONNEL, PLAYBOOK_FORMATIONS, addPoint, blankPlay, coverageName, formationsFor, libraryConcept, personnelFor,
+  playFromConcept, playKind, playPaths, removeLastPoint, spotsOf, withFormation, withPersonnel,
+  type ConceptKind, type LibraryConcept, type PathKind, type Play, type PlayerId, type PersonnelId, type PlaybookFormationId,
+} from "./playbook";
+import { usePlaybook } from "./playbookStore";
+import PlaybookArt, { playerName } from "./PlaybookArt";
+
+const route = getRouteApi("/playbook");
+
+export default function PlaybookPanel() {
+  const { play: openId, shelf = "pass" } = route.useSearch();
+  const navigate = route.useNavigate();
+  const [plays, update] = usePlaybook();
+  const open = openId === undefined ? undefined : plays.find((p) => p.id === openId);
+  const openPlay = (id: string | undefined) => void navigate({ search: (prev) => ({ ...prev, play: id }) });
+  const add = (play: Play) => update((ps) => [...ps, play]);
+
+  if (open) {
+    return (
+      <Editor
+        key={open.id} play={open}
+        onChange={(next) => update((ps) => ps.map((p) => (p.id === next.id ? next : p)))}
+        onDelete={() => { update((ps) => ps.filter((p) => p.id !== open.id)); openPlay(undefined); }}
+        onBack={() => openPlay(undefined)}
+      />
+    );
+  }
+
+  return (
+    <>
+      <Text c="dimmed" mb="md">
+        Build your own playbook: add pass and run concepts from the library, change each play's personnel and formation,
+        or draw plays of your own. Your playbook is saved in this browser.
+      </Text>
+      <Stack gap="lg">
+        {openId !== undefined && (
+          <Alert color="yellow" title="That play isn't here">
+            It isn't in this browser's playbook: it may have been deleted, or saved in another browser.
+          </Alert>
+        )}
+        <MyPlays
+          plays={plays} onOpen={openPlay}
+          onRemove={(id) => update((ps) => ps.filter((p) => p.id !== id))}
+          onDraw={() => { const p = blankPlay(); add(p); openPlay(p.id); }}
+        />
+        <Library
+          shelf={shelf} plays={plays}
+          onShelf={(s) => void navigate({ search: (prev) => ({ ...prev, shelf: s === "run" ? "run" : undefined }), replace: true, resetScroll: false })}
+          onAdd={(c) => add(playFromConcept(c))}
+        />
+      </Stack>
+    </>
+  );
+}
+
+const formationLine = (p: Play) =>
+  `${PERSONNEL[p.personnel].name} · ${PLAYBOOK_FORMATIONS[p.formation].name}${p.flip ? " · flipped" : ""}`;
+
+function MyPlays({ plays, onOpen, onRemove, onDraw }: {
+  plays: readonly Play[];
+  onOpen: (id: string) => void;
+  onRemove: (id: string) => void;
+  onDraw: () => void;
+}) {
+  return (
+    <Card>
+      <Text className="eyebrow">Your playbook</Text>
+      <Group justify="space-between" align="center" gap="sm" mt={4} mb="sm">
+        <Text>
+          {plays.length === 0
+            ? "No plays yet. Add concepts from the library below, or draw your own."
+            : `${plays.length} ${plays.length === 1 ? "play" : "plays"}. Open one to change its personnel, formation or paths.`}
+        </Text>
+        <Button onClick={onDraw}>Draw a new play</Button>
+      </Group>
+      {plays.length > 0 && (
+        <SimpleGrid cols={{ base: 2, sm: 3, lg: 4 }} spacing="sm">
+          {plays.map((p) => (
+            <div key={p.id} className="concept-card playbook-card">
+              <UnstyledButton onClick={() => onOpen(p.id)} aria-label={`Open ${p.name || "untitled play"}`}>
+                <PlaybookArt
+                  formation={p.formation} personnel={p.personnel} paths={playPaths(p)} flip={p.flip}
+                  box={playKind(p) === "run"} label={`${p.name} diagram`}
+                />
+              </UnstyledButton>
+              <Text className="concept-name">{p.name || "Untitled play"}</Text>
+              <Text size="sm" c="dimmed">{formationLine(p)}</Text>
+              <Group gap="xs" mt={4}>
+                <Button size="compact-sm" variant="light" onClick={() => onOpen(p.id)}>Open</Button>
+                <Button size="compact-sm" variant="subtle" color="red" onClick={() => onRemove(p.id)} aria-label={`Remove ${p.name}`}>Remove</Button>
+              </Group>
+            </div>
+          ))}
+        </SimpleGrid>
+      )}
+    </Card>
+  );
+}
+
+function Library({ shelf, plays, onShelf, onAdd }: {
+  shelf: ConceptKind;
+  plays: readonly Play[];
+  onShelf: (s: string) => void;
+  onAdd: (c: LibraryConcept) => void;
+}) {
+  const concepts = LIBRARY.filter((c) => c.kind === shelf);
+  return (
+    <Card>
+      <Text className="eyebrow">Concept library</Text>
+      <SegmentedControl
+        className="mode-toggle" mt={4} mb="md" fullWidth radius="md" aria-label="Pass or run concepts"
+        value={shelf} onChange={onShelf}
+        data={[{ value: "pass", label: "Pass concepts" }, { value: "run", label: "Run concepts" }]}
+      />
+      <SimpleGrid cols={{ base: 1, sm: 2, lg: 3 }} spacing="md">
+        {concepts.map((c) => {
+          const count = plays.filter((p) => p.concept === c.id).length;
+          return (
+            <div key={c.id} className="concept-card library-card">
+              <PlaybookArt
+                formation={c.formation} personnel={c.personnel} paths={c.paths}
+                order={c.kind === "pass" ? readOrder(c) : undefined} box={c.kind === "run"} label={`${c.name} diagram`}
+              />
+              <Group justify="space-between" align="baseline" gap="xs">
+                <Title order={3} className="concept-name">{c.name}</Title>
+                <Text size="xs" c="dimmed">{PERSONNEL[c.personnel].name} · {PLAYBOOK_FORMATIONS[c.formation].name}</Text>
+              </Group>
+              <Text size="sm">{c.idea}</Text>
+              <ConceptNotes concept={c} />
+              <Group gap="xs" mt="auto" pt={6}>
+                <Button size="compact-md" onClick={() => onAdd(c)} variant={count ? "light" : "filled"}>
+                  {count ? "Add again" : "Add to playbook"}
+                </Button>
+                {count > 0 && <Badge variant="light" color="green">In your playbook{count > 1 ? ` ×${count}` : ""}</Badge>}
+              </Group>
+            </div>
+          );
+        })}
+      </SimpleGrid>
+    </Card>
+  );
+}
+
+/** The progression's order, by player: a pass concept's reads, numbered on its art. */
+function readOrder(c: LibraryConcept): Partial<Record<PlayerId, number>> {
+  const order: Partial<Record<PlayerId, number>> = {};
+  c.progression.forEach((s, i) => { order[s.player] ??= i + 1; });
+  return order;
+}
+
+/** When to call it, its progression, and (for a pass) the coverages it beats and the ones that stop it. */
+function ConceptNotes({ concept: c, personnel }: { concept: LibraryConcept; personnel?: PersonnelId }) {
+  const who = (p: PlayerId) => playerName(p, personnel ?? c.personnel);
+  return (
+    <Stack gap={6} mt={4}>
+      <Section title="When to call it"><Text size="sm">{c.when}</Text></Section>
+      <Section title={c.kind === "pass" ? "Progression" : "The back's read"}>
+        <List type="ordered" size="sm" spacing={2}>
+          {c.progression.map((s, i) => (
+            <List.Item key={i}>{c.kind === "pass" ? <><b>{who(s.player)}</b>: {s.what}</> : s.what}</List.Item>
+          ))}
+        </List>
+      </Section>
+      {c.beats && c.beats.length > 0 && (
+        <Section title="Beats">
+          <Group gap={4}>{c.beats.map((v) => <Badge key={v} color="green" variant="light">{coverageName(v)}</Badge>)}</Group>
+        </Section>
+      )}
+      {c.struggles && c.struggles.length > 0 && (
+        <Section title="Struggles against">
+          <Group gap={4}>{c.struggles.map((v) => <Badge key={v} color="red" variant="light">{coverageName(v)}</Badge>)}</Group>
+        </Section>
+      )}
+    </Stack>
+  );
+}
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div>
+      <Text className="playbook-label">{title}</Text>
+      {children}
+    </div>
+  );
+}
+
+const KIND_LABELS: Readonly<Record<PathKind, string>> = { route: "Route", block: "Block", carry: "Ball carrier" };
+const LINEMEN = new Set<PlayerId>(["LT", "LG", "C", "RG", "RT"]);
+
+function Editor({ play, onChange, onDelete, onBack }: {
+  play: Play;
+  onChange: (p: Play) => void;
+  onDelete: () => void;
+  onBack: () => void;
+}) {
+  const concept = libraryConcept(play.concept);
+  const kind = concept?.kind ?? null;
+  const paths = playPaths(play);
+  const [selected, setSelected] = useState<PlayerId | null>(null);
+  const [pen, setPen] = useState<PathKind>("route");
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [box, setBox] = useState(kind === "run");
+  const spots = spotsOf(play.formation);
+
+  const pick = (p: PlayerId) => {
+    if (selected === p) {
+      setSelected(null);
+      return;
+    }
+    setSelected(p);
+    setPen(paths[p]?.kind ?? (LINEMEN.has(p) ? "block" : p === "RB" && playKind(play) === "run" ? "carry" : "route"));
+  };
+  const setPaths = (next: Play["paths"]) => onChange({ ...play, paths: next });
+  const choosePen = (k: PathKind) => {
+    setPen(k);
+    const path = selected ? paths[selected] : undefined;
+    if (selected && path) setPaths({ ...paths, [selected]: { ...path, kind: k } });
+  };
+
+  return (
+    <Stack gap="lg">
+      <Group justify="space-between" align="center" gap="sm">
+        <Button variant="subtle" onClick={onBack}>← Back to your playbook</Button>
+        <Button
+          variant={confirmDelete ? "filled" : "subtle"} color="red"
+          onClick={() => (confirmDelete ? onDelete() : setConfirmDelete(true))} onBlur={() => setConfirmDelete(false)}
+        >
+          {confirmDelete ? "Click again to delete" : "Delete play"}
+        </Button>
+      </Group>
+
+      <Card>
+        <Text className="eyebrow">Edit play</Text>
+        <Stack gap="sm" mt={4}>
+          <TextInput label="Name" value={play.name} maxLength={60} onChange={(e) => onChange({ ...play, name: e.currentTarget.value })} />
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
+            <NativeSelect
+              label="Personnel" value={play.personnel}
+              data={personnelFor(kind).map((p) => ({ value: p, label: `${PERSONNEL[p].name}: ${PERSONNEL[p].summary}` }))}
+              onChange={(e) => onChange(withPersonnel(play, e.currentTarget.value as PersonnelId))}
+            />
+            <NativeSelect
+              label="Formation" value={play.formation}
+              data={formationsFor(play.personnel, kind).map((f) => ({ value: f, label: PLAYBOOK_FORMATIONS[f].name }))}
+              onChange={(e) => onChange(withFormation(play, e.currentTarget.value as PlaybookFormationId))}
+            />
+          </SimpleGrid>
+          <Switch
+            label="Flip: run it to the other side" checked={play.flip}
+            onChange={(e) => onChange({ ...play, flip: e.currentTarget.checked })}
+          />
+        </Stack>
+      </Card>
+
+      <Card>
+        <Text className="eyebrow">Draw</Text>
+        <Text size="sm" mt={4} aria-live="polite">
+          {selected
+            ? `Drawing for the ${playerName(selected, play.personnel).toLowerCase()}: tap the field to add each point of his path. Tap him again when he's done.`
+            : "Tap a player, then tap the field to draw his path."}
+        </Text>
+        <Group gap="xs" mt="sm" wrap="wrap">
+          <SegmentedControl
+            size="sm" aria-label="Path type" value={pen} onChange={(v) => choosePen(v as PathKind)}
+            data={(Object.keys(KIND_LABELS) as PathKind[]).map((k) => ({ value: k, label: KIND_LABELS[k] }))}
+          />
+          <Button size="compact-md" variant="light" disabled={!selected || !paths[selected]} onClick={() => selected && setPaths(removeLastPoint(paths, selected))}>
+            Undo point
+          </Button>
+          <Button
+            size="compact-md" variant="light" disabled={!selected || !paths[selected]}
+            onClick={() => { if (!selected) return; const { [selected]: _, ...rest } = paths; setPaths(rest); }}
+          >
+            Erase his path
+          </Button>
+          <Button size="compact-md" variant="subtle" color="red" disabled={Object.keys(paths).length === 0} onClick={() => setPaths({})}>
+            Erase all
+          </Button>
+          <SegmentedControl
+            size="sm" aria-label="View" value={box ? "box" : "field"} onChange={(v) => setBox(v === "box")}
+            data={[{ value: "field", label: "Whole field" }, { value: "box", label: "The box" }]}
+          />
+          {concept && play.paths !== null && (
+            <Button size="compact-md" variant="subtle" onClick={() => setPaths(null)}>Reset to {concept.name}</Button>
+          )}
+        </Group>
+        <PlaybookArt
+          formation={play.formation} personnel={play.personnel} paths={paths} flip={play.flip}
+          order={concept?.kind === "pass" ? readOrder(concept) : undefined}
+          selected={selected} onPlayer={pick} depth={box ? undefined : 30} box={box}
+          onField={(at) => {
+            if (!selected) return;
+            const [sx, sy] = spots[selected];
+            setPaths(addPoint(paths, selected, [at[0] - sx, at[1] - sy], pen));
+          }}
+          label={`${play.name} diagram. Players are buttons: pick one, then tap the field to draw.`}
+          className="big"
+        />
+        <Group gap="md" mt="xs" className="playbook-legend">
+          <span><span className="legend-swatch route" /> Route</span>
+          <span><span className="legend-swatch block" /> Block</span>
+          <span><span className="legend-swatch carry" /> Ball carrier</span>
+        </Group>
+        <Text size="xs" c="dimmed" mt={4}>Drawn plays aren't graded. Paths follow each player when you change the formation.</Text>
+      </Card>
+
+      {concept && (
+        <Card>
+          <Text className="eyebrow">{concept.name}</Text>
+          <Text size="sm" mt={4}>{concept.idea}</Text>
+          <ConceptNotes concept={concept} personnel={play.personnel} />
+        </Card>
+      )}
+
+      <Card>
+        <Text className="eyebrow">Notes</Text>
+        <Textarea
+          mt={4} aria-label="Notes" placeholder="Tags, motions, adjustments against the blitz…" autosize minRows={3} maxLength={2000}
+          value={play.notes} onChange={(e) => onChange({ ...play, notes: e.currentTarget.value })}
+        />
+      </Card>
+    </Stack>
+  );
+}

@@ -982,6 +982,37 @@ nav[aria-label="Guide sections"] .mantine-List-item {
 .pa-man-ring { fill: none; stroke: light-dark(var(--mantine-color-red-7), var(--mantine-color-red-4)); stroke-width: 0.18; stroke-dasharray: 0.45 0.3; }
 .pa-arrowhead-def { fill: light-dark(var(--mantine-color-red-7), var(--mantine-color-red-4)); }
 
+/* Build your own playbook: the eleven on the whiteboard, their paths, and the read order. */
+.pb-label {
+  font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: 1.25px; text-anchor: middle;
+  fill: light-dark(#1a2030, #e6eaed); pointer-events: none;
+}
+.pa-player.selected, .pa-lineman.selected { fill: var(--highlight); stroke-width: 0.35; }
+.pb-path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.pb-path.route { stroke: var(--mantine-color-blue-6); stroke-width: 0.38; }
+.pb-path.carry { stroke: light-dark(var(--mantine-color-orange-7), var(--mantine-color-orange-5)); stroke-width: 0.55; }
+.pb-path.block polyline, .pb-path.block line { fill: none; stroke: light-dark(#4a5263, #aab2bf); stroke-width: 0.3; }
+.pb-path.selected, .pb-path.selected polyline, .pb-path.selected line { stroke-width: 0.6; }
+.pb-head.route { fill: var(--mantine-color-blue-6); }
+.pb-head.carry { fill: light-dark(var(--mantine-color-orange-7), var(--mantine-color-orange-5)); }
+.pb-order circle { fill: var(--mantine-color-green-7); }
+.pb-order text { font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: 1.4px; text-anchor: middle; fill: #fff; }
+.pb-hit { fill: transparent; cursor: pointer; outline: none; }
+.pb-hit:focus-visible { stroke: var(--mantine-color-yellow-5); stroke-width: 0.3; }
+.playbook-art.drawing .pa-field { cursor: crosshair; }
+.playbook-art.big { max-height: rem(560px); }
+.playbook-card .mantine-UnstyledButton-root { display: block; }
+.library-card { gap: rem(6px); }
+.playbook-label {
+  font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: rem(13px); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--mantine-color-dimmed);
+}
+.playbook-legend { font-size: var(--mantine-font-size-sm); }
+.legend-swatch { display: inline-block; width: rem(18px); height: 0; vertical-align: middle; border-top: 3px solid; margin-right: rem(4px); }
+.legend-swatch.route { border-color: var(--mantine-color-blue-6); }
+.legend-swatch.block { border-color: light-dark(#4a5263, #aab2bf); }
+.legend-swatch.carry { border-color: light-dark(var(--mantine-color-orange-7), var(--mantine-color-orange-5)); }
+
 /* A concept is a play card: its art on top, its name in caps under it. */
 .concept-card {
   display: flex; flex-direction: column; gap: rem(4px);

@@ -6,7 +6,7 @@ import {
   createHashHistory, createRootRouteWithContext, createRoute, createRouter, lazyRouteComponent, stripSearchParams, type RouterHistory,
 } from "@tanstack/react-router";
 import {
-  bestCallSearchSchema, coverageSearchSchema, decisionsSearchSchema, guideSearchSchema, leadingSearchSchema, scenarioSearchSchema, trailingSearchSchema, twoPointSearchSchema,
+  bestCallSearchSchema, coverageSearchSchema, decisionsSearchSchema, guideSearchSchema, leadingSearchSchema, playbookSearchSchema, scenarioSearchSchema, trailingSearchSchema, twoPointSearchSchema,
   SCENARIO_DEFAULTS, BEST_CALL_DEFAULTS, LEADING_DEFAULTS, TRAILING_DEFAULTS, TWO_POINT_DEFAULTS,
 } from "@situational-football/schemas";
 import Layout, { NotFound } from "./Layout";
@@ -73,6 +73,14 @@ const coverageRoute = createRoute({
   component: lazyRouteComponent(() => import("./CoveragePanel")),
 });
 
+// Build your own playbook: the library of concepts, and the plays saved in the browser.
+const playbookRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/playbook",
+  validateSearch: playbookSearchSchema,
+  component: lazyRouteComponent(() => import("./PlaybookPanel")),
+});
+
 // Decisions of the week: real late-game calls, scored by the model. The week's file is fetched and
 // validated before the page renders; with no week in the URL, it's the latest one.
 const decisionsRoute = createRoute({
@@ -100,7 +108,7 @@ const guideRoute = createRoute({
   component: lazyRouteComponent(() => import("./Guide")),
 });
 
-const routeTree = rootRoute.addChildren([leadingRoute, trailingRoute, bestCallRoute, twoPointRoute, scenariosRoute, coverageRoute, decisionsRoute, guideRoute]);
+const routeTree = rootRoute.addChildren([leadingRoute, trailingRoute, bestCallRoute, twoPointRoute, scenariosRoute, coverageRoute, playbookRoute, decisionsRoute, guideRoute]);
 
 /** The app's router. Tests pass a memory history; the browser uses the URL hash. */
 export function createAppRouter(history: RouterHistory = createHashHistory(), decisions: DecisionsData = fetchedDecisions) {

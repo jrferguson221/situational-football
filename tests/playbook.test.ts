@@ -1,0 +1,110 @@
+import { describe, expect, it } from "bun:test";
+import { PERSONNEL_IDS, playbookSchema } from "@situational-football/schemas";
+import {
+  FORMATION_IDS, LIBRARY, PLAYBOOK_FORMATIONS, addPoint, blankPlay, canRun, formationsFor, libraryConcept, movePaths,
+  playFromConcept, playKind, playPaths, removeLastPoint, spotsOf, withFormation, withPersonnel,
+} from "../src/playbook";
+
+describe("the library", () => {
+  it("has every pass concept from Beat the coverage and the common runs", () => {
+    const names = LIBRARY.map((c) => c.name);
+    for (const n of ["Smash", "Mesh", "Four Verticals", "Inside Zone", "Outside Zone", "Power", "Counter", "Duo", "Trap", "Iso", "Toss Sweep", "Draw"]) {
+      expect(names).toContain(n);
+    }
+    expect(new Set(LIBRARY.map((c) => c.id)).size).toBe(LIBRARY.length);
+  });
+
+  it("gives each concept a use case and a progression whose players all have a path", () => {
+    for (const c of LIBRARY) {
+      expect(c.when.length).toBeGreaterThan(20);
+      expect(c.progression.length).toBeGreaterThan(0);
+      for (const s of c.progression) expect(c.paths[s.player]).toBeDefined();
+      expect(PLAYBOOK_FORMATIONS[c.formation].personnel).toContain(c.personnel);
+    }
+  });
+
+  it("gives each run a ball carrier, from a formation with a back to hand to", () => {
+    for (const c of LIBRARY.filter((c) => c.kind === "run")) {
+      expect(c.paths.RB?.kind).toBe("carry");
+      expect(canRun(c.formation)).toBe(true);
+    }
+  });
+
+  it("names the coverages a pass concept beats, from its grades", () => {
+    expect(libraryConcept("smash")?.beats).toContain("cover-2");
+    expect(libraryConcept("four-verts")?.struggles).toContain("cover-4");
+  });
+});
+
+describe("personnel and formations", () => {
+  it("every grouping has formations, and a run never gets one without a back in the backfield", () => {
+    for (const p of PERSONNEL_IDS) {
+      expect(formationsFor(p, null).length).toBeGreaterThan(0);
+      for (const f of formationsFor(p, "run")) expect(canRun(f)).toBe(true);
+    }
+    expect(formationsFor("11", "run")).not.toContain("gun-empty");
+    expect(formationsFor("11", "pass")).toContain("gun-empty");
+  });
+
+  it("changing personnel moves the play to a formation that suits it", () => {
+    const power = playFromConcept(libraryConcept("power")!, "p1");
+    const twelve = withPersonnel(power, "12");
+    expect(PLAYBOOK_FORMATIONS[twelve.formation].personnel).toContain("12");
+    expect(canRun(twelve.formation)).toBe(true);
+    // Same personnel: same formation.
+    expect(withPersonnel(power, "21").formation).toBe("i-form");
+  });
+});
+
+describe("moving paths between formations", () => {
+  it("keeps each step from the player's spot, and mirrors a receiver who changes sides", () => {
+    const smash = libraryConcept("smash")!;
+    const moved = movePaths(smash.paths, "gun-doubles", "gun-trips");
+    // H moves from the left slot to the right: his corner route now breaks to the right sideline.
+    const end = (f: typeof FORMATION_IDS[number], paths: typeof moved) => {
+      const [x, y] = spotsOf(f).H;
+      const last = paths.H!.points.at(-1)!;
+      return [x + last[0], y + last[1]];
+    };
+    expect(end("gun-doubles", smash.paths)[0]).toBeLessThan(0);
+    expect(end("gun-trips", moved)[0]).toBeGreaterThan(0);
+    // Nothing runs past the sideline.
+    for (const [p, path] of Object.entries(moved)) {
+      const [x] = spotsOf("gun-trips")[p as "H"];
+      for (const [dx] of path.points) expect(Math.abs(x + dx)).toBeLessThanOrEqual(26);
+    }
+  });
+
+  it("a fullback's lead block becomes a block on his man when he's split out", () => {
+    const iso = libraryConcept("iso")!;
+    const moved = movePaths(iso.paths, "i-form", "gun-doubles");
+    expect(moved.H).toEqual({ kind: "block", points: [[0, 4]] });
+  });
+
+  it("drawn paths follow the players; a concept's are placed afresh", () => {
+    const drawn = { ...blankPlay("b1"), paths: { Z: { kind: "route" as const, points: [[0, 10] as [number, number]] } } };
+    const moved = withFormation(drawn, "gun-trips");
+    expect(moved.paths?.Z?.points).toEqual([[0, 10]]);
+    const concept = withFormation(playFromConcept(libraryConcept("mesh")!, "m1"), "gun-trips");
+    expect(concept.paths).toBeNull();
+    expect(playPaths(concept).H).toBeDefined();
+  });
+});
+
+describe("drawing", () => {
+  it("adds and takes off points, and a drawn play's kind follows its paths", () => {
+    let paths = addPoint({}, "RB", [3, 4], "carry");
+    paths = addPoint(paths, "RB", [5, 8], "route");
+    expect(paths.RB).toEqual({ kind: "carry", points: [[3, 4], [5, 8]] });
+    expect(playKind({ concept: null, formation: "gun-doubles", paths })).toBe("run");
+    paths = removeLastPoint(removeLastPoint(paths, "RB"), "RB");
+    expect(paths.RB).toBeUndefined();
+    expect(playKind({ concept: null, formation: "gun-doubles", paths })).toBeNull();
+  });
+
+  it("a saved playbook passes its schema", () => {
+    const plays = [playFromConcept(LIBRARY[0]!, "a1"), { ...blankPlay("a2"), paths: addPoint({}, "X", [0, 12], "route") }];
+    expect(playbookSchema.safeParse(JSON.parse(JSON.stringify(plays))).success).toBe(true);
+    expect(playbookSchema.safeParse([{ ...plays[0], formation: "wishbone" }]).success).toBe(false);
+  });
+});

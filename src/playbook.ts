@@ -1,0 +1,558 @@
+// Build your own playbook: personnel groupings, formations, and a library of pass and run concepts, each with
+// when to call it and its progression (for a run, the back's read). The pass concepts are Beat the coverage's,
+// drawn the same way; the runs are the common NFL schemes. A play is a concept (or a blank sheet) placed in a
+// formation, with its paths moved to where each player lines up. Pure functions, no React or DOM access.
+//
+// Coordinates are in yards, as in coverage.ts: x across the field from the ball (negative is the offense's
+// left), y downfield from the line of scrimmage.
+
+import {
+  PLAYER_IDS, type Path, type PathKind, type PersonnelId, type Play, type PlaybookFormationId, type PlayerId,
+} from "@situational-football/schemas";
+import { CONCEPT_IDS, CONCEPTS, COVERAGES, COVERAGE_IDS, FORMATIONS, MATCHUPS, type ConceptId, type CoverageId, type Point } from "./coverage";
+
+export type { Path, PathKind, PersonnelId, Play, PlaybookFormationId, PlayerId };
+
+/** The five skill players; which are receivers, tight ends or backs depends on the personnel. */
+export type SkillId = "X" | "H" | "Y" | "Z" | "RB";
+export type Role = "WR" | "TE" | "FB" | "RB";
+
+export interface Personnel {
+  name: string;
+  /** What's on the field, in words. */
+  summary: string;
+  roles: Readonly<Record<SkillId, Role>>;
+}
+
+export const PERSONNEL: Readonly<Record<PersonnelId, Personnel>> = {
+  "10": { name: "10 personnel", summary: "1 back, no tight end, 4 receivers", roles: { X: "WR", H: "WR", Y: "WR", Z: "WR", RB: "RB" } },
+  "11": { name: "11 personnel", summary: "1 back, 1 tight end, 3 receivers", roles: { X: "WR", H: "WR", Y: "TE", Z: "WR", RB: "RB" } },
+  "12": { name: "12 personnel", summary: "1 back, 2 tight ends, 2 receivers", roles: { X: "WR", H: "TE", Y: "TE", Z: "WR", RB: "RB" } },
+  "21": { name: "21 personnel", summary: "2 backs (a fullback), 1 tight end, 2 receivers", roles: { X: "WR", H: "FB", Y: "TE", Z: "WR", RB: "RB" } },
+  "22": { name: "22 personnel", summary: "2 backs, 2 tight ends, 1 receiver", roles: { X: "TE", H: "FB", Y: "TE", Z: "WR", RB: "RB" } },
+};
+
+/** Where the five linemen line up. They don't move between formations. */
+export const LINE_SPOTS: Readonly<Record<"LT" | "LG" | "C" | "RG" | "RT", Point>> = {
+  LT: [-4, 0], LG: [-2, 0], C: [0, 0], RG: [2, 0], RT: [4, 0],
+};
+
+export interface Formation {
+  name: string;
+  /** The groupings it suits. */
+  personnel: readonly PersonnelId[];
+  qb: Point;
+  spots: Readonly<Record<SkillId, Point>>;
+}
+
+const DOUBLES = FORMATIONS.doubles;
+
+export const PLAYBOOK_FORMATIONS: Readonly<Record<PlaybookFormationId, Formation>> = {
+  "gun-doubles": { name: "Shotgun Doubles", personnel: ["10", "11", "12"], qb: [0, -5], spots: DOUBLES },
+  "gun-trips": {
+    name: "Shotgun Trips Right", personnel: ["10", "11"], qb: [0, -5],
+    spots: { X: [-21, 0], H: [9, -1], Y: [15, -1], Z: [22, 0], RB: [-2, -5] },
+  },
+  "gun-bunch": {
+    name: "Shotgun Bunch Right", personnel: ["10", "11"], qb: [0, -5],
+    spots: { X: [-21, 0], Y: [10.5, -1.4], Z: [12, 0], H: [13.5, -1.4], RB: [-2, -5] },
+  },
+  "gun-trey": {
+    name: "Shotgun Trey Right", personnel: ["11", "12"], qb: [0, -5],
+    spots: { X: [-21, 0], Y: [6, 0], H: [13, -1], Z: [21, 0], RB: [-2, -5] },
+  },
+  "gun-empty": {
+    name: "Shotgun Empty", personnel: ["10", "11"], qb: [0, -5],
+    spots: { X: [-21, 0], RB: [-13, -1], H: [9, -1], Y: [15, -1], Z: [22, 0] },
+  },
+  pistol: {
+    name: "Pistol", personnel: ["11", "12"], qb: [0, -4],
+    spots: { X: [-21, 0], H: [-13, -1], Y: [6, 0], Z: [21, 0], RB: [0, -7] },
+  },
+  singleback: {
+    name: "Singleback", personnel: ["11", "12"], qb: [0, -1.8],
+    spots: { X: [-21, 0], H: [-13, -1], Y: [6, 0], Z: [21, 0], RB: [0, -7] },
+  },
+  ace: {
+    name: "Ace (twin tight ends)", personnel: ["12"], qb: [0, -1.8],
+    spots: { X: [-21, 0], H: [-6, 0], Y: [6, 0], Z: [21, 0], RB: [0, -7] },
+  },
+  wing: {
+    name: "Wing Right", personnel: ["12"], qb: [0, -1.8],
+    spots: { X: [-21, 0], Y: [6, 0], H: [8, -1], Z: [21, 0], RB: [0, -7] },
+  },
+  "i-form": {
+    name: "I-Formation", personnel: ["21"], qb: [0, -1.8],
+    spots: { X: [-21, 0], Y: [6, 0], Z: [21, 0], H: [0, -4.5], RB: [0, -7] },
+  },
+  "offset-i": {
+    name: "Strong I (fullback offset right)", personnel: ["21"], qb: [0, -1.8],
+    spots: { X: [-21, 0], Y: [6, 0], Z: [21, 0], H: [2, -4.5], RB: [0, -7] },
+  },
+  "heavy-i": {
+    name: "Heavy I", personnel: ["22"], qb: [0, -1.8],
+    spots: { X: [-6, 0], Y: [6, 0], Z: [21, 0], H: [0, -4.5], RB: [0, -7] },
+  },
+};
+
+export const FORMATION_IDS = Object.keys(PLAYBOOK_FORMATIONS) as PlaybookFormationId[];
+
+/** In the backfield: behind the line, inside the tackles' reach. */
+const inBackfield = ([x, y]: Point) => y <= -2 && Math.abs(x) <= 4;
+
+/** A run needs a back in the backfield to hand off to. */
+export const canRun = (f: PlaybookFormationId) => inBackfield(PLAYBOOK_FORMATIONS[f].spots.RB);
+
+/** The formations a play can use: those that suit its personnel (and, for a run, have a back to hand to). */
+export const formationsFor = (personnel: PersonnelId, kind: ConceptKind | null) =>
+  FORMATION_IDS.filter((f) => PLAYBOOK_FORMATIONS[f].personnel.includes(personnel) && (kind !== "run" || canRun(f)));
+
+/** The personnel groupings a play can use: those with at least one formation it can run from. */
+export const personnelFor = (kind: ConceptKind | null) =>
+  (Object.keys(PERSONNEL) as PersonnelId[]).filter((p) => formationsFor(p, kind).length > 0);
+
+/** Where each of the eleven lines up in a formation. */
+export function spotsOf(f: PlaybookFormationId): Record<PlayerId, Point> {
+  const form = PLAYBOOK_FORMATIONS[f];
+  return { ...LINE_SPOTS, QB: form.qb, ...form.spots };
+}
+
+/** The letter in a player's circle: X and Z for receivers, Y and U for tight ends, F and R for backs. */
+export function playerLabel(p: PlayerId, personnel: PersonnelId): string {
+  if (p === "QB") return "Q";
+  if (p === "LT" || p === "LG" || p === "C" || p === "RG" || p === "RT") return p === "C" ? "C" : "";
+  const role = PERSONNEL[personnel].roles[p];
+  if (role === "RB") return "R";
+  if (role === "FB") return "F";
+  if (role === "TE" && p !== "Y") return "U";
+  return p;
+}
+
+// ---------------------------------------------------------------------------
+// The library.
+
+export type ConceptKind = "pass" | "run";
+
+export interface ProgressionStep {
+  player: PlayerId;
+  /** The route or the read, in a line. */
+  what: string;
+}
+
+export interface LibraryConcept {
+  id: string;
+  kind: ConceptKind;
+  name: string;
+  /** What it does, in a line. */
+  idea: string;
+  /** When to call it. */
+  when: string;
+  /** For a pass, the read order; for a run, the back's read. */
+  progression: readonly ProgressionStep[];
+  /** The formation and personnel it's drawn from. */
+  formation: PlaybookFormationId;
+  personnel: PersonnelId;
+  /** Each player's path, from his spot in that formation. */
+  paths: Partial<Record<PlayerId, Path>>;
+  /** For a pass concept: the coverages it beats, and the ones that take it away. */
+  beats?: readonly CoverageId[];
+  struggles?: readonly CoverageId[];
+}
+
+const PASS_NOTES: Readonly<Record<ConceptId, { when: string; progression: readonly ProgressionStep[] }>> = {
+  "four-verts": {
+    when: "Long yardage, the two-minute drill and shot plays: more deep routes than most coverages have deep defenders.",
+    progression: [
+      { player: "Y", what: "Seam: the one away from the deep middle safety" },
+      { player: "H", what: "Seam on the other side" },
+      { player: "Z", what: "Go: the outside receiver, one-on-one" },
+      { player: "RB", what: "Check-down" },
+    ],
+  },
+  smash: {
+    when: "Second and medium, and against Cover 2: a high-low on the cornerback. The hitch is a safe throw on any down.",
+    progression: [
+      { player: "H", what: "Corner route: if the cornerback sits on the hitch" },
+      { player: "X", what: "Hitch: if the cornerback drops" },
+      { player: "RB", what: "Check-down" },
+    ],
+  },
+  flood: {
+    when: "Rollouts and play-action, and against Cover 3: three receivers at three depths on one side.",
+    progression: [
+      { player: "Z", what: "Go: only against a squatting cornerback" },
+      { player: "Y", what: "Out at 12: the main throw, behind the flat defender" },
+      { player: "RB", what: "Flat: if the flat defender drops under the out" },
+    ],
+  },
+  mesh: {
+    when: "Third and short to medium, and against man coverage: the crossers rub defenders off each other. Against zone they sit in the holes.",
+    progression: [
+      { player: "H", what: "Shallow cross: the receiver who comes free from the rub" },
+      { player: "Y", what: "Shallow cross the other way" },
+      { player: "RB", what: "Flat" },
+    ],
+  },
+  drive: {
+    when: "Second and medium and third and medium: a high-low on the middle linebacker.",
+    progression: [
+      { player: "H", what: "Shallow: if the linebacker drops to the dig" },
+      { player: "Y", what: "Dig at 12: if the linebacker comes up for the shallow" },
+      { player: "RB", what: "Check-down" },
+    ],
+  },
+  "y-cross": {
+    when: "Second and long, and against Cover 3 and other single-high looks.",
+    progression: [
+      { player: "X", what: "Post: if the middle of the field opens" },
+      { player: "Y", what: "Deep cross: behind the linebackers" },
+      { player: "RB", what: "Flat" },
+    ],
+  },
+  dagger: {
+    when: "Second and long and third and long against two-high safeties: the dig comes open behind the linebackers once the seam clears them.",
+    progression: [
+      { player: "Y", what: "Seam: if the safety doesn't carry it" },
+      { player: "Z", what: "Dig at 15: the main throw" },
+      { player: "RB", what: "Check-down" },
+    ],
+  },
+  stick: {
+    when: "Third and short (3 to 5 yards) and the quick game against zone.",
+    progression: [
+      { player: "RB", what: "Flat: if the flat defender stays inside" },
+      { player: "Y", what: "Stick at 5: if he widens with the back" },
+      { player: "X", what: "Slant on the back side, against a pressing cornerback" },
+    ],
+  },
+  "slant-flat": {
+    when: "Against the blitz and on third and short: the quickest throws in the book.",
+    progression: [
+      { player: "X", what: "Slant: if the flat defender widens" },
+      { player: "H", what: "Flat: if he sits on the slant" },
+    ],
+  },
+  "curl-flat": {
+    when: "Second and medium against Cover 3 and other zones: a high-low on the flat defender.",
+    progression: [
+      { player: "Z", what: "Curl at 12: if the flat defender widens" },
+      { player: "Y", what: "Flat: if he sinks under the curl" },
+      { player: "RB", what: "Check-down" },
+    ],
+  },
+  levels: {
+    when: "Second and medium against zone: a high-low on the hook defender.",
+    progression: [
+      { player: "Z", what: "Dig at 12: if the hook defender comes up" },
+      { player: "Y", what: "In at 5: if he drops" },
+      { player: "X", what: "Go on the back side, one-on-one" },
+    ],
+  },
+  snag: {
+    when: "The red zone and third and short to medium: a triangle stretch that works against man and zone.",
+    progression: [
+      { player: "Y", what: "Corner: if the cornerback sits low" },
+      { player: "Z", what: "Snag at 5: if the flat defender widens" },
+      { player: "RB", what: "Flat" },
+    ],
+  },
+  "post-wheel": {
+    when: "A shot play against man coverage and Cover 3, best off play-action.",
+    progression: [
+      { player: "X", what: "Post: if the safety stays wide" },
+      { player: "H", what: "Wheel up the sideline: the shot against man" },
+      { player: "Z", what: "Curl: the safe throw" },
+    ],
+  },
+  mills: {
+    when: "Against quarters and two-high safeties: the dig pulls the safety down and the post runs past him.",
+    progression: [
+      { player: "Z", what: "Post: if the safety jumps the dig" },
+      { player: "Y", what: "Dig: if the safety stays deep" },
+      { player: "X", what: "Hitch" },
+    ],
+  },
+  spacing: {
+    when: "Third and short and against zone: five receivers spread across the field, one in every hole.",
+    progression: [
+      { player: "Y", what: "Sit at 5, in the middle of the zone" },
+      { player: "Z", what: "Hitch outside" },
+      { player: "RB", what: "Flat" },
+    ],
+  },
+};
+
+/** A path from absolute points (the first is where the player lines up) to steps from that spot. */
+function relative(kind: PathKind, points: readonly Point[]): Path {
+  const [start, ...rest] = points;
+  return { kind, points: rest.map(([x, y]) => [round(x - start![0]), round(y - start![1])]) };
+}
+const round = (n: number) => Math.round(n * 10) / 10;
+
+function passConcept(id: ConceptId): LibraryConcept {
+  const c = CONCEPTS[id];
+  const paths: Partial<Record<PlayerId, Path>> = {};
+  for (const [p, route] of Object.entries(c.routes) as [SkillId, readonly Point[]][]) paths[p] = relative("route", route);
+  const graded = COVERAGE_IDS.map((cov) => ({ cov, grade: MATCHUPS[id][cov].grade }));
+  return {
+    id, kind: "pass", name: c.name, idea: c.idea, ...PASS_NOTES[id],
+    formation: "gun-doubles", personnel: "11", paths,
+    beats: graded.filter((g) => g.grade === 3).map((g) => g.cov),
+    struggles: graded.filter((g) => g.grade === 0).map((g) => g.cov),
+  };
+}
+
+/** Paths from a formation's spots: each entry's first point is the player's spot. */
+function drawn(f: PlaybookFormationId, paths: Partial<Record<PlayerId, [PathKind, ...Point[]]>>): Partial<Record<PlayerId, Path>> {
+  const spots = spotsOf(f);
+  const out: Partial<Record<PlayerId, Path>> = {};
+  for (const [p, [kind, ...pts]] of Object.entries(paths) as [PlayerId, [PathKind, ...Point[]]][]) out[p] = relative(kind, [spots[p], ...pts]);
+  return out;
+}
+
+/** The receivers block their men downfield on a run. */
+const stalks = (f: PlaybookFormationId, players: readonly SkillId[]) =>
+  Object.fromEntries(players.map((p) => {
+    const [x, y] = PLAYBOOK_FORMATIONS[f].spots[p];
+    return [p, ["block", [x, y + 4]]];
+  })) as Partial<Record<PlayerId, [PathKind, ...Point[]]>>;
+
+const RUNS: readonly LibraryConcept[] = [
+  {
+    id: "inside-zone", kind: "run", name: "Inside Zone", formation: "singleback", personnel: "11",
+    idea: "Every lineman steps to the play side and blocks whoever shows up in his gap; the back picks the crease.",
+    when: "Any down and distance: the base run of most NFL offenses. Best against a light box (six or fewer) and even fronts.",
+    progression: [
+      { player: "RB", what: "Aim for the play-side guard's outside hip" },
+      { player: "RB", what: "Read the first down lineman past the center: bang it front side, bend it back, or bounce it outside" },
+    ],
+    paths: drawn("singleback", {
+      LT: ["block", [-2.5, 1.5]], LG: ["block", [-0.5, 1.5]], C: ["block", [1.5, 1.5]], RG: ["block", [3.5, 1.5]],
+      RT: ["block", [5.5, 1.5]], Y: ["block", [7.5, 1.5]],
+      RB: ["carry", [1.2, -3], [2.5, 3.5]],
+      ...stalks("singleback", ["X", "H", "Z"]),
+    }),
+  },
+  {
+    id: "outside-zone", kind: "run", name: "Outside Zone", formation: "singleback", personnel: "11",
+    idea: "The whole line reaches to the play side, stretching the defense sideline to sideline; the back makes one cut.",
+    when: "First and second down, against a fast-flowing defense or wide ends. It sets up play-action bootlegs off the same look.",
+    progression: [
+      { player: "RB", what: "Aim for the tight end's outside hip" },
+      { player: "RB", what: "Read the end man on the line: if he's reached, bounce it; if he widens, plant and cut up inside him" },
+      { player: "RB", what: "One cut and go: no dancing" },
+    ],
+    paths: drawn("singleback", {
+      LT: ["block", [-1.5, 1]], LG: ["block", [0.5, 1]], C: ["block", [2.5, 1]], RG: ["block", [4.5, 1]],
+      RT: ["block", [6.5, 1]], Y: ["block", [8.5, 1]],
+      RB: ["carry", [4, -5], [8, -1.5], [9.5, 4]],
+      ...stalks("singleback", ["X", "H", "Z"]),
+    }),
+  },
+  {
+    id: "duo", kind: "run", name: "Duo", formation: "ace", personnel: "12",
+    idea: "Two double-teams on the down linemen, driving them straight back, with the linebackers left for the back to read.",
+    when: "Short yardage and the four-minute offense: downhill, with no pullers. Good against a 4-3 with two linebackers in the box.",
+    progression: [
+      { player: "RB", what: "Press the A-gap between the center and the play-side guard" },
+      { player: "RB", what: "Read the middle linebacker: go where he doesn't fill" },
+    ],
+    paths: drawn("ace", {
+      LT: ["block", [-4, 2]], LG: ["block", [-2.4, 2.2]], C: ["block", [-0.9, 2]], RG: ["block", [2.4, 2.2]],
+      RT: ["block", [3.6, 2]], Y: ["block", [6, 2.2]], H: ["block", [-6, 2.2]],
+      RB: ["carry", [0.5, -3], [1, 3.5]],
+      ...stalks("ace", ["X", "Z"]),
+    }),
+  },
+  {
+    id: "power", kind: "run", name: "Power", formation: "i-form", personnel: "21",
+    idea: "The play side blocks down, the fullback kicks out the end, and the back-side guard pulls through the hole for the linebacker.",
+    when: "Short yardage and the red zone: a gap-scheme run with an extra blocker at the point of attack.",
+    progression: [
+      { player: "RB", what: "Follow the pulling guard through the hole" },
+      { player: "RB", what: "The fullback kicks out the end: cut inside his block and get downhill" },
+    ],
+    paths: drawn("i-form", {
+      LT: ["block", [-5.5, 0.5]], LG: ["block", [-2, -1.5], [3.5, -1.5], [5, 2.5]], C: ["block", [-1.5, 1.5]],
+      RG: ["block", [1, 1.5]], RT: ["block", [3, 1.5]], Y: ["block", [4.8, 1.5]],
+      H: ["block", [4, -2.5], [7.5, 0]],
+      RB: ["carry", [1.5, -4], [4.5, 3]],
+      ...stalks("i-form", ["X", "Z"]),
+    }),
+  },
+  {
+    id: "counter", kind: "run", name: "Counter", formation: "singleback", personnel: "11",
+    idea: "The back steps away to freeze the linebackers, then follows two pullers from the back side: the guard kicks out, the tackle wraps up.",
+    when: "Against fast-flowing linebackers and zone defenses that over-pursue; second and medium.",
+    progression: [
+      { player: "RB", what: "Jab step away from the play to pull the linebackers the wrong way" },
+      { player: "RB", what: "Follow the pulling tackle; cut up inside the guard's kick-out" },
+    ],
+    paths: drawn("singleback", {
+      LG: ["block", [-2, -1.5], [5.5, -1.5], [7.5, 0.5]], LT: ["block", [-4, -2.5], [3, -2.5], [4.5, 2.5]],
+      C: ["block", [-1.5, 1.5]], RG: ["block", [0.5, 1.5]], RT: ["block", [2.5, 1.5]], Y: ["block", [4.5, 1.5]],
+      RB: ["carry", [-1.5, -6.3], [1, -4], [4, 3]],
+      ...stalks("singleback", ["X", "H", "Z"]),
+    }),
+  },
+  {
+    id: "trap", kind: "run", name: "Trap", formation: "singleback", personnel: "11",
+    idea: "A defensive tackle is let through on purpose, then trapped by the back-side guard; the play-side linemen climb to the linebackers.",
+    when: "Against an aggressive, penetrating defensive tackle; quick-hitting, good on second and medium.",
+    progression: [
+      { player: "RB", what: "Hit the hole fast, right behind the trapping guard" },
+      { player: "RB", what: "Run off the guard's block: the tackle he traps was left unblocked on purpose" },
+    ],
+    paths: drawn("singleback", {
+      LG: ["block", [-2, -1], [2.5, -0.8], [3.5, 0.8]], C: ["block", [-1.8, 1.5]], RG: ["block", [1.5, 4.5]],
+      RT: ["block", [4.5, 4.5]], LT: ["block", [-4.5, 1.5]], Y: ["block", [7, 4]],
+      RB: ["carry", [0.6, -2], [1.5, 3.5]],
+      ...stalks("singleback", ["X", "H", "Z"]),
+    }),
+  },
+  {
+    id: "iso", kind: "run", name: "Iso", formation: "i-form", personnel: "21",
+    idea: "Man blocking up front, and the fullback leads up the hole on the linebacker: one-on-one, isolated.",
+    when: "Short yardage and the goal line: a lead blocker on the linebacker, straight downhill.",
+    progression: [
+      { player: "RB", what: "Follow the fullback into the B-gap" },
+      { player: "RB", what: "Cut off his block on the linebacker, whichever way he takes him" },
+    ],
+    paths: drawn("i-form", {
+      LT: ["block", [-4.5, 1.5]], LG: ["block", [-2.5, 1.5]], C: ["block", [-0.5, 1.5]], RG: ["block", [2.5, 1.5]],
+      RT: ["block", [4.5, 1.5]], Y: ["block", [6.5, 1.5]],
+      H: ["block", [1, -1], [1.5, 3.5]],
+      RB: ["carry", [0.8, -3], [1.2, 3.5]],
+      ...stalks("i-form", ["X", "Z"]),
+    }),
+  },
+  {
+    id: "toss", kind: "run", name: "Toss Sweep", formation: "i-form", personnel: "21",
+    idea: "A pitch to the back running at the sideline, with the line reaching and the fullback leading around the edge.",
+    when: "Against a defense crowding the middle; first and second down. Avoid it against a fast edge.",
+    progression: [
+      { player: "RB", what: "Catch the pitch running toward the sideline" },
+      { player: "RB", what: "Get outside the fullback's block and turn upfield; if the edge is sealed, cut up inside it" },
+    ],
+    paths: drawn("i-form", {
+      LT: ["block", [-2, 1]], LG: ["block", [0, 1]], C: ["block", [2, 1]], RG: ["block", [4, 1]], RT: ["block", [6, 1]],
+      Y: ["block", [8.5, 1]], H: ["block", [5, -3], [9, 0.5]],
+      RB: ["carry", [5, -6.5], [10, -2], [12, 4]],
+      ...stalks("i-form", ["X", "Z"]),
+    }),
+  },
+  {
+    id: "draw", kind: "run", name: "Draw", formation: "gun-doubles", personnel: "11",
+    idea: "It looks like a pass: the line sets to protect and the quarterback drops, then hands off behind the rushers.",
+    when: "Third and long, and against a pass rush that's pinning its ears back: an answer to dime packages and light boxes.",
+    progression: [
+      { player: "RB", what: "Sell pass protection for a count, then take the handoff" },
+      { player: "RB", what: "Run to daylight up the middle, past the rushers who ran themselves upfield" },
+    ],
+    paths: drawn("gun-doubles", {
+      QB: ["route", [0, -7]],
+      LT: ["block", [-5, -1.5]], LG: ["block", [-2.5, -1.2]], C: ["block", [0, -1.2]], RG: ["block", [2.5, -1.2]], RT: ["block", [5, -1.5]],
+      RB: ["carry", [1, -5.5], [0.5, -2], [1, 4]],
+      X: ["route", [-21, 15]], Z: ["route", [21, 15]], H: ["route", [-13, 10]], Y: ["route", [13, 10]],
+    }),
+  },
+];
+
+export const LIBRARY: readonly LibraryConcept[] = [...CONCEPT_IDS.map(passConcept), ...RUNS];
+const BY_ID = new Map(LIBRARY.map((c) => [c.id, c]));
+export const libraryConcept = (id: string | null | undefined) => (id == null ? undefined : BY_ID.get(id));
+
+export const coverageName = (c: CoverageId) => COVERAGES[c].name;
+
+// ---------------------------------------------------------------------------
+// Plays: a concept (or nothing) placed in a formation.
+
+const SIDELINE = 26;
+const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+
+/**
+ * Paths moved from one formation to another. Each path keeps its steps from the player's spot, so it follows
+ * him to his new one; a receiver who changes sides runs the mirror image; a back who leads from the backfield
+ * and ends up split out blocks his man instead. Nothing runs past the sideline.
+ */
+export function movePaths(paths: Partial<Record<PlayerId, Path>>, from: PlaybookFormationId, to: PlaybookFormationId): Partial<Record<PlayerId, Path>> {
+  if (from === to) return paths;
+  const a = spotsOf(from), b = spotsOf(to);
+  const out: Partial<Record<PlayerId, Path>> = {};
+  for (const [p, path] of Object.entries(paths) as [PlayerId, Path][]) {
+    const [ax] = a[p], [bx, by] = b[p];
+    if (path.kind === "block" && inBackfield(a[p]) && !inBackfield(b[p])) {
+      out[p] = { kind: "block", points: [[0, 4]] };
+      continue;
+    }
+    const mirror = Math.abs(ax) > 7 && Math.abs(bx) > 7 && Math.sign(ax) !== Math.sign(bx);
+    out[p] = {
+      kind: path.kind,
+      points: path.points.map(([dx, dy]) => {
+        const x = clamp(bx + (mirror ? -dx : dx), -SIDELINE, SIDELINE);
+        return [round(x - bx), round(clamp(by + dy, -10, 40) - by)];
+      }),
+    };
+  }
+  return out;
+}
+
+/** A play's paths as they'd be drawn: the ones drawn for it, or its concept's moved to its formation. */
+export function playPaths(play: Pick<Play, "concept" | "formation" | "paths">): Partial<Record<PlayerId, Path>> {
+  if (play.paths) return play.paths;
+  const c = libraryConcept(play.concept);
+  return c ? movePaths(c.paths, c.formation, play.formation) : {};
+}
+
+/** The kind of play: its concept's, or a pass for one drawn from scratch with a route and no carrier. */
+export function playKind(play: Pick<Play, "concept" | "formation" | "paths">): ConceptKind | null {
+  const c = libraryConcept(play.concept);
+  if (c) return c.kind;
+  const paths = Object.values(playPaths(play));
+  if (paths.some((p) => p.kind === "carry")) return "run";
+  return paths.some((p) => p.kind === "route") ? "pass" : null;
+}
+
+/** A short random id for a new play. */
+export function newPlayId(rng: () => number = Math.random): string {
+  return Array.from({ length: 10 }, () => "abcdefghijklmnopqrstuvwxyz0123456789"[Math.floor(rng() * 36)]).join("");
+}
+
+/** A new play from a library concept, in its own formation. */
+export function playFromConcept(c: LibraryConcept, id = newPlayId()): Play {
+  return { id, name: c.name, concept: c.id, personnel: c.personnel, formation: c.formation, flip: false, paths: null, notes: "" };
+}
+
+/** A blank sheet: 11 personnel in shotgun doubles, nothing drawn. */
+export function blankPlay(id = newPlayId()): Play {
+  return { id, name: "New play", concept: null, personnel: "11", formation: "gun-doubles", flip: false, paths: {}, notes: "" };
+}
+
+/** The play with new personnel: its formation kept if it suits them, otherwise the first that does. */
+export function withPersonnel(play: Play, personnel: PersonnelId): Play {
+  const options = formationsFor(personnel, libraryConcept(play.concept)?.kind ?? null);
+  const formation = options.includes(play.formation) ? play.formation : options[0] ?? play.formation;
+  return withFormation({ ...play, personnel }, formation);
+}
+
+/** The play in a new formation: drawn paths follow the players there; a concept's are placed afresh. */
+export function withFormation(play: Play, formation: PlaybookFormationId): Play {
+  return { ...play, formation, paths: play.paths ? movePaths(play.paths, play.formation, formation) : null };
+}
+
+/** A point added to a player's path (starting one of the given kind if he has none). */
+export function addPoint(paths: Partial<Record<PlayerId, Path>>, player: PlayerId, step: Point, kind: PathKind): Partial<Record<PlayerId, Path>> {
+  const path = paths[player];
+  const point: [number, number] = [round(step[0]), round(step[1])];
+  return { ...paths, [player]: path ? { ...path, points: [...path.points, point].slice(-20) } : { kind, points: [point] } };
+}
+
+/** The last point of a player's path taken off (and the path with it, once it's empty). */
+export function removeLastPoint(paths: Partial<Record<PlayerId, Path>>, player: PlayerId): Partial<Record<PlayerId, Path>> {
+  const path = paths[player];
+  if (!path) return paths;
+  const { [player]: _, ...rest } = paths;
+  return path.points.length <= 1 ? rest : { ...rest, [player]: { ...path, points: path.points.slice(0, -1) } };
+}
+
+export { PLAYER_IDS };

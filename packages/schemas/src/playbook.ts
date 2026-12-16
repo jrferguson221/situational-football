@@ -1,0 +1,61 @@
+// Build your own playbook: the plays a visitor saves (in the browser's storage) and the page's URL.
+
+import * as z from "zod/mini";
+
+/** Personnel groupings, named the NFL way: running backs, then tight ends (the rest are wide receivers). */
+export const PERSONNEL_IDS = ["10", "11", "12", "21", "22"] as const;
+export const personnelSchema = z.enum(PERSONNEL_IDS);
+export type PersonnelId = z.output<typeof personnelSchema>;
+
+export const PLAYBOOK_FORMATION_IDS = [
+  "gun-doubles", "gun-trips", "gun-bunch", "gun-trey", "gun-empty", "pistol", "singleback", "ace", "wing", "i-form", "offset-i", "heavy-i",
+] as const;
+export const playbookFormationSchema = z.enum(PLAYBOOK_FORMATION_IDS);
+export type PlaybookFormationId = z.output<typeof playbookFormationSchema>;
+
+/** The eleven on offense: five linemen, the quarterback, and five skill players. */
+export const PLAYER_IDS = ["LT", "LG", "C", "RG", "RT", "QB", "X", "H", "Y", "Z", "RB"] as const;
+export const playerIdSchema = z.enum(PLAYER_IDS);
+export type PlayerId = z.output<typeof playerIdSchema>;
+
+/** A pass route (an arrow), a block (a line ending in a bar), or the ball carrier's path. */
+export const PATH_KINDS = ["route", "block", "carry"] as const;
+export const pathKindSchema = z.enum(PATH_KINDS);
+export type PathKind = z.output<typeof pathKindSchema>;
+
+const yards = z.number().check(z.minimum(-40), z.maximum(60));
+const pointSchema = z.tuple([yards, yards]);
+
+/** A player's path, in yards from where he lines up: x across the field, y downfield. */
+export const pathSchema = z.object({
+  kind: pathKindSchema,
+  points: z.array(pointSchema).check(z.minLength(1), z.maxLength(20)),
+});
+export type Path = z.output<typeof pathSchema>;
+
+export const playIdSchema = z.string().check(z.regex(/^[a-z0-9]{1,16}$/));
+
+export const playSchema = z.object({
+  id: playIdSchema,
+  name: z.string().check(z.maxLength(60)),
+  /** The library concept it started from; null for a play drawn from scratch. */
+  concept: z.nullable(z.string().check(z.maxLength(40))),
+  personnel: personnelSchema,
+  formation: playbookFormationSchema,
+  /** Run to the left: everything mirrored. */
+  flip: z.boolean(),
+  /** The paths as drawn, from each player's spot in the formation; null keeps the concept's own. */
+  paths: z.nullable(z.partialRecord(playerIdSchema, pathSchema)),
+  notes: z.string().check(z.maxLength(2000)),
+});
+export type Play = z.output<typeof playSchema>;
+
+export const playbookSchema = z.array(playSchema).check(z.maxLength(200));
+
+export const playbookSearchSchema = z.object({
+  /** The play open in the editor. Missing: the playbook and the library. */
+  play: z.catch(z.optional(playIdSchema), undefined),
+  /** The library's shelf. Missing: pass concepts. */
+  shelf: z.catch(z.optional(z.enum(["pass", "run"])), undefined),
+});
+export type PlaybookSearch = z.output<typeof playbookSearchSchema>;
