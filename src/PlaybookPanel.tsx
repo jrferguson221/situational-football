@@ -2,7 +2,7 @@
 // progression), change a play's personnel and formation, and draw plays of your own. The playbook is saved
 // in the browser; drawn plays aren't graded.
 
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   Alert, Badge, Button, Card, Group, List, NativeSelect, SegmentedControl, SimpleGrid, Stack, Switch, Text, TextInput, Textarea, Title,
   UnstyledButton,
@@ -15,16 +15,19 @@ import {
 } from "./playbook";
 import { usePlaybook } from "./playbookStore";
 import PlaybookArt, { playerName } from "./PlaybookArt";
+import { ExportImport, ShareLink, SharedPlaybook } from "./PlaybookSharing";
 
 const route = getRouteApi("/playbook");
 
 export default function PlaybookPanel() {
-  const { play: openId, shelf = "pass" } = route.useSearch();
+  const { play: openId, shelf = "pass", shared } = route.useSearch();
   const navigate = route.useNavigate();
   const [plays, update] = usePlaybook();
   const open = openId === undefined ? undefined : plays.find((p) => p.id === openId);
   const openPlay = (id: string | undefined) => void navigate({ search: (prev) => ({ ...prev, play: id }) });
   const add = (play: Play) => update((ps) => [...ps, play]);
+  const addAll = (more: readonly Play[]) => update((ps) => [...ps, ...more]);
+  const closeShared = () => void navigate({ search: (prev) => ({ ...prev, shared: undefined }), replace: true });
 
   if (open) {
     return (
@@ -38,12 +41,15 @@ export default function PlaybookPanel() {
   }
 
   return (
-    <>
+    <div className="playbook-page">
       <Text c="dimmed" mb="md">
         Build your own playbook: add pass and run concepts from the library, change each play's personnel and formation,
         or draw plays of your own. Your playbook is saved in this browser.
       </Text>
       <Stack gap="lg">
+        {shared !== undefined && (
+          <SharedPlaybook code={shared} onClose={closeShared} onAdd={(more) => { addAll(more); closeShared(); }} />
+        )}
         {openId !== undefined && (
           <Alert color="yellow" title="That play isn't here">
             It isn't in this browser's playbook: it may have been deleted, or saved in another browser.
@@ -53,6 +59,7 @@ export default function PlaybookPanel() {
           plays={plays} onOpen={openPlay}
           onRemove={(id) => update((ps) => ps.filter((p) => p.id !== id))}
           onDraw={() => { const p = blankPlay(); add(p); openPlay(p.id); }}
+          onImport={addAll}
         />
         <Library
           shelf={shelf} plays={plays}
@@ -60,29 +67,34 @@ export default function PlaybookPanel() {
           onAdd={(c) => add(playFromConcept(c))}
         />
       </Stack>
-    </>
+    </div>
   );
 }
 
 const formationLine = (p: Play) =>
   `${PERSONNEL[p.personnel].name} · ${PLAYBOOK_FORMATIONS[p.formation].name}${p.flip ? " · flipped" : ""}`;
 
-function MyPlays({ plays, onOpen, onRemove, onDraw }: {
+function MyPlays({ plays, onOpen, onRemove, onDraw, onImport }: {
   plays: readonly Play[];
   onOpen: (id: string) => void;
   onRemove: (id: string) => void;
   onDraw: () => void;
+  onImport: (plays: Play[]) => void;
 }) {
   return (
     <Card>
       <Text className="eyebrow">Your playbook</Text>
-      <Group justify="space-between" align="center" gap="sm" mt={4} mb="sm">
+      <Group justify="space-between" align="center" gap="sm" mt={4} mb="sm" className="playbook-actions">
         <Text>
           {plays.length === 0
             ? "No plays yet. Add concepts from the library below, or draw your own."
             : `${plays.length} ${plays.length === 1 ? "play" : "plays"}. Open one to change its personnel, formation or paths.`}
         </Text>
         <Button onClick={onDraw}>Draw a new play</Button>
+      </Group>
+      <Group gap="xs" mb="sm" className="playbook-actions">
+        <ShareLink plays={plays} label="Share playbook" what={`these ${plays.length} plays`} />
+        <ExportImport plays={plays} onImport={onImport} />
       </Group>
       {plays.length > 0 && (
         <SimpleGrid cols={{ base: 2, sm: 3, lg: 4 }} spacing="sm">
@@ -96,7 +108,8 @@ function MyPlays({ plays, onOpen, onRemove, onDraw }: {
               </UnstyledButton>
               <Text className="concept-name">{p.name || "Untitled play"}</Text>
               <Text size="sm" c="dimmed">{formationLine(p)}</Text>
-              <Group gap="xs" mt={4}>
+              {p.notes && <Text size="sm" className="print-only">{p.notes}</Text>}
+              <Group gap="xs" mt={4} className="playbook-actions">
                 <Button size="compact-sm" variant="light" onClick={() => onOpen(p.id)}>Open</Button>
                 <Button size="compact-sm" variant="subtle" color="red" onClick={() => onRemove(p.id)} aria-label={`Remove ${p.name}`}>Remove</Button>
               </Group>
@@ -116,7 +129,7 @@ function Library({ shelf, plays, onShelf, onAdd }: {
 }) {
   const concepts = LIBRARY.filter((c) => c.kind === shelf);
   return (
-    <Card>
+    <Card className="library">
       <Text className="eyebrow">Concept library</Text>
       <SegmentedControl
         className="mode-toggle" mt={4} mb="md" fullWidth radius="md" aria-label="Pass or run concepts"
@@ -212,6 +225,7 @@ function Editor({ play, onChange, onDelete, onBack }: {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [box, setBox] = useState(kind === "run");
   const spots = spotsOf(play.formation);
+  const shareable = useMemo(() => [play], [play]);
 
   const pick = (p: PlayerId) => {
     if (selected === p) {
@@ -238,6 +252,9 @@ function Editor({ play, onChange, onDelete, onBack }: {
         >
           {confirmDelete ? "Click again to delete" : "Delete play"}
         </Button>
+      </Group>
+      <Group gap="xs" mt={-8}>
+        <ShareLink plays={shareable} label="Share this play" what="this play" />
       </Group>
 
       <Card>

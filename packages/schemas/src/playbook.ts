@@ -57,5 +57,7 @@ export const playbookSearchSchema = z.object({
   play: z.catch(z.optional(playIdSchema), undefined),
   /** The library's shelf. Missing: pass concepts. */
   shelf: z.catch(z.optional(z.enum(["pass", "run"])), undefined),
+  /** A shared playbook, compressed into the link (see src/playbookShare.ts). */
+  shared: z.catch(z.optional(z.string().check(z.regex(/^[A-Za-z0-9_-]{2,60000}$/))), undefined),
 });
 export type PlaybookSearch = z.output<typeof playbookSearchSchema>;

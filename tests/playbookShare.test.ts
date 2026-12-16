@@ -1,0 +1,52 @@
+import { describe, expect, it } from "bun:test";
+import { LIBRARY, addPoint, blankPlay, playFromConcept } from "../src/playbook";
+import { decodePlays, encodePlays, exportFile, parseFile, shareUrl } from "../src/playbookShare";
+
+const plays = [
+  ...LIBRARY.map((c, i) => playFromConcept(c, `c${i}`)),
+  { ...blankPlay("d1"), name: "Double move", notes: "After two hitches.", flip: true, paths: addPoint({}, "Z", [0, 12], "route") },
+];
+const strip = (ps: { id: string }[]) => ps.map(({ id: _, ...rest }) => rest);
+
+describe("share links", () => {
+  it("carry the whole playbook, short enough to paste anywhere", async () => {
+    const code = await encodePlays(plays);
+    expect(code).toMatch(/^[A-Za-z0-9_-]+$/);
+    expect(code.length).toBeLessThan(1500);
+    const back = await decodePlays(code);
+    expect(strip(back!)).toEqual(strip(plays));
+  });
+
+  it("give the plays fresh ids, so they don't collide with the ones already saved", async () => {
+    const back = await decodePlays(await encodePlays(plays));
+    const ids = new Set(back!.map((p) => p.id));
+    expect(ids.size).toBe(plays.length);
+    for (const p of plays) expect(ids.has(p.id)).toBe(false);
+  });
+
+  it("read a damaged or foreign link as nothing", async () => {
+    const code = await encodePlays(plays);
+    expect(await decodePlays(code.slice(0, -20))).toBeNull();
+    expect(await decodePlays("9" + code.slice(1))).toBeNull();
+    expect(await decodePlays("1")).toBeNull();
+  });
+
+  it("point at the playbook page, keeping the site's address", () => {
+    expect(shareUrl("https://example.org/situational-football/#/playbook?play=abc", "1xyz"))
+      .toBe("https://example.org/situational-football/#/playbook?shared=1xyz");
+  });
+});
+
+describe("files", () => {
+  it("round-trip through export and import", () => {
+    expect(strip(parseFile(exportFile(plays))!)).toEqual(strip(plays));
+    // A bare list of plays works too.
+    expect(parseFile(JSON.stringify(plays))?.length).toBe(plays.length);
+  });
+
+  it("refuse anything that isn't a playbook", () => {
+    expect(parseFile("not json")).toBeNull();
+    expect(parseFile(JSON.stringify({ plays: [{ name: "x" }] }))).toBeNull();
+    expect(parseFile(JSON.stringify({ plays: [] }))).toBeNull();
+  });
+});

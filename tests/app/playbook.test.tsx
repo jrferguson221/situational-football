@@ -26,3 +26,13 @@ it("says so when the play in the address isn't in this browser's playbook", asyn
   const { html } = await renderAt("/playbook?play=abc123");
   expect(html).toContain("That play isn&#x27;t here");
 });
+
+it("offers to share, download, import and print the playbook", async () => {
+  const { html } = await renderAt("/playbook");
+  for (const label of ["Share playbook", "Download file", "Import file", "Print or save as PDF"]) expect(html).toContain(`>${label}<`);
+});
+
+it("a shared link opens on the shared plays (read in the browser)", async () => {
+  const { html } = await renderAt("/playbook?shared=1abc");
+  expect(html).toContain("Opening the shared plays");
+});

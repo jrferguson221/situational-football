@@ -1105,3 +1105,20 @@ nav[aria-label="Guide sections"] .mantine-List-item {
 
 /* The final: "Final" under 0:00 in the bug's yellow. */
 .scorebug.final .sb-final { color: var(--mantine-color-yellow-4); font-weight: 700; letter-spacing: 0.12em; }
+
+/* ---------- Sharing and printing a playbook ---------- */
+
+.print-only { display: none; }
+.share-box .mantine-TextInput-input { font-family: var(--mantine-font-family-monospace); font-size: var(--mantine-font-size-xs); }
+
+/* Printed (or saved as a PDF), the playbook page is just the plays: no header, library, or buttons. */
+@media print {
+  .field-header, .playbook-page > .mantine-Text-root:first-child, .playbook-page .library, .playbook-page .playbook-actions,
+  .playbook-page .shared-card, .playbook-page .mantine-Alert-root { display: none !important; }
+  .print-only { display: block; white-space: pre-wrap; }
+  body { background: #fff !important; }
+  .playbook-page .mantine-Card-root { border: 0; box-shadow: none; padding: 0; }
+  .playbook-page .mantine-SimpleGrid-root { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+  .playbook-page .mantine-Card-root > .eyebrow:first-child { margin: 0 0 var(--mantine-spacing-sm); }
+  .playbook-card { break-inside: avoid; }
+}
