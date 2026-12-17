@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { LIBRARY, addPoint, blankPlay, playFromConcept } from "../src/playbook";
-import { decodePlays, encodePlays, exportFile, parseFile, shareUrl } from "../src/playbookShare";
+import { LIBRARY, addPoint, blankPlay, libraryConcept, playFromConcept } from "../src/playbook";
+import { callSheet, callSheetText, decodePlays, encodePlays, exportFile, parseFile, shareUrl } from "../src/playbookShare";
 
 const plays = [
   ...LIBRARY.map((c, i) => playFromConcept(c, `c${i}`)),
@@ -49,5 +49,29 @@ describe("files", () => {
     expect(parseFile("not json")).toBeNull();
     expect(parseFile(JSON.stringify({ plays: [{ name: "x" }] }))).toBeNull();
     expect(parseFile(JSON.stringify({ plays: [] }))).toBeNull();
+  });
+});
+
+describe("the call sheet", () => {
+  const sheet = [
+    playFromConcept(libraryConcept("smash")!, "s1"),
+    playFromConcept(libraryConcept("power")!, "s2"),
+    { ...blankPlay("s3"), name: "" },
+    playFromConcept(libraryConcept("inside-zone")!, "s4"),
+  ];
+
+  it("numbers the play names, runs first, then passes, then anything not yet drawn", () => {
+    expect(callSheet(sheet).sections).toEqual([
+      { title: "Runs", plays: [{ number: 1, name: "21 I-Right Power Right" }, { number: 2, name: "11 Singleback Right Inside Zone Right" }] },
+      { title: "Passes", plays: [{ number: 3, name: "11 Gun Doubles Smash Right" }] },
+      { title: "Other plays", plays: [{ number: 4, name: "Untitled play" }] },
+    ]);
+  });
+
+  it("downloads as text with no diagrams", () => {
+    expect(callSheetText(sheet)).toBe([
+      "CALL SHEET", "", "RUNS", "1. 21 I-Right Power Right", "2. 11 Singleback Right Inside Zone Right",
+      "", "PASSES", "3. 11 Gun Doubles Smash Right", "", "OTHER PLAYS", "4. Untitled play", "",
+    ].join("\n"));
   });
 });

@@ -3,7 +3,7 @@
 // get new ids so they never collide with the plays already saved.
 
 import { playbookSchema, type Play } from "@situational-football/schemas";
-import { newPlayId } from "./playbook";
+import { newPlayId, playKind } from "./playbook";
 
 /** The link's format: bumped if the encoding ever changes, so old links can still be read. */
 const VERSION = "1";
@@ -47,6 +47,32 @@ export async function decodePlays(code: string): Promise<Play[] | null> {
 /** A share link to the playbook page, for the page at `href` (any hash on it is replaced). */
 export function shareUrl(href: string, code: string): string {
   return `${href.split("#")[0]}#/playbook?shared=${code}`;
+}
+
+/** A call sheet: the play names, numbered, runs first and then passes, with no diagrams. */
+export interface CallSheet {
+  sections: { title: string; plays: { number: number; name: string }[] }[];
+}
+
+export function callSheet(plays: readonly Play[]): CallSheet {
+  const groups: [string, (p: Play) => boolean][] = [
+    ["Runs", (p) => playKind(p) === "run"],
+    ["Passes", (p) => playKind(p) === "pass"],
+    ["Other plays", (p) => playKind(p) === null],
+  ];
+  let number = 0;
+  return {
+    sections: groups
+      .map(([title, inIt]) => ({ title, plays: plays.filter(inIt).map((p) => ({ number: ++number, name: p.name || "Untitled play" })) }))
+      .filter((s) => s.plays.length > 0),
+  };
+}
+
+/** The call sheet as a text file. */
+export function callSheetText(plays: readonly Play[]): string {
+  const sheet = callSheet(plays);
+  const width = String(plays.length).length;
+  return ["CALL SHEET", ...sheet.sections.flatMap((s) => ["", s.title.toUpperCase(), ...s.plays.map((p) => `${String(p.number).padStart(width)}. ${p.name}`)]), ""].join("\n");
 }
 
 /** The file a playbook downloads as: the plays, with a header saying what they are. */

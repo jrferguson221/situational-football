@@ -27,9 +27,11 @@ it("says so when the play in the address isn't in this browser's playbook", asyn
   expect(html).toContain("That play isn&#x27;t here");
 });
 
-it("offers to share, download, import and print the playbook", async () => {
+it("offers to share, download, import and print the playbook, and print or download a call sheet", async () => {
   const { html } = await renderAt("/playbook");
-  for (const label of ["Share playbook", "Download file", "Import file", "Print or save as PDF"]) expect(html).toContain(`>${label}<`);
+  for (const label of ["Share playbook", "Download file", "Import file", "Print playbook", "Print call sheet", "Download call sheet"]) {
+    expect(html).toContain(`>${label}<`);
+  }
 });
 
 it("a shared link opens on the shared plays (read in the browser)", async () => {

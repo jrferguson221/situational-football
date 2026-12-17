@@ -1,10 +1,11 @@
-// Sharing a playbook: a link to copy, a file to download (and import), a printed copy, and the card that
-// opens a playbook someone shared.
+// Sharing a playbook: a link to copy, a file to download (and import), a printed copy, a call sheet to print
+// or download, and the card that opens a playbook someone shared.
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Alert, Button, Card, Group, SimpleGrid, Stack, Text, TextInput } from "@mantine/core";
 import { libraryConcept, playKind, playMotion, playPaths, type Play } from "./playbook";
-import { decodePlays, encodePlays, exportFile, parseFile, shareUrl } from "./playbookShare";
+import { callSheet, callSheetText, decodePlays, encodePlays, exportFile, parseFile, shareUrl } from "./playbookShare";
 import PlaybookArt from "./PlaybookArt";
 
 const plural = (n: number) => `${n} ${n === 1 ? "play" : "plays"}`;
@@ -74,13 +75,21 @@ export function ExportImport({ plays, onImport }: { plays: readonly Play[]; onIm
   const file = useRef<HTMLInputElement>(null);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
-  const download = () => {
-    const url = URL.createObjectURL(new Blob([exportFile(plays)], { type: "application/json" }));
+  const save = (text: string, type: string, name: string) => {
+    const url = URL.createObjectURL(new Blob([text], { type }));
     const a = document.createElement("a");
     a.href = url;
-    a.download = "playbook.json";
+    a.download = name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const download = () => save(exportFile(plays), "application/json", "playbook.json");
+  // The call sheet prints on its own: the page says so for the print styles, until the print is done.
+  const printCallSheet = () => {
+    document.body.dataset["print"] = "call-sheet";
+    const done = () => { delete document.body.dataset["print"]; window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    window.print();
   };
   const read = async (f: File | undefined) => {
     if (!f) return;
@@ -98,7 +107,12 @@ export function ExportImport({ plays, onImport }: { plays: readonly Play[]; onIm
     <>
       <Button variant="light" onClick={download} disabled={plays.length === 0}>Download file</Button>
       <Button variant="light" onClick={() => file.current?.click()}>Import file</Button>
-      <Button variant="light" onClick={() => window.print()} disabled={plays.length === 0}>Print or save as PDF</Button>
+      <Button variant="light" onClick={() => window.print()} disabled={plays.length === 0}>Print playbook</Button>
+      <Button variant="light" onClick={printCallSheet} disabled={plays.length === 0}>Print call sheet</Button>
+      <Button variant="light" onClick={() => save(callSheetText(plays), "text/plain", "call-sheet.txt")} disabled={plays.length === 0}>
+        Download call sheet
+      </Button>
+      {typeof document !== "undefined" && createPortal(<CallSheetPrint plays={plays} />, document.body)}
       <input
         ref={file} type="file" accept=".json,application/json" hidden aria-label="Playbook file to import"
         onChange={(e) => void read(e.currentTarget.files?.[0])}
@@ -144,5 +158,21 @@ export function SharedPlaybook({ code, onAdd, onClose }: { code: string; onAdd: 
         ))}
       </SimpleGrid>
     </Card>
+  );
+}
+
+/** The call sheet as printed: numbered play names in columns, runs then passes. Only shown when it's printed. */
+function CallSheetPrint({ plays }: { plays: readonly Play[] }) {
+  const sheet = callSheet(plays);
+  return (
+    <div className="call-sheet" aria-hidden>
+      <h1>Call sheet</h1>
+      {sheet.sections.map((s) => (
+        <section key={s.title}>
+          <h2>{s.title}</h2>
+          <ol start={s.plays[0]?.number}>{s.plays.map((p) => <li key={p.number}>{p.name}</li>)}</ol>
+        </section>
+      ))}
+    </div>
   );
 }

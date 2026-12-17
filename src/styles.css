@@ -1202,3 +1202,14 @@ nav[aria-label="Guide sections"] .mantine-List-item {
 .builder-tile.on { border-color: var(--mantine-color-blue-6); background: light-dark(var(--mantine-color-blue-0), rgba(34, 139, 230, 0.15)); box-shadow: inset 0 0 0 1px var(--mantine-color-blue-6); }
 .builder-list { margin: rem(4px) 0 0; padding-left: rem(18px); }
 .builder-list li { padding: rem(2px) 0; }
+
+/* The call sheet: printed on its own, never on screen. */
+.call-sheet { display: none; }
+@media print {
+  body[data-print="call-sheet"] #root { display: none !important; }
+  body[data-print="call-sheet"] .call-sheet { display: block; color: #000; font-family: var(--mantine-font-family); }
+  .call-sheet h1 { font-size: 16pt; margin: 0 0 6pt; text-transform: uppercase; letter-spacing: 0.04em; }
+  .call-sheet h2 { font-size: 11pt; margin: 8pt 0 3pt; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1pt solid #000; break-after: avoid; }
+  .call-sheet ol { margin: 0; padding-left: 2.6em; columns: 2; column-gap: 24pt; font-size: 10pt; line-height: 1.45; }
+  .call-sheet li { break-inside: avoid; }
+}
