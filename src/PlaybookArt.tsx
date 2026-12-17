@@ -4,12 +4,26 @@
 
 import { useId, useRef, type PointerEvent } from "react";
 import type { Point } from "./coverage";
-import { GAPS, PERSONNEL, PLAYER_IDS, RUN_FRONT, isOnLine, playerLabel, spotsOf, type Path, type PersonnelId, type PlaybookFormationId, type PlayerId } from "./playbook";
+import { GAPS, PERSONNEL, PLAYER_IDS, RUN_FRONT, isOnLine, playerLabel, spotsOf, type FrontId, type Path, type PersonnelId, type PlaybookFormationId, type PlayerId } from "./playbook";
 
 const SIDELINE = 26.7;
 /** Half the field's width shown when zoomed to the box: the line, the backs and the tight ends. */
 export const BOX_SPAN = 9.5;
 const LINEMEN = new Set<PlayerId>(["LT", "LG", "C", "RG", "RT"]);
+/** How far short of a defender a block on him stops, in yards: clear of his letter. */
+const DEFENDER_CLEARANCE = 1;
+/**
+ * The defender a block is on: the one its end is nearest, if he's within 2 yards. Plays saved before the front was
+ * spread out still end their blocks near the right man.
+ */
+const blockedMan = ([x, y]: Point) => {
+  let best: (typeof RUN_FRONT)[FrontId] | undefined, bestD = 2;
+  for (const man of Object.values(RUN_FRONT)) {
+    const d = Math.hypot(man.at[0] - x, man.at[1] - y);
+    if (d < bestD) { best = man; bestD = d; }
+  }
+  return best;
+};
 
 export interface PlaybookArtProps {
   formation: PlaybookFormationId;
@@ -49,7 +63,7 @@ export default function PlaybookArt({
   const deepest = Math.max(box ? 5 : 10, ...(Object.entries(paths) as [PlayerId, Path][]).flatMap(([p, path]) => absolute(p, path).map(([, y]) => y)));
   // The box shows from just behind the deepest back to just past the linebackers; downfield doesn't matter there.
   const BOTTOM = box ? -8.3 : -10;
-  const top = box ? 8.5 : depth ?? Math.min(32, Math.ceil((deepest + 3) / 5) * 5);
+  const top = box ? 10 : depth ?? Math.min(32, Math.ceil((deepest + 3) / 5) * 5);
   const height = top - BOTTOM;
   const at = ([x, y]: Point) => ({ x: fx(x) - X0, y: top - y });
   const pts = (ps: readonly Point[]) => ps.map((p) => { const c = at(p); return `${c.x.toFixed(2)},${c.y.toFixed(2)}`; }).join(" ");
@@ -105,13 +119,20 @@ export default function PlaybookArt({
           const line = absolute(p, path);
           const cls = `pb-path ${kind}${selected === p ? " selected" : ""}`;
           if (kind !== "block") return <polyline key={`${kind}${p}`} points={pts(line)} className={cls} markerEnd={`url(#${id}-${kind})`} />;
-          // A block ends in a bar across the last leg.
-          const end = at(line[line.length - 1]!), prev = at(line[line.length - 2]!);
-          const len = Math.hypot(end.x - prev.x, end.y - prev.y) || 1;
-          const nx = -(end.y - prev.y) / len * 0.9, ny = (end.x - prev.x) / len * 0.9;
+          // A block on a defender runs right at him and stops just short, so his letter stays clear; it ends in a bar
+          // across the last leg.
+          const man = defense ? blockedMan(line.at(-1)!) : undefined;
+          if (man) line[line.length - 1] = man.at;
+          const target = at(line[line.length - 1]!), prev = at(line[line.length - 2]!);
+          const len = Math.hypot(target.x - prev.x, target.y - prev.y) || 1;
+          const ux = (target.x - prev.x) / len, uy = (target.y - prev.y) / len;
+          const back = man ? Math.max(0, Math.min(DEFENDER_CLEARANCE, len - 0.3)) : 0;
+          const end = { x: target.x - ux * back, y: target.y - uy * back };
+          const drawnLine = [...line.slice(0, -1).map(at), end].map((c) => `${c.x.toFixed(2)},${c.y.toFixed(2)}`).join(" ");
+          const nx = -uy * 0.75, ny = ux * 0.75;
           return (
             <g key={`${kind}${p}`} className={cls}>
-              <polyline points={pts(line)} />
+              <polyline points={drawnLine} />
               <line x1={end.x - nx} y1={end.y - ny} x2={end.x + nx} y2={end.y + ny} />
             </g>
           );
@@ -125,7 +146,7 @@ export default function PlaybookArt({
         // A skill player on the line is drawn solid; one off it, open.
         const online = !LINEMEN.has(p) && p !== "QB" && isOnLine(spots[p]);
         const shape = LINEMEN.has(p)
-          ? <rect x={c.x - 0.8} y={c.y - 0.8} width={1.6} height={1.6} className={`pa-lineman${isSelected ? " selected" : ""}`} />
+          ? <rect x={c.x - 0.7} y={c.y - 0.7} width={1.4} height={1.4} className={`pa-lineman${isSelected ? " selected" : ""}`} />
           : <circle cx={c.x} cy={c.y} r={1.05} className={`pa-player${online ? " on-line" : ""}${isSelected ? " selected" : ""}`} />;
         return (
           <g key={p}>

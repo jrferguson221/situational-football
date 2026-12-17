@@ -1006,7 +1006,7 @@ nav[aria-label="Guide sections"] .mantine-List-item {
   fill: light-dark(var(--mantine-color-red-7), var(--mantine-color-red-4));
   paint-order: stroke; stroke: light-dark(#fbfbf7, #1b2228); stroke-width: 0.45;
 }
-.pb-defense.box text { font-size: 1.45px; stroke-width: 0.35; }
+.pb-defense.box text { font-size: 1.6px; stroke-width: 0.4; }
 .pb-gaps text {
   font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: 1.05px; text-anchor: middle;
   fill: light-dark(var(--mantine-color-green-8), var(--mantine-color-green-4)); pointer-events: none;
@@ -1026,7 +1026,8 @@ nav[aria-label="Guide sections"] .mantine-List-item {
 .pb-path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .pb-path.route { stroke: var(--mantine-color-blue-6); stroke-width: 0.38; }
 .pb-path.carry { stroke: light-dark(var(--mantine-color-orange-7), var(--mantine-color-orange-5)); stroke-width: 0.55; }
-.pb-path.block polyline, .pb-path.block line { fill: none; stroke: light-dark(#4a5263, #aab2bf); stroke-width: 0.3; }
+.pb-path.block polyline, .pb-path.block line { fill: none; stroke: light-dark(#1a2030, #e6eaed); stroke-width: 0.36; }
+.playbook-art.box .pb-path.block line { stroke-width: 0.42; }
 .pb-path.selected, .pb-path.selected polyline, .pb-path.selected line { stroke-width: 0.6; }
 .pb-head.route { fill: var(--mantine-color-blue-6); }
 .pb-head.carry { fill: light-dark(var(--mantine-color-orange-7), var(--mantine-color-orange-5)); }

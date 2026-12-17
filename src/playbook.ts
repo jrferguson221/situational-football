@@ -325,11 +325,33 @@ function passConcept(id: ConceptId): LibraryConcept {
   };
 }
 
-/** Paths from a formation's spots: each entry's first point is the player's spot. */
-function drawn(f: PlaybookFormationId, paths: Partial<Record<PlayerId, [PathKind, ...Point[]]>>): Partial<Record<PlayerId, Path>> {
+// ---------------------------------------------------------------------------
+// The defense a run is drawn against: a 4-3 with its strength to the tight end's side (the right; flipped
+// with the play), and the strong safety down in the box. Drawn a little farther off the ball than they'd line up, so
+// every block has room to show. A library block ends on one of these men, by name.
+
+export type FrontId = "WDE" | "NT" | "DT" | "SDE" | "WILL" | "MIKE" | "SAM" | "SS" | "FS";
+
+export const RUN_FRONT: Readonly<Record<FrontId, { label: string; name: string; at: Point }>> = {
+  WDE: { label: "E", name: "Weak-side end", at: [-4.9, 2.6] },
+  NT: { label: "N", name: "Nose tackle (1-technique)", at: [-0.9, 2.6] },
+  DT: { label: "T", name: "Defensive tackle (3-technique)", at: [2.9, 2.6] },
+  SDE: { label: "E", name: "Strong-side end", at: [5.1, 2.6] },
+  WILL: { label: "W", name: "Will linebacker", at: [-3.5, 6.2] },
+  MIKE: { label: "M", name: "Mike linebacker", at: [0.6, 6.2] },
+  SAM: { label: "S", name: "Sam linebacker", at: [7.9, 3.6] },
+  SS: { label: "$", name: "Strong safety", at: [8.4, 8.9] },
+  FS: { label: "FS", name: "Free safety", at: [-2, 12] },
+};
+
+
+/** Paths from a formation's spots: each entry's first point is the player's spot. A block can end on a defender, named. */
+function drawn(f: PlaybookFormationId, paths: Partial<Record<PlayerId, [PathKind, ...(Point | FrontId)[]]>>): Partial<Record<PlayerId, Path>> {
   const spots = spotsOf(f);
   const out: Partial<Record<PlayerId, Path>> = {};
-  for (const [p, [kind, ...pts]] of Object.entries(paths) as [PlayerId, [PathKind, ...Point[]]][]) out[p] = relative(kind, [spots[p], ...pts]);
+  for (const [p, [kind, ...pts]] of Object.entries(paths) as [PlayerId, [PathKind, ...(Point | FrontId)[]]][]) {
+    out[p] = relative(kind, [spots[p], ...pts.map((q) => (typeof q === "string" ? RUN_FRONT[q].at : q))]);
+  }
   return out;
 }
 
@@ -350,9 +372,9 @@ const RUNS: readonly LibraryConcept[] = [
       { player: "RB", what: "Read the first down lineman past the center: bang it front side, bend it back, or bounce it outside" },
     ],
     paths: drawn("singleback", {
-      LT: ["block", [-3.8, 1.5], [-3.6, 3.9]], LG: ["block", [-1.2, 1]], C: ["block", [0.2, 1.5], [0.5, 3.9]],
-      RG: ["block", [2.4, 1]], RT: ["block", [4.5, 1]], Y: ["block", [7.2, 1.6]],
-      RB: ["carry", [1.2, -3], [2.5, 3.5]],
+      LT: ["block", [-3.8, 1.5], "WILL"], LG: ["block", "NT"], C: ["block", [0.2, 1.5], "MIKE"],
+      RG: ["block", "DT"], RT: ["block", "SDE"], Y: ["block", "SAM"],
+      RB: ["carry", [1.2, -3], [1.9, 4.6]],
       ...stalks("singleback", ["X", "H", "Z"]),
     }),
   },
@@ -366,8 +388,8 @@ const RUNS: readonly LibraryConcept[] = [
       { player: "RB", what: "One cut and go: no dancing" },
     ],
     paths: drawn("singleback", {
-      LT: ["block", [-2.8, 1.2], [-3.1, 3.9]], LG: ["block", [-0.6, 1.2], [0.3, 3.9]], C: ["block", [-0.3, 1]],
-      RG: ["block", [3.2, 1]], RT: ["block", [5.3, 1]], Y: ["block", [7.6, 1.5]],
+      LT: ["block", [-2.8, 1.2], "WILL"], LG: ["block", [-0.6, 1.2], "MIKE"], C: ["block", "NT"],
+      RG: ["block", "DT"], RT: ["block", "SDE"], Y: ["block", "SAM"],
       RB: ["carry", [4, -5], [8, -1.5], [9.5, 4]],
       ...stalks("singleback", ["X", "H", "Z"]),
     }),
@@ -381,8 +403,8 @@ const RUNS: readonly LibraryConcept[] = [
       { player: "RB", what: "Read the middle linebacker: go where he doesn't fill" },
     ],
     paths: drawn("ace", {
-      LT: ["block", [-4.5, 1]], H: ["block", [-5.2, 1.5], [-3.9, 3.9]], LG: ["block", [-1.2, 1]], C: ["block", [-0.3, 1]],
-      RG: ["block", [2.4, 1]], RT: ["block", [3.2, 1]], Y: ["block", [5.3, 1]],
+      LT: ["block", "WDE"], H: ["block", [-5.2, 1.5], "WILL"], LG: ["block", "NT"], C: ["block", "NT"],
+      RG: ["block", "DT"], RT: ["block", "DT"], Y: ["block", "SDE"],
       RB: ["carry", [0.5, -3], [1, 3.5]],
       ...stalks("ace", ["X", "Z"]),
     }),
@@ -396,10 +418,10 @@ const RUNS: readonly LibraryConcept[] = [
       { player: "RB", what: "The fullback kicks out the end: cut inside his block and get downhill" },
     ],
     paths: drawn("i-form", {
-      LT: ["block", [-4.5, 0.8]], LG: ["block", [-2, -1.5], [3.5, -1.5], [4.4, 1.5], [1.2, 3.9]],
-      C: ["block", [-1, 1.5], [-3.1, 3.9]], RG: ["block", [-0.2, 1]], RT: ["block", [3.2, 1]], Y: ["block", [5.3, 1]],
-      H: ["block", [3, -2.5], [7.2, 1.6]],
-      RB: ["carry", [1.5, -4], [6.2, 3.5]],
+      LT: ["block", "WDE"], LG: ["block", [-2, -1.5], [3.5, -1.5], [4.4, 1.5], "MIKE"],
+      C: ["block", [-1, 1.5], "WILL"], RG: ["block", "NT"], RT: ["block", "DT"], Y: ["block", "SDE"],
+      H: ["block", [3, -2.5], "SAM"],
+      RB: ["carry", [2.5, -3], [4, 0.5], [4, 4.8]],
       ...stalks("i-form", ["X", "Z"]),
     }),
   },
@@ -412,9 +434,9 @@ const RUNS: readonly LibraryConcept[] = [
       { player: "RB", what: "Follow the pulling tackle; cut up inside the guard's kick-out" },
     ],
     paths: drawn("singleback", {
-      LG: ["block", [-2, -1.5], [5, -1.5], [7.2, 1.6]], LT: ["block", [-4, -2.5], [3, -2.5], [6.2, 1.8], [1.2, 3.9]],
-      C: ["block", [-1, 1.5], [-3.1, 3.9]], RG: ["block", [-0.2, 1]], RT: ["block", [3.2, 1]], Y: ["block", [5.3, 1]],
-      RB: ["carry", [-1.5, -6.3], [1, -4], [6.2, 3.5]],
+      LG: ["block", [-2, -1.5], [5, -1.5], "SAM"], LT: ["block", [-4, -2.5], [3, -2.5], [6.2, 1.8], "MIKE"],
+      C: ["block", [-1, 1.5], "WILL"], RG: ["block", "NT"], RT: ["block", "DT"], Y: ["block", "SDE"],
+      RB: ["carry", [-1.5, -6.3], [1, -4], [3.9, -0.5], [4, 4.8]],
       ...stalks("singleback", ["X", "H", "Z"]),
     }),
   },
@@ -427,9 +449,9 @@ const RUNS: readonly LibraryConcept[] = [
       { player: "RB", what: "Run off the guard's block: the tackle he traps was left unblocked on purpose" },
     ],
     paths: drawn("singleback", {
-      LG: ["block", [-2, -1], [2.2, -0.6], [2.7, 0.9]], C: ["block", [-0.4, 1]], RG: ["block", [1.8, 1.6], [0.9, 3.9]],
-      RT: ["block", [4.5, 1]], LT: ["block", [-3.6, 1.5], [-3.4, 3.9]], Y: ["block", [7.2, 1.6]],
-      RB: ["carry", [0.6, -2], [1.6, 3.5]],
+      LG: ["block", [-2, -1], [2.2, -0.6], "DT"], C: ["block", "NT"], RG: ["block", [1.8, 1.6], "MIKE"],
+      RT: ["block", "SDE"], LT: ["block", [-3.6, 1.5], "WILL"], Y: ["block", "SAM"],
+      RB: ["carry", [0.6, -2], [1.2, 4.6]],
       ...stalks("singleback", ["X", "H", "Z"]),
     }),
   },
@@ -442,10 +464,10 @@ const RUNS: readonly LibraryConcept[] = [
       { player: "RB", what: "Cut off his block on the linebacker, whichever way he takes him" },
     ],
     paths: drawn("i-form", {
-      LT: ["block", [-4.5, 1]], LG: ["block", [-2.4, 1.5], [-3.2, 3.9]], C: ["block", [-0.4, 1]], RG: ["block", [2.4, 1]],
-      RT: ["block", [4.6, 1]], Y: ["block", [7.2, 1.6]],
-      H: ["block", [3.4, -0.8], [3.4, 1.8], [1.2, 3.9]],
-      RB: ["carry", [2, -3], [3.4, 3.5]],
+      LT: ["block", "WDE"], LG: ["block", [-2.4, 1.5], "WILL"], C: ["block", "NT"], RG: ["block", "DT"],
+      RT: ["block", "SDE"], Y: ["block", "SAM"],
+      H: ["block", [3.4, -0.8], [3.4, 1.8], "MIKE"],
+      RB: ["carry", [2, -3], [3.9, 0.5], [3.8, 4.8]],
       ...stalks("i-form", ["X", "Z"]),
     }),
   },
@@ -458,9 +480,9 @@ const RUNS: readonly LibraryConcept[] = [
       { player: "RB", what: "Get outside the fullback's block and turn upfield; if the edge is sealed, cut up inside it" },
     ],
     paths: drawn("i-form", {
-      LT: ["block", [-2.6, 1.2], [-2.9, 3.9]], LG: ["block", [0, 1.5], [0.8, 3.9]], C: ["block", [-0.3, 1]],
-      RG: ["block", [3.2, 1]], RT: ["block", [5.3, 1]], Y: ["block", [7.8, 1.4]],
-      H: ["block", [5, -3], [8.6, 1.5], [8.8, 6.8]],
+      LT: ["block", [-2.6, 1.2], "WILL"], LG: ["block", [0, 1.5], "MIKE"], C: ["block", "NT"],
+      RG: ["block", "DT"], RT: ["block", "SDE"], Y: ["block", "SAM"],
+      H: ["block", [5, -3], [8.6, 1.5], "SS"],
       RB: ["carry", [5, -6.5], [8.5, -2], [9, 4]],
       ...stalks("i-form", ["X", "Z"]),
     }),
@@ -474,31 +496,13 @@ const RUNS: readonly LibraryConcept[] = [
       { player: "RB", what: "Run to daylight up the middle, past the rushers who ran themselves upfield" },
     ],
     paths: drawn("gun-doubles", {
-      LT: ["block", [-5, -1], [-4.9, 0.8]], LG: ["block", [-2.2, -1], [-1.2, 0.9]], C: ["block", [0, -1], [0.4, 3.9]],
-      RG: ["block", [2.2, -1], [2.5, 0.9]], RT: ["block", [5, -1], [4.9, 0.8]],
+      LT: ["block", [-5, -1], "WDE"], LG: ["block", [-2.2, -1], "NT"], C: ["block", [0, -1], "MIKE"],
+      RG: ["block", [2.2, -1], "DT"], RT: ["block", [5, -1], "SDE"],
       RB: ["carry", [1, -5.5], [0.5, -2], [1, 4]],
       X: ["route", [-21, 15]], Z: ["route", [21, 15]], H: ["route", [-13, 10]], Y: ["route", [13, 10]],
     }),
   },
 ];
-
-// ---------------------------------------------------------------------------
-// The defense a run is drawn against: a 4-3 with its strength to the tight end's side (the right; flipped
-// with the play), and the strong safety down in the box. Blocks are drawn to these men.
-
-export type FrontId = "WDE" | "NT" | "DT" | "SDE" | "WILL" | "MIKE" | "SAM" | "SS" | "FS";
-
-export const RUN_FRONT: Readonly<Record<FrontId, { label: string; name: string; at: Point }>> = {
-  WDE: { label: "E", name: "Weak-side end", at: [-4.8, 1.4] },
-  NT: { label: "N", name: "Nose tackle (1-technique)", at: [-0.7, 1.4] },
-  DT: { label: "T", name: "Defensive tackle (3-technique)", at: [2.8, 1.4] },
-  SDE: { label: "E", name: "Strong-side end", at: [4.9, 1.4] },
-  WILL: { label: "W", name: "Will linebacker", at: [-3.5, 4.6] },
-  MIKE: { label: "M", name: "Mike linebacker", at: [0.6, 4.6] },
-  SAM: { label: "S", name: "Sam linebacker", at: [7.8, 2.1] },
-  SS: { label: "$", name: "Strong safety", at: [8.4, 7.4] },
-  FS: { label: "FS", name: "Free safety", at: [-2, 12] },
-};
 
 /** The gaps, each side of the ball: A between center and guard, B guard and tackle, C tackle and tight end, D outside him. */
 export const GAPS: readonly { label: string; x: number }[] = [1, 3, 5, 7].flatMap((x, i) => {
