@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { PERSONNEL_IDS, playbookSchema } from "@situational-football/schemas";
 import {
-  FORMATION_IDS, GAPS, LIBRARY, RUN_FRONT, lineup, playerLabel, PLAYBOOK_FORMATIONS, addMotionPoint, addPoint, blankPlay, canRun, copyPlay, playMotion, removeMotionPoint, snapSpot, formationsFor, libraryConcept, movePaths,
+  FORMATION_IDS, GAPS, LIBRARY, RUN_FRONT, lineup, playerLabel, PLAYBOOK_FORMATIONS, addMotionPoint, addPoint, blankPlay, namePrefix, withAutoName, canRun, copyPlay, playMotion, removeMotionPoint, snapSpot, formationsFor, libraryConcept, movePaths,
   playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withKind, withPersonnel,
 } from "../src/playbook";
 
@@ -120,7 +120,7 @@ describe("drawing", () => {
   it("copies a play with a new id and everything else kept", () => {
     const orig = { ...withKind(playFromConcept(libraryConcept("smash")!, "c1"), "pass"), notes: "Hot vs blitz", flip: true };
     const c = copyPlay(orig, "c2");
-    expect(c).toEqual({ ...orig, id: "c2", name: "Smash (copy)" });
+    expect(c).toEqual({ ...orig, id: "c2", name: "11 Gun Doubles Smash (copy)" });
     expect(copyPlay({ ...orig, name: "x".repeat(60) }, "c3").name).toHaveLength(60);
   });
 
@@ -205,6 +205,27 @@ describe("runs against the defense", () => {
 
   it("names the A to D gaps on both sides of the ball", () => {
     expect(GAPS.map((g) => g.label).join("")).toBe("AABBCCDD");
+  });
+});
+
+describe("play names", () => {
+  it("start with the personnel and formation, and a run's direction at the end", () => {
+    expect(playFromConcept(libraryConcept("power")!, "p1").name).toBe("21 I-Right Power Right");
+    expect(playFromConcept(libraryConcept("smash")!, "p2").name).toBe("11 Gun Doubles Smash");
+    expect(blankPlay("p3", "12").name).toBe("12 Gun Doubles");
+    expect(namePrefix({ personnel: "11", formation: "gun-trips", flip: true })).toBe("11 Gun Trips Left");
+  });
+
+  it("follow the personnel, formation and flip, and leave a name written by hand alone", () => {
+    const power = playFromConcept(libraryConcept("power")!, "p4");
+    const flipped = withAutoName(power, { ...power, flip: true });
+    expect(flipped.name).toBe("21 I-Left Power Left");
+    const strong = withAutoName(flipped, withFormation(flipped, "offset-i"));
+    expect(strong.name).toBe("21 Strong I Left Power Left");
+    const own = { ...power, name: "Goal-line power" };
+    expect(withAutoName(own, { ...own, flip: true }).name).toBe("Goal-line power");
+    // Typing in the name is never undone.
+    expect(withAutoName(power, { ...power, name: "21 I-Right Power Right Tag" }).name).toBe("21 I-Right Power Right Tag");
   });
 });
 

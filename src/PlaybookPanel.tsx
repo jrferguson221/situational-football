@@ -10,7 +10,7 @@ import {
 import { getRouteApi } from "@tanstack/react-router";
 import {
   LIBRARY, PERSONNEL, PLAYBOOK_FORMATIONS, addPoint, lineup, playerLabel, blankPlay, copyPlay, coverageName, formationsFor, libraryConcept, personnelFor,
-  addMotionPoint, readTitle, playFromConcept, playKind, playMotion, playPaths, removeMotionPoint, snapSpot, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withKind, withPersonnel,
+  addMotionPoint, readTitle, playFromConcept, playKind, playMotion, playPaths, removeMotionPoint, snapSpot, playProgression, readOrder, removeLastPoint, spotsOf, withAutoName, withFormation, withKind, withPersonnel,
   type ConceptKind, type LibraryConcept, type Motion, type ProgressionStep, type PathKind, type Play, type PlayerId, type PersonnelId, type PlaybookFormationId,
 } from "./playbook";
 import { useDefaultPersonnel, usePlaybook } from "./playbookStore";
@@ -274,7 +274,7 @@ const isMover = (p: PlayerId | null): p is Motion["player"] => p !== null && MOV
 const defaultPen = (p: PlayerId, kind: ConceptKind | null): PathKind =>
   LINEMEN.has(p) ? "block" : kind === "run" ? (p === "RB" || p === "QB" ? "carry" : "block") : "route";
 
-function Editor({ play, onChange, onDelete, onCopy, onBack }: {
+function Editor({ play, onChange: save, onDelete, onCopy, onBack }: {
   play: Play;
   onChange: (p: Play) => void;
   onDelete: () => void;
@@ -282,6 +282,8 @@ function Editor({ play, onChange, onDelete, onCopy, onBack }: {
   onCopy: () => void;
   onBack: () => void;
 }) {
+  // Every change keeps the name's personnel-and-formation prefix in step.
+  const onChange = (next: Play) => save(withAutoName(play, next));
   const concept = libraryConcept(play.concept);
   const kind = playKind(play);
   const paths = playPaths(play);
@@ -343,7 +345,9 @@ function Editor({ play, onChange, onDelete, onCopy, onBack }: {
             aria-label="Run or pass" value={kind ?? "pass"} onChange={(v) => chooseKind(v as ConceptKind)}
             data={[{ value: "pass", label: "Pass" }, { value: "run", label: "Run" }]} fullWidth
           />
-          <TextInput label="Name" value={play.name} maxLength={60} onChange={(e) => onChange({ ...play, name: e.currentTarget.value })} />
+          <TextInput
+            label="Name" value={play.name} maxLength={60}
+            description="Starts with the personnel and formation, and keeps up when you change them, as long as you leave that part as it is." onChange={(e) => onChange({ ...play, name: e.currentTarget.value })} />
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
             <NativeSelect
               label="Personnel" value={play.personnel}

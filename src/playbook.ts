@@ -39,6 +39,8 @@ export const LINE_SPOTS: Readonly<Record<"LT" | "LG" | "C" | "RG" | "RT", Point>
 
 export interface Formation {
   name: string;
+  /** As called in the huddle and written in a play's name; "{side}" is its strength, Right or Left (flipped). */
+  call: string;
   /** The groupings it suits. */
   personnel: readonly PersonnelId[];
   qb: Point;
@@ -54,51 +56,51 @@ const OFF = -1.8;
 
 export const PLAYBOOK_FORMATIONS: Readonly<Record<PlaybookFormationId, Formation>> = {
   "gun-doubles": {
-    name: "Shotgun Doubles", personnel: ["10", "11", "12"], qb: [0, -5],
+    name: "Shotgun Doubles", call: "Gun Doubles", personnel: ["10", "11", "12"], qb: [0, -5],
     spots: { X: [-21, 0], H: [-13, OFF], Y: [13, OFF], Z: [21, 0], RB: [2, -5] },
   },
   "gun-trips": {
-    name: "Shotgun Trips Right", personnel: ["10", "11"], qb: [0, -5],
+    name: "Shotgun Trips Right", call: "Gun Trips {side}", personnel: ["10", "11"], qb: [0, -5],
     spots: { X: [-21, 0], H: [9, OFF], Y: [15, OFF], Z: [22, 0], RB: [-2, -5] },
   },
   "gun-bunch": {
-    name: "Shotgun Bunch Right", personnel: ["10", "11"], qb: [0, -5],
+    name: "Shotgun Bunch Right", call: "Gun Bunch {side}", personnel: ["10", "11"], qb: [0, -5],
     spots: { X: [-21, 0], Y: [10.5, OFF], Z: [12, 0], H: [13.5, OFF], RB: [-2, -5] },
   },
   "gun-trey": {
-    name: "Shotgun Trey Right", personnel: ["11", "12"], qb: [0, -5],
+    name: "Shotgun Trey Right", call: "Gun Trey {side}", personnel: ["11", "12"], qb: [0, -5],
     spots: { X: [-21, 0], Y: [6, 0], H: [13, OFF], Z: [21, OFF], RB: [-2, -5] },
   },
   "gun-empty": {
-    name: "Shotgun Empty", personnel: ["10", "11"], qb: [0, -5],
+    name: "Shotgun Empty", call: "Gun Empty", personnel: ["10", "11"], qb: [0, -5],
     spots: { X: [-21, 0], RB: [-13, OFF], H: [9, OFF], Y: [15, OFF], Z: [22, 0] },
   },
   pistol: {
-    name: "Pistol", personnel: ["11", "12"], qb: [0, -4],
+    name: "Pistol", call: "Pistol {side}", personnel: ["11", "12"], qb: [0, -4],
     spots: { X: [-21, 0], H: [-13, OFF], Y: [6, 0], Z: [21, OFF], RB: [0, -7] },
   },
   singleback: {
-    name: "Singleback", personnel: ["11", "12"], qb: [0, -2.3],
+    name: "Singleback", call: "Singleback {side}", personnel: ["11", "12"], qb: [0, -2.3],
     spots: { X: [-21, 0], H: [-13, OFF], Y: [6, 0], Z: [21, OFF], RB: [0, -7] },
   },
   ace: {
-    name: "Ace (twin tight ends)", personnel: ["12"], qb: [0, -2.3],
+    name: "Ace (twin tight ends)", call: "Ace", personnel: ["12"], qb: [0, -2.3],
     spots: { X: [-21, OFF], H: [-6, 0], Y: [6, 0], Z: [21, OFF], RB: [0, -7] },
   },
   wing: {
-    name: "Wing Right", personnel: ["12"], qb: [0, -2.3],
+    name: "Wing Right", call: "Wing {side}", personnel: ["12"], qb: [0, -2.3],
     spots: { X: [-21, 0], Y: [6, 0], H: [8, OFF], Z: [21, OFF], RB: [0, -7] },
   },
   "i-form": {
-    name: "I-Formation", personnel: ["21"], qb: [0, -2.3],
+    name: "I-Formation", call: "I-{side}", personnel: ["21"], qb: [0, -2.3],
     spots: { X: [-21, 0], Y: [6, 0], Z: [21, OFF], H: [0, -4.5], RB: [0, -7] },
   },
   "offset-i": {
-    name: "Strong I (fullback offset right)", personnel: ["21"], qb: [0, -2.3],
+    name: "Strong I (fullback offset right)", call: "Strong I {side}", personnel: ["21"], qb: [0, -2.3],
     spots: { X: [-21, 0], Y: [6, 0], Z: [21, OFF], H: [2, -4.5], RB: [0, -7] },
   },
   "heavy-i": {
-    name: "Heavy I", personnel: ["22"], qb: [0, -2.3],
+    name: "Heavy I", call: "Heavy I", personnel: ["22"], qb: [0, -2.3],
     spots: { X: [-6, 0], Y: [6, 0], Z: [21, OFF], H: [0, -4.5], RB: [0, -7] },
   },
 };
@@ -106,6 +108,33 @@ export const PLAYBOOK_FORMATIONS: Readonly<Record<PlaybookFormationId, Formation
 /** On the line of scrimmage, as against off it: the linemen and the end men. */
 export const ON_LINE_DEPTH = -0.5;
 export const isOnLine = ([, y]: Point) => y > ON_LINE_DEPTH;
+
+/** A formation as called, with its strength to the right, or to the left when the play is flipped. */
+export const formationCall = (f: PlaybookFormationId, flip: boolean) =>
+  PLAYBOOK_FORMATIONS[f].call.replace("{side}", flip ? "Left" : "Right");
+
+/** The front of a play's name: its personnel and formation, as on a call sheet ("21 I-Right"). */
+export const namePrefix = (play: Pick<Play, "personnel" | "formation" | "flip">) => `${play.personnel} ${formationCall(play.formation, play.flip)}`;
+
+/** The direction a run goes, at the end of its name: right as drawn, left flipped. */
+const runSide = (flip: boolean) => (flip ? "Left" : "Right");
+
+/**
+ * The play's name kept in step with a change: when the personnel, formation or flip changes, the prefix is
+ * rewritten, and a run's direction at the end with the flip. A name that doesn't start with the prefix was
+ * written by hand and is left alone; a change to the name itself is too.
+ */
+export function withAutoName(prev: Play, next: Play): Play {
+  if (next.name !== prev.name) return next;
+  let name = next.name;
+  const from = namePrefix(prev), to = namePrefix(next);
+  if (from !== to && (name === from || name.startsWith(`${from} `))) name = to + name.slice(from.length);
+  if (prev.flip !== next.flip && playKind(next) === "run") {
+    const a = ` ${runSide(prev.flip)}`, b = ` ${runSide(next.flip)}`;
+    if (name.endsWith(a) && name.startsWith(to)) name = name.slice(0, -a.length) + b;
+  }
+  return name === next.name ? next : { ...next, name: name.slice(0, 60) };
+}
 
 /** What a run's read section is called: the quarterback's for an option, else the ball carrier's. */
 export function readTitle(steps: readonly ProgressionStep[]): string {
@@ -758,14 +787,16 @@ export function newPlayId(rng: () => number = Math.random): string {
 
 /** A new play from a library concept, in its own formation. */
 export function playFromConcept(c: LibraryConcept, id = newPlayId()): Play {
-  return { id, name: c.name, concept: c.id, personnel: c.personnel, formation: c.formation, flip: false, paths: null, notes: "" };
+  const play: Play = { id, name: "", concept: c.id, personnel: c.personnel, formation: c.formation, flip: false, paths: null, notes: "" };
+  return { ...play, name: `${namePrefix(play)} ${c.name}${c.kind === "run" ? ` ${runSide(false)}` : ""}` };
 }
 
 /** A blank sheet, nothing drawn: in shotgun doubles, or the personnel's first formation if they can't line up in it. */
 export function blankPlay(id = newPlayId(), personnel: PersonnelId = "11"): Play {
   const options = formationsFor(personnel, null);
   const formation = options.includes("gun-doubles") ? "gun-doubles" : options[0] ?? "gun-doubles";
-  return { id, name: "New play", concept: null, personnel: options.length > 0 ? personnel : "11", formation, flip: false, paths: {}, notes: "" };
+  const play: Play = { id, name: "", concept: null, personnel: options.length > 0 ? personnel : "11", formation, flip: false, paths: {}, notes: "" };
+  return { ...play, name: namePrefix(play) };
 }
 
 /** A copy of a play, everything kept but its id, and named as a copy. */
