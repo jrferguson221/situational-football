@@ -588,9 +588,16 @@ export function playFromConcept(c: LibraryConcept, id = newPlayId()): Play {
   return { id, name: c.name, concept: c.id, personnel: c.personnel, formation: c.formation, flip: false, paths: null, notes: "" };
 }
 
-/** A blank sheet: 11 personnel in shotgun doubles, nothing drawn. */
-export function blankPlay(id = newPlayId()): Play {
-  return { id, name: "New play", concept: null, personnel: "11", formation: "gun-doubles", flip: false, paths: {}, notes: "" };
+/** A blank sheet, nothing drawn: in shotgun doubles, or the personnel's first formation if they can't line up in it. */
+export function blankPlay(id = newPlayId(), personnel: PersonnelId = "11"): Play {
+  const options = formationsFor(personnel, null);
+  const formation = options.includes("gun-doubles") ? "gun-doubles" : options[0] ?? "gun-doubles";
+  return { id, name: "New play", concept: null, personnel: options.length > 0 ? personnel : "11", formation, flip: false, paths: {}, notes: "" };
+}
+
+/** A copy of a play, everything kept but its id, and named as a copy. */
+export function copyPlay(play: Play, id = newPlayId()): Play {
+  return { ...play, id, name: `${play.name || "Untitled play"} (copy)`.slice(0, 60) };
 }
 
 /**

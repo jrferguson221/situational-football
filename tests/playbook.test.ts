@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { PERSONNEL_IDS, playbookSchema } from "@situational-football/schemas";
 import {
-  FORMATION_IDS, GAPS, LIBRARY, RUN_FRONT, lineup, playerLabel, PLAYBOOK_FORMATIONS, addPoint, blankPlay, canRun, formationsFor, libraryConcept, movePaths,
+  FORMATION_IDS, GAPS, LIBRARY, RUN_FRONT, lineup, playerLabel, PLAYBOOK_FORMATIONS, addPoint, blankPlay, canRun, copyPlay, formationsFor, libraryConcept, movePaths,
   playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withKind, withPersonnel,
 } from "../src/playbook";
 
@@ -115,6 +115,23 @@ describe("drawing", () => {
     expect(canRun(withKind(blankPlay("k3"), "run").formation)).toBe(true);
     expect(playbookSchema.safeParse([run]).success).toBe(true);
     expect(playbookSchema.safeParse([{ ...run, kind: "punt" }]).success).toBe(false);
+  });
+
+  it("copies a play with a new id and everything else kept", () => {
+    const orig = { ...withKind(playFromConcept(libraryConcept("smash")!, "c1"), "pass"), notes: "Hot vs blitz", flip: true };
+    const c = copyPlay(orig, "c2");
+    expect(c).toEqual({ ...orig, id: "c2", name: "Smash (copy)" });
+    expect(copyPlay({ ...orig, name: "x".repeat(60) }, "c3").name).toHaveLength(60);
+  });
+
+  it("a new drawn play starts in the chosen personnel, in a formation they can line up in", () => {
+    for (const p of PERSONNEL_IDS) {
+      const play = blankPlay("n1", p);
+      if (formationsFor(p, null).length === 0) continue;
+      expect(play.personnel).toBe(p);
+      expect(formationsFor(p, null)).toContain(play.formation);
+    }
+    expect(blankPlay("n2").personnel).toBe("11");
   });
 
   it("a saved playbook passes its schema", () => {

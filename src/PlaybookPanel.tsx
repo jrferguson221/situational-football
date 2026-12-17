@@ -9,11 +9,11 @@ import {
 } from "@mantine/core";
 import { getRouteApi } from "@tanstack/react-router";
 import {
-  LIBRARY, PERSONNEL, PLAYBOOK_FORMATIONS, addPoint, lineup, playerLabel, blankPlay, coverageName, formationsFor, libraryConcept, personnelFor,
+  LIBRARY, PERSONNEL, PLAYBOOK_FORMATIONS, addPoint, lineup, playerLabel, blankPlay, copyPlay, coverageName, formationsFor, libraryConcept, personnelFor,
   playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withKind, withPersonnel,
   type ConceptKind, type LibraryConcept, type ProgressionStep, type PathKind, type Play, type PlayerId, type PersonnelId, type PlaybookFormationId,
 } from "./playbook";
-import { usePlaybook } from "./playbookStore";
+import { useDefaultPersonnel, usePlaybook } from "./playbookStore";
 import PlaybookArt, { playerName } from "./PlaybookArt";
 import { ExportImport, ShareLink, SharedPlaybook } from "./PlaybookSharing";
 
@@ -28,6 +28,16 @@ export default function PlaybookPanel() {
   const add = (play: Play) => update((ps) => [...ps, play]);
   const addAll = (more: readonly Play[]) => update((ps) => [...ps, ...more]);
   const closeShared = () => void navigate({ search: (prev) => ({ ...prev, shared: undefined }), replace: true });
+  const [defaultPersonnel, setDefaultPersonnel] = useDefaultPersonnel();
+  /** A copy of the play, put right after it. */
+  const copy = (play: Play) => {
+    const c = copyPlay(play);
+    update((ps) => {
+      const i = ps.findIndex((p) => p.id === play.id);
+      return i < 0 ? [...ps, c] : [...ps.slice(0, i + 1), c, ...ps.slice(i + 1)];
+    });
+    return c;
+  };
 
   if (open) {
     return (
@@ -35,6 +45,7 @@ export default function PlaybookPanel() {
         key={open.id} play={open}
         onChange={(next) => update((ps) => ps.map((p) => (p.id === next.id ? next : p)))}
         onDelete={() => { update((ps) => ps.filter((p) => p.id !== open.id)); openPlay(undefined); }}
+        onCopy={() => openPlay(copy(open).id)}
         onBack={() => openPlay(undefined)}
       />
     );
@@ -58,7 +69,9 @@ export default function PlaybookPanel() {
         <MyPlays
           plays={plays} onOpen={openPlay}
           onRemove={(id) => update((ps) => ps.filter((p) => p.id !== id))}
-          onDraw={() => { const p = blankPlay(); add(p); openPlay(p.id); }}
+          onCopy={(p) => { copy(p); }}
+          onDraw={() => { const p = blankPlay(undefined, defaultPersonnel); add(p); openPlay(p.id); }}
+          personnel={defaultPersonnel} onPersonnel={setDefaultPersonnel}
           onImport={addAll}
         />
         <Library
@@ -74,11 +87,15 @@ export default function PlaybookPanel() {
 const formationLine = (p: Play) =>
   `${PERSONNEL[p.personnel].name} · ${PLAYBOOK_FORMATIONS[p.formation].name}${p.flip ? " · flipped" : ""}`;
 
-function MyPlays({ plays, onOpen, onRemove, onDraw, onImport }: {
+function MyPlays({ plays, onOpen, onRemove, onCopy, onDraw, personnel, onPersonnel, onImport }: {
   plays: readonly Play[];
   onOpen: (id: string) => void;
   onRemove: (id: string) => void;
+  onCopy: (play: Play) => void;
   onDraw: () => void;
+  /** The personnel new drawn plays start in. */
+  personnel: PersonnelId;
+  onPersonnel: (p: PersonnelId) => void;
   onImport: (plays: Play[]) => void;
 }) {
   return (
@@ -90,7 +107,14 @@ function MyPlays({ plays, onOpen, onRemove, onDraw, onImport }: {
             ? "No plays yet. Add concepts from the library below, or draw your own."
             : `${plays.length} ${plays.length === 1 ? "play" : "plays"}. Open one to change its personnel, formation or paths.`}
         </Text>
-        <Button onClick={onDraw}>Draw a new play</Button>
+        <Group gap="xs" align="flex-end" wrap="wrap">
+          <NativeSelect
+            label="New plays start in" value={personnel} className="default-personnel"
+            data={personnelFor(null).map((p) => ({ value: p, label: `${PERSONNEL[p].name}: ${PERSONNEL[p].summary}` }))}
+            onChange={(e) => onPersonnel(e.currentTarget.value as PersonnelId)}
+          />
+          <Button onClick={onDraw}>Draw a new play</Button>
+        </Group>
       </Group>
       <Group gap="xs" mb="sm" className="playbook-actions">
         <ShareLink plays={plays} label="Share playbook" what={`these ${plays.length} plays`} />
@@ -116,6 +140,7 @@ function MyPlays({ plays, onOpen, onRemove, onDraw, onImport }: {
               {p.notes && <Text size="sm" className="print-only">{p.notes}</Text>}
               <Group gap="xs" mt={4} className="playbook-actions">
                 <Button size="compact-sm" variant="light" onClick={() => onOpen(p.id)}>Open</Button>
+                <Button size="compact-sm" variant="subtle" onClick={() => onCopy(p)} aria-label={`Copy ${p.name}`}>Copy</Button>
                 <Button size="compact-sm" variant="subtle" color="red" onClick={() => onRemove(p.id)} aria-label={`Remove ${p.name}`}>Remove</Button>
               </Group>
             </div>
@@ -244,10 +269,12 @@ const LINEMEN = new Set<PlayerId>(["LT", "LG", "C", "RG", "RT"]);
 const defaultPen = (p: PlayerId, kind: ConceptKind | null): PathKind =>
   LINEMEN.has(p) ? "block" : kind === "run" ? (p === "RB" || p === "QB" ? "carry" : "block") : "route";
 
-function Editor({ play, onChange, onDelete, onBack }: {
+function Editor({ play, onChange, onDelete, onCopy, onBack }: {
   play: Play;
   onChange: (p: Play) => void;
   onDelete: () => void;
+  /** Copy the play and open the copy. */
+  onCopy: () => void;
   onBack: () => void;
 }) {
   const concept = libraryConcept(play.concept);
@@ -294,6 +321,7 @@ function Editor({ play, onChange, onDelete, onBack }: {
         </Button>
       </Group>
       <Group gap="xs" mt={-8}>
+        <Button variant="light" onClick={onCopy}>Copy this play</Button>
         <ShareLink plays={shareable} label="Share this play" what="this play" />
       </Group>
 
