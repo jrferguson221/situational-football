@@ -10,7 +10,7 @@ import {
 import { getRouteApi } from "@tanstack/react-router";
 import {
   LIBRARY, PERSONNEL, PLAYBOOK_FORMATIONS, addPoint, lineup, playerLabel, blankPlay, copyPlay, coverageName, formationsFor, libraryConcept, personnelFor,
-  addMotionPoint, readTitle, playFromConcept, playKind, playMotion, playPaths, removeMotionPoint, snapSpot, playProgression, readOrder, removeLastPoint, spotsOf, withAutoName, withFormation, withKind, withPersonnel,
+  addMotionPoint, bothSides, readTitle, playFromConcept, playKind, playMotion, playPaths, removeMotionPoint, snapSpot, playProgression, readOrder, removeLastPoint, spotsOf, withAutoName, withFormation, withKind, withPersonnel,
   type ConceptKind, type LibraryConcept, type Motion, type ProgressionStep, type PathKind, type Play, type PlayerId, type PersonnelId, type PlaybookFormationId,
 } from "./playbook";
 import { useDefaultPersonnel, usePlaybook } from "./playbookStore";
@@ -90,7 +90,7 @@ export default function PlaybookPanel() {
         <Library
           shelf={shelf} plays={plays}
           onShelf={(s) => void navigate({ search: (prev) => ({ ...prev, shelf: s === "run" ? "run" : undefined }), replace: true, resetScroll: false })}
-          onAdd={(c) => add(playFromConcept(c))}
+          onAdd={(c) => addAll(bothSides(playFromConcept(c)))}
         />
       </Stack>
     </div>
@@ -200,9 +200,9 @@ function Library({ shelf, plays, onShelf, onAdd }: {
               <ConceptNotes concept={c} />
               <Group gap="xs" mt="auto" pt={6}>
                 <Button size="compact-md" onClick={() => onAdd(c)} variant={count ? "light" : "filled"}>
-                  {count ? "Add again" : "Add to playbook"}
+                  {count ? "Add again" : "Add right and left"}
                 </Button>
-                {count > 0 && <Badge variant="light" color="green">In your playbook{count > 1 ? ` ×${count}` : ""}</Badge>}
+                {count > 0 && <Badge variant="light" color="green">In your playbook{count > 2 ? ` (${count} plays)` : ""}</Badge>}
               </Group>
             </div>
           );

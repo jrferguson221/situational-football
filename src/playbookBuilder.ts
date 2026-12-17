@@ -3,7 +3,7 @@
 // concepts to match, each placed in a formation the offense uses. Pure functions, no React or DOM access.
 
 import {
-  LIBRARY, formationsFor, playFromConcept, withAutoName, withFormation,
+  LIBRARY, bothSides, formationsFor, playFromConcept, withAutoName, withFormation,
   type LibraryConcept, type PersonnelId, type Play, type PlaybookFormationId,
 } from "./playbook";
 
@@ -133,13 +133,16 @@ export function pickConcepts(a: BuilderAnswers): LibraryConcept[] {
   ];
 }
 
-/** The playbook: each concept placed for the offense and named for its personnel and formation. */
+/**
+ * The playbook: each concept placed for the offense, named for its personnel and formation, and run both ways,
+ * to the right as drawn and flipped to the left, one after the other.
+ */
 export function buildPlaybook(a: BuilderAnswers, newId?: () => string): Play[] {
   return pickConcepts(a).flatMap((c) => {
     const where = placement(c, a);
     if (!where) return [];
     const play = playFromConcept(c, newId?.());
-    const placed = withFormation({ ...play, personnel: where.personnel }, where.formation);
-    return [withAutoName(play, placed)];
+    const placed = withAutoName(play, withFormation({ ...play, personnel: where.personnel }, where.formation));
+    return newId ? bothSides(placed, newId) : bothSides(placed);
   });
 }

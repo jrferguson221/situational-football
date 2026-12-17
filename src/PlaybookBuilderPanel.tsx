@@ -95,7 +95,10 @@ export default function PlaybookBuilderPanel({ defaultPersonnel, onAdd, onCancel
     ),
     size: (
       <>
-        <Question title="How many plays?" hint={`About ${runCount(size, balance)} runs and ${size - runCount(size, balance)} passes. Your quarterback's plays are always in.`} />
+        <Question
+          title="How many plays?"
+          hint={`About ${runCount(size, balance)} runs and ${size - runCount(size, balance)} passes, each to the right and to the left. Your quarterback's plays are always in.`}
+        />
         <Tiles options={SIZES.map((n) => ({ value: n, label: `${n} plays` }))} selected={[size]} onPick={setSize} />
       </>
     ),
@@ -114,7 +117,7 @@ export default function PlaybookBuilderPanel({ defaultPersonnel, onAdd, onCancel
         <Group gap="sm">
           {step > 0 && <Button variant="light" onClick={() => setStep(step - 1)}>Back</Button>}
           {last
-            ? <Button onClick={() => onAdd(plays)} disabled={plays.length === 0}>Add {plays.length} plays to my playbook</Button>
+            ? <Button onClick={() => onAdd(plays)} disabled={plays.length === 0}>Add {plays.length / 2} plays, right and left</Button>
             : <Button onClick={() => setStep(step + 1)} disabled={!canGo}>{step === STEPS.length - 2 ? "Build it" : "Next"}</Button>}
         </Group>
       </Group>
@@ -158,7 +161,9 @@ function Tiles<T extends string | number>({ options, selected, onPick, multi = f
 }
 
 /** The plays it built: runs, then passes, each with where it lines up. */
-function Review({ plays }: { plays: readonly Play[] }) {
+function Review({ plays: both }: { plays: readonly Play[] }) {
+  // Each play comes right and left; list it once, by its right-hand name, with the direction off the end.
+  const plays = both.filter((p) => !p.flip).map((p) => ({ ...p, name: p.name.replace(/ Right$/, "") }));
   const runs = plays.filter((p) => playKind(p) === "run"), passes = plays.filter((p) => playKind(p) !== "run");
   if (plays.length === 0) {
     return <Text>Nothing fits those answers. Go back and add a personnel grouping or another place the quarterback lines up.</Text>;
@@ -166,7 +171,9 @@ function Review({ plays }: { plays: readonly Play[] }) {
   return (
     <>
       <Title order={3} mb={4}>{plays.length} plays: {runs.length} runs and {passes.length} passes</Title>
-      <Text size="sm" c="dimmed" mb="sm">They're added to your playbook, where you can open any of them to change it.</Text>
+      <Text size="sm" c="dimmed" mb="sm">
+        Each goes into your playbook twice, to the right and to the left ({both.length} in all), where you can open any of them to change it.
+      </Text>
       <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="lg">
         {[["Runs", runs], ["Passes", passes]].map(([title, list]) => (
           <div key={title as string}>

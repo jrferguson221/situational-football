@@ -10,8 +10,10 @@ describe("build me a playbook", () => {
   it("builds as many plays as asked, split between runs and passes by the balance", () => {
     for (const balance of ["run", "balanced", "pass"] as const) {
       const plays = buildPlaybook({ ...base, balance });
-      expect(plays).toHaveLength(20);
-      expect(plays.filter((p) => playKind(p) === "run")).toHaveLength(runCount(20, balance));
+      // Each to the right and to the left.
+      expect(plays).toHaveLength(40);
+      expect(plays.filter((p) => p.flip)).toHaveLength(20);
+      expect(plays.filter((p) => playKind(p) === "run" && !p.flip)).toHaveLength(runCount(20, balance));
     }
   });
 
@@ -63,6 +65,15 @@ describe("build me a playbook", () => {
     expect(ALIGNMENT_OF[power.formation]).toBe("shotgun");
     expect(canRun(power.formation)).toBe(true);
     expect(libraryConcept(power.concept)?.kind).toBe("run");
+  });
+
+  it("puts each play's left-hand version right after it, named for its direction", () => {
+    const plays = buildPlaybook(base);
+    for (let i = 0; i < plays.length; i += 2) {
+      const [r, l] = [plays[i]!, plays[i + 1]!];
+      expect([r.concept, r.flip, l.flip]).toEqual([l.concept, false, true]);
+      expect(l.name).toBe(r.name.replaceAll("Right", "Left"));
+    }
   });
 
   it("gives every play its own id", () => {

@@ -116,12 +116,12 @@ export const formationCall = (f: PlaybookFormationId, flip: boolean) =>
 /** The front of a play's name: its personnel and formation, as on a call sheet ("21 I-Right"). */
 export const namePrefix = (play: Pick<Play, "personnel" | "formation" | "flip">) => `${play.personnel} ${formationCall(play.formation, play.flip)}`;
 
-/** The direction a run goes, at the end of its name: right as drawn, left flipped. */
-const runSide = (flip: boolean) => (flip ? "Left" : "Right");
+/** The direction a play goes, at the end of its name: right as drawn, left flipped. */
+const playSide = (flip: boolean) => (flip ? "Left" : "Right");
 
 /**
  * The play's name kept in step with a change: when the personnel, formation or flip changes, the prefix is
- * rewritten, and a run's direction at the end with the flip. A name that doesn't start with the prefix was
+ * rewritten, and the direction at the end with the flip. A name that doesn't start with the prefix was
  * written by hand and is left alone; a change to the name itself is too.
  */
 export function withAutoName(prev: Play, next: Play): Play {
@@ -129,8 +129,8 @@ export function withAutoName(prev: Play, next: Play): Play {
   let name = next.name;
   const from = namePrefix(prev), to = namePrefix(next);
   if (from !== to && (name === from || name.startsWith(`${from} `))) name = to + name.slice(from.length);
-  if (prev.flip !== next.flip && playKind(next) === "run") {
-    const a = ` ${runSide(prev.flip)}`, b = ` ${runSide(next.flip)}`;
+  if (prev.flip !== next.flip) {
+    const a = ` ${playSide(prev.flip)}`, b = ` ${playSide(next.flip)}`;
     if (name.endsWith(a) && name.startsWith(to)) name = name.slice(0, -a.length) + b;
   }
   return name === next.name ? next : { ...next, name: name.slice(0, 60) };
@@ -821,7 +821,7 @@ export function newPlayId(rng: () => number = Math.random): string {
 /** A new play from a library concept, in its own formation. */
 export function playFromConcept(c: LibraryConcept, id = newPlayId()): Play {
   const play: Play = { id, name: "", concept: c.id, personnel: c.personnel, formation: c.formation, flip: false, paths: null, notes: "" };
-  return { ...play, name: `${namePrefix(play)} ${c.name}${c.kind === "run" ? ` ${runSide(false)}` : ""}` };
+  return { ...play, name: `${namePrefix(play)} ${c.name} ${playSide(false)}` };
 }
 
 /** A blank sheet, nothing drawn: in shotgun doubles, or the personnel's first formation if they can't line up in it. */
@@ -830,6 +830,12 @@ export function blankPlay(id = newPlayId(), personnel: PersonnelId = "11"): Play
   const formation = options.includes("gun-doubles") ? "gun-doubles" : options[0] ?? "gun-doubles";
   const play: Play = { id, name: "", concept: null, personnel: options.length > 0 ? personnel : "11", formation, flip: false, paths: {}, notes: "" };
   return { ...play, name: namePrefix(play) };
+}
+
+/** A play and its mirror image: to the right as drawn, and flipped to the left, each named for its direction. */
+export function bothSides(play: Play, newId: () => string = newPlayId): [Play, Play] {
+  const left = { ...play, id: newId() };
+  return [play, withAutoName(left, { ...left, flip: !play.flip })];
 }
 
 /** A copy of a play, everything kept but its id, and named as a copy. */

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { PERSONNEL_IDS, playbookSchema } from "@situational-football/schemas";
 import {
-  FORMATION_IDS, GAPS, LIBRARY, RUN_FRONT, lineup, playerLabel, PLAYBOOK_FORMATIONS, addMotionPoint, addPoint, blankPlay, namePrefix, withAutoName, canRun, copyPlay, playMotion, removeMotionPoint, snapSpot, formationsFor, libraryConcept, movePaths,
+  FORMATION_IDS, GAPS, LIBRARY, RUN_FRONT, lineup, playerLabel, PLAYBOOK_FORMATIONS, addMotionPoint, addPoint, blankPlay, bothSides, namePrefix, withAutoName, canRun, copyPlay, playMotion, removeMotionPoint, snapSpot, formationsFor, libraryConcept, movePaths,
   playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withKind, withPersonnel,
 } from "../src/playbook";
 
@@ -120,7 +120,7 @@ describe("drawing", () => {
   it("copies a play with a new id and everything else kept", () => {
     const orig = { ...withKind(playFromConcept(libraryConcept("smash")!, "c1"), "pass"), notes: "Hot vs blitz", flip: true };
     const c = copyPlay(orig, "c2");
-    expect(c).toEqual({ ...orig, id: "c2", name: "11 Gun Doubles Smash (copy)" });
+    expect(c).toEqual({ ...orig, id: "c2", name: "11 Gun Doubles Smash Right (copy)" });
     expect(copyPlay({ ...orig, name: "x".repeat(60) }, "c3").name).toHaveLength(60);
   });
 
@@ -209,11 +209,20 @@ describe("runs against the defense", () => {
 });
 
 describe("play names", () => {
-  it("start with the personnel and formation, and a run's direction at the end", () => {
+  it("start with the personnel and formation, and end with the direction", () => {
     expect(playFromConcept(libraryConcept("power")!, "p1").name).toBe("21 I-Right Power Right");
-    expect(playFromConcept(libraryConcept("smash")!, "p2").name).toBe("11 Gun Doubles Smash");
+    expect(playFromConcept(libraryConcept("smash")!, "p2").name).toBe("11 Gun Doubles Smash Right");
     expect(blankPlay("p3", "12").name).toBe("12 Gun Doubles");
     expect(namePrefix({ personnel: "11", formation: "gun-trips", flip: true })).toBe("11 Gun Trips Left");
+  });
+
+  it("a play added from the library comes to the right and to the left", () => {
+    let n = 0;
+    const [right, left] = bothSides(playFromConcept(libraryConcept("smash")!, "s1"), () => `s${++n + 1}`);
+    expect([right.name, right.flip]).toEqual(["11 Gun Doubles Smash Right", false]);
+    expect([left.name, left.flip, left.id]).toEqual(["11 Gun Doubles Smash Left", true, "s2"]);
+    const [, trips] = bothSides({ ...playFromConcept(libraryConcept("flood")!, "t1"), formation: "gun-trips", name: "11 Gun Trips Right Flood Right" });
+    expect(trips.name).toBe("11 Gun Trips Left Flood Left");
   });
 
   it("follow the personnel, formation and flip, and leave a name written by hand alone", () => {
