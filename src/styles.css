@@ -1007,6 +1007,13 @@ nav[aria-label="Guide sections"] .mantine-List-item {
   paint-order: stroke; stroke: light-dark(#fbfbf7, #1b2228); stroke-width: 0.45;
 }
 .pb-defense.box text { font-size: 1.6px; stroke-width: 0.4; }
+.pb-read-key circle { fill: none; stroke: light-dark(var(--mantine-color-red-7), var(--mantine-color-red-4)); stroke-width: 0.2; stroke-dasharray: 0.45 0.3; }
+.pb-read-key text {
+  font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: 0.85px; text-anchor: middle; letter-spacing: 0.05px;
+  fill: light-dark(var(--mantine-color-red-7), var(--mantine-color-red-4));
+  paint-order: stroke; stroke: light-dark(#fbfbf7, #1b2228); stroke-width: 0.3;
+}
+.playbook-art.drawing .pb-read-key { pointer-events: none; }
 .pb-gaps text {
   font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: 1.05px; text-anchor: middle;
   fill: light-dark(var(--mantine-color-green-8), var(--mantine-color-green-4)); pointer-events: none;
@@ -1023,7 +1030,17 @@ nav[aria-label="Guide sections"] .mantine-List-item {
 .legend-player { display: inline-block; width: rem(12px); height: rem(12px); border-radius: 50%; vertical-align: middle; margin-right: rem(4px); border: 2px solid light-dark(#1a2030, #e6eaed); }
 .legend-player.on-line { background: light-dark(#1a2030, #e6eaed); }
 .pa-player.selected, .pa-lineman.selected { fill: var(--highlight); stroke-width: 0.35; }
+.pa-player.on-line.selected { fill: var(--highlight); }
 .pb-path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.pb-motion { fill: none; stroke: light-dark(#1a2030, #e6eaed); stroke-width: 0.22; stroke-linejoin: round; }
+.pb-motion.selected { stroke: var(--highlight); stroke-width: 0.3; }
+.playbook-art.drawing .pb-motion { pointer-events: none; }
+.pb-motion-end { pointer-events: none; }
+.pb-motion-end circle { fill: light-dark(#fbfbf7, #1b2228); stroke: light-dark(#1a2030, #e6eaed); stroke-width: 0.18; stroke-dasharray: 0.4 0.3; }
+.pb-motion-end text {
+  font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: 1.25px; text-anchor: middle;
+  fill: light-dark(#1a2030, #e6eaed); opacity: 0.75;
+}
 .pb-path.route { stroke: var(--mantine-color-blue-6); stroke-width: 0.38; }
 .pb-path.carry { stroke: light-dark(var(--mantine-color-orange-7), var(--mantine-color-orange-5)); stroke-width: 0.55; }
 .pb-path.block polyline, .pb-path.block line { fill: none; stroke: light-dark(#1a2030, #e6eaed); stroke-width: 0.36; }
@@ -1060,7 +1077,9 @@ nav[aria-label="Guide sections"] .mantine-List-item {
 .playbook-legend { font-size: var(--mantine-font-size-sm); }
 .legend-swatch { display: inline-block; width: rem(18px); height: 0; vertical-align: middle; border-top: 3px solid; margin-right: rem(4px); }
 .legend-swatch.route { border-color: var(--mantine-color-blue-6); }
-.legend-swatch.block { border-color: light-dark(#4a5263, #aab2bf); }
+.legend-swatch.block { border-color: light-dark(#1a2030, #e6eaed); }
+.legend-motion { width: rem(18px); height: rem(6px); vertical-align: middle; margin-right: rem(4px); overflow: visible; }
+.legend-motion polyline { fill: none; stroke: light-dark(#1a2030, #e6eaed); stroke-width: 1.4; stroke-linejoin: round; }
 .legend-swatch.carry { border-color: light-dark(var(--mantine-color-orange-7), var(--mantine-color-orange-5)); }
 
 /* A concept is a play card: its art on top, its name in caps under it. */

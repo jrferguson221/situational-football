@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { PERSONNEL_IDS, playbookSchema } from "@situational-football/schemas";
 import {
-  FORMATION_IDS, GAPS, LIBRARY, RUN_FRONT, lineup, playerLabel, PLAYBOOK_FORMATIONS, addPoint, blankPlay, canRun, copyPlay, formationsFor, libraryConcept, movePaths,
+  FORMATION_IDS, GAPS, LIBRARY, RUN_FRONT, lineup, playerLabel, PLAYBOOK_FORMATIONS, addMotionPoint, addPoint, blankPlay, canRun, copyPlay, playMotion, removeMotionPoint, snapSpot, formationsFor, libraryConcept, movePaths,
   playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withKind, withPersonnel,
 } from "../src/playbook";
 
@@ -23,9 +23,9 @@ describe("the library", () => {
     }
   });
 
-  it("gives each run a ball carrier, from a formation with a back to hand to", () => {
+  it("gives each run a ball carrier, from a formation with a back in the backfield", () => {
     for (const c of LIBRARY.filter((c) => c.kind === "run")) {
-      expect(c.paths.RB?.kind).toBe("carry");
+      expect(Object.values(c.paths).some((p) => p.kind === "carry")).toBe(true);
       expect(canRun(c.formation)).toBe(true);
     }
   });
@@ -180,8 +180,65 @@ describe("runs against the defense", () => {
     }
   });
 
+  it("an option run leaves its read key unblocked, and gives the quarterback a keep", () => {
+    const options = LIBRARY.filter((c) => c.readKey);
+    expect(options.map((c) => c.name)).toEqual(["Zone Read", "Inverted Veer", "Speed Option"]);
+    for (const c of options) {
+      const spots = spotsOf(c.formation);
+      const key = RUN_FRONT[c.readKey!].at;
+      for (const [p, path] of Object.entries(c.paths)) {
+        if (path.kind !== "block") continue;
+        const [x, y] = spots[p as "Y"], [dx, dy] = path.points.at(-1)!;
+        expect(`${c.id} ${p} ${Math.hypot(x + dx - key[0], y + dy - key[1]) > 1}`).toBe(`${c.id} ${p} true`);
+      }
+      expect(c.paths.QB?.kind).toBe("carry");
+    }
+  });
+
+  it("has bootlegs, each with the quarterback rolling out", () => {
+    for (const id of ["waggle", "naked-boot", "boot-leak"]) {
+      const c = libraryConcept(id)!;
+      expect(c.kind).toBe("pass");
+      expect(c.paths.QB?.kind).toBe("carry");
+    }
+  });
+
   it("names the A to D gaps on both sides of the ball", () => {
     expect(GAPS.map((g) => g.label).join("")).toBe("AABBCCDD");
+  });
+});
+
+describe("pre-snap motion", () => {
+  it("puts one player in motion at a time, and his path starts where the motion ends", () => {
+    let m = addMotionPoint(null, "Z", [-6, 0]);
+    m = addMotionPoint(m, "Z", [-9, -1]);
+    expect(m).toEqual({ player: "Z", points: [[-6, 0], [-9, -1]] });
+    expect(snapSpot([21, -1.8], "Z", m)).toEqual([12, -2.8]);
+    expect(snapSpot([-21, 0], "X", m)).toEqual([-21, 0]);
+    // Another player: the motion moves to him.
+    expect(addMotionPoint(m, "H", [3, 0])).toEqual({ player: "H", points: [[3, 0]] });
+    expect(removeMotionPoint(removeMotionPoint(m))).toBeNull();
+  });
+
+  it("keeps a concept's motion until it's changed, and none once it's erased", () => {
+    const jet = playFromConcept(libraryConcept("jet-sweep")!, "m1");
+    expect(playMotion(jet)?.player).toBe("H");
+    expect(playMotion({ ...jet, motion: null })).toBeNull();
+    expect(playMotion(blankPlay("m2"))).toBeNull();
+  });
+
+  it("only a skill player can go in motion, and a play with motion passes its schema", () => {
+    const play = { ...blankPlay("m3"), motion: { player: "Z" as const, points: [[-6, 0] as [number, number]] } };
+    expect(playbookSchema.safeParse([play]).success).toBe(true);
+    expect(playbookSchema.safeParse([{ ...play, motion: { player: "LT", points: [[1, 0]] } }]).success).toBe(false);
+    expect(playbookSchema.safeParse([{ ...play, motion: { player: "Z", points: [] } }]).success).toBe(false);
+  });
+
+  it("the jet sweep's carrier takes the ball from where his motion ends", () => {
+    const c = libraryConcept("jet-sweep")!;
+    const start = snapSpot(spotsOf(c.formation).H, "H", c.motion!);
+    const [dx, dy] = c.paths.H!.points[0]!;
+    expect(Math.hypot(start[0] + dx - 0.5, start[1] + dy + 3.2)).toBeLessThan(0.01);
   });
 });
 

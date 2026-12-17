@@ -10,8 +10,8 @@ import {
 import { getRouteApi } from "@tanstack/react-router";
 import {
   LIBRARY, PERSONNEL, PLAYBOOK_FORMATIONS, addPoint, lineup, playerLabel, blankPlay, copyPlay, coverageName, formationsFor, libraryConcept, personnelFor,
-  playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withKind, withPersonnel,
-  type ConceptKind, type LibraryConcept, type ProgressionStep, type PathKind, type Play, type PlayerId, type PersonnelId, type PlaybookFormationId,
+  addMotionPoint, readTitle, playFromConcept, playKind, playMotion, playPaths, removeMotionPoint, snapSpot, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withKind, withPersonnel,
+  type ConceptKind, type LibraryConcept, type Motion, type ProgressionStep, type PathKind, type Play, type PlayerId, type PersonnelId, type PlaybookFormationId,
 } from "./playbook";
 import { useDefaultPersonnel, usePlaybook } from "./playbookStore";
 import PlaybookArt, { playerName } from "./PlaybookArt";
@@ -127,7 +127,7 @@ function MyPlays({ plays, onOpen, onRemove, onCopy, onDraw, personnel, onPersonn
               <UnstyledButton onClick={() => onOpen(p.id)} aria-label={`Open ${p.name || "untitled play"}`}>
                 <PlaybookArt
                   formation={p.formation} personnel={p.personnel} paths={playPaths(p)} flip={p.flip}
-                  box={playKind(p) === "run"} defense={playKind(p) === "run"} label={`${p.name} diagram`}
+                  box={playKind(p) === "run"} defense={playKind(p) === "run"} readKey={libraryConcept(p.concept)?.readKey} motion={playMotion(p)} label={`${p.name} diagram`}
                 />
               </UnstyledButton>
               <Text className="concept-name">{p.name || "Untitled play"}</Text>
@@ -174,7 +174,7 @@ function Library({ shelf, plays, onShelf, onAdd }: {
             <div key={c.id} className="concept-card library-card">
               <PlaybookArt
                 formation={c.formation} personnel={c.personnel} paths={c.paths}
-                order={c.kind === "pass" ? readOrder(c.progression) : undefined} box={c.kind === "run"} defense={c.kind === "run"} label={`${c.name} diagram`}
+                order={c.kind === "pass" ? readOrder(c.progression) : undefined} box={c.kind === "run"} defense={c.kind === "run"} readKey={c.readKey} motion={c.motion} label={`${c.name} diagram`}
               />
               <Group justify="space-between" align="baseline" gap="xs">
                 <Title order={3} className="concept-name">{c.name}</Title>
@@ -203,7 +203,7 @@ function ConceptNotes({ concept: c, personnel, progression = true }: { concept: 
     <Stack gap={6} mt={4}>
       <Section title="When to call it"><Text size="sm">{c.when}</Text></Section>
       {progression && (
-        <Section title={c.kind === "pass" ? "Progression" : "The back's read"}>
+        <Section title={c.kind === "pass" ? "Progression" : readTitle(c.progression)}>
           <ProgressionList steps={c.progression} names={c.kind === "pass"} who={who} />
         </Section>
       )}
@@ -264,7 +264,12 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 const KIND_LABELS: Readonly<Record<PathKind, string>> = { route: "Route", block: "Block", carry: "Ball carrier" };
+/** What the editor draws: a kind of path, or pre-snap motion. */
+type Pen = PathKind | "motion";
 const LINEMEN = new Set<PlayerId>(["LT", "LG", "C", "RG", "RT"]);
+/** Only the skill players can go in motion. */
+const MOVERS = new Set<PlayerId>(["X", "H", "Y", "Z", "RB"]);
+const isMover = (p: PlayerId | null): p is Motion["player"] => p !== null && MOVERS.has(p);
 /** What a player draws by default: linemen block; on a run the back (or the quarterback) carries and the rest block, on a pass they run routes. */
 const defaultPen = (p: PlayerId, kind: ConceptKind | null): PathKind =>
   LINEMEN.has(p) ? "block" : kind === "run" ? (p === "RB" || p === "QB" ? "carry" : "block") : "route";
@@ -280,8 +285,9 @@ function Editor({ play, onChange, onDelete, onCopy, onBack }: {
   const concept = libraryConcept(play.concept);
   const kind = playKind(play);
   const paths = playPaths(play);
+  const motion = playMotion(play);
   const [selected, setSelected] = useState<PlayerId | null>(null);
-  const [pen, setPen] = useState<PathKind>("route");
+  const [pen, setPen] = useState<Pen>("route");
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [box, setBox] = useState(kind === "run");
   const [showDefense, setShowDefense] = useState(kind === "run");
@@ -289,7 +295,7 @@ function Editor({ play, onChange, onDelete, onCopy, onBack }: {
     onChange(withKind(play, k));
     setBox(k === "run");
     setShowDefense(k === "run");
-    if (selected) setPen(paths[selected]?.kind ?? defaultPen(selected, k));
+    if (selected && pen !== "motion") setPen(paths[selected]?.kind ?? defaultPen(selected, k));
   };
   const spots = spotsOf(play.formation);
   const shareable = useMemo(() => [play], [play]);
@@ -300,14 +306,19 @@ function Editor({ play, onChange, onDelete, onCopy, onBack }: {
       return;
     }
     setSelected(p);
-    setPen(paths[p]?.kind ?? defaultPen(p, kind));
+    // Drawing motion, a skill player picked next gets motion too; anyone else, his path.
+    if (pen !== "motion" || !isMover(p)) setPen(paths[p]?.kind ?? defaultPen(p, kind));
   };
   const setPaths = (next: Play["paths"]) => onChange({ ...play, paths: next });
-  const choosePen = (k: PathKind) => {
+  const setMotion = (next: Motion | null) => onChange({ ...play, motion: next });
+  const choosePen = (k: Pen) => {
     setPen(k);
+    if (k === "motion") return;
     const path = selected ? paths[selected] : undefined;
     if (selected && path) setPaths({ ...paths, [selected]: { ...path, kind: k } });
   };
+  const drawingMotion = pen === "motion" && isMover(selected);
+  const canUndo = drawingMotion ? motion?.player === selected : !!selected && !!paths[selected];
 
   return (
     <Stack gap="lg">
@@ -356,16 +367,23 @@ function Editor({ play, onChange, onDelete, onCopy, onBack }: {
       <Card>
         <Text className="eyebrow">Draw</Text>
         <Text size="sm" mt={4} aria-live="polite">
-          {selected
-            ? `Drawing for the ${playerName(selected, play.personnel).toLowerCase()}: tap the field to add each point of his path. Tap him again when he's done.`
-            : "Tap a player, then tap the field to draw his path."}
+          {!selected
+            ? "Tap a player, then tap the field to draw his path. To put him in motion before the snap, choose Motion first."
+            : pen === "motion" && !isMover(selected)
+              ? "Only a receiver, tight end or back can go in motion: tap one of them."
+              : drawingMotion
+                ? `Motion for the ${playerName(selected, play.personnel).toLowerCase()}: tap where he goes before the snap. His path starts where the motion ends. Only one player can be in motion, so drawing it for another moves it to him.`
+                : `Drawing for the ${playerName(selected, play.personnel).toLowerCase()}: tap the field to add each point of his path. Tap him again when he's done.`}
         </Text>
         <Group gap="xs" mt="sm" wrap="wrap">
           <SegmentedControl
             size="sm" aria-label="Path type" value={pen} onChange={(v) => choosePen(v as PathKind)}
-            data={(Object.keys(KIND_LABELS) as PathKind[]).map((k) => ({ value: k, label: KIND_LABELS[k] }))}
+            data={[...(Object.keys(KIND_LABELS) as PathKind[]).map((k) => ({ value: k, label: KIND_LABELS[k] })), { value: "motion", label: "Motion" }]}
           />
-          <Button size="compact-md" variant="light" disabled={!selected || !paths[selected]} onClick={() => selected && setPaths(removeLastPoint(paths, selected))}>
+          <Button
+            size="compact-md" variant="light" disabled={!canUndo}
+            onClick={() => { if (drawingMotion) setMotion(removeMotionPoint(motion)); else if (selected) setPaths(removeLastPoint(paths, selected)); }}
+          >
             Undo point
           </Button>
           <Button
@@ -374,7 +392,13 @@ function Editor({ play, onChange, onDelete, onCopy, onBack }: {
           >
             Erase his path
           </Button>
-          <Button size="compact-md" variant="subtle" color="red" disabled={Object.keys(paths).length === 0} onClick={() => setPaths({})}>
+          <Button size="compact-md" variant="light" disabled={!motion} onClick={() => setMotion(null)}>
+            Erase motion
+          </Button>
+          <Button
+            size="compact-md" variant="subtle" color="red" disabled={Object.keys(paths).length === 0 && !motion}
+            onClick={() => onChange({ ...play, paths: {}, motion: null })}
+          >
             Erase all
           </Button>
           <SegmentedControl
@@ -382,17 +406,25 @@ function Editor({ play, onChange, onDelete, onCopy, onBack }: {
             data={[{ value: "field", label: "Whole field" }, { value: "box", label: "The box" }]}
           />
           <Switch label="Show the defense" checked={showDefense} onChange={(e) => setShowDefense(e.currentTarget.checked)} />
-          {concept && (play.paths !== null || (play.kind != null && play.kind !== concept.kind)) && (
-            <Button size="compact-md" variant="subtle" onClick={() => { onChange({ ...play, paths: null, kind: null }); setBox(concept.kind === "run"); setShowDefense(concept.kind === "run"); }}>Reset to {concept.name}</Button>
+          {concept && (play.paths !== null || play.motion !== undefined || (play.kind != null && play.kind !== concept.kind)) && (
+            <Button size="compact-md" variant="subtle" onClick={() => { onChange({ ...play, paths: null, kind: null, motion: undefined }); setBox(concept.kind === "run"); setShowDefense(concept.kind === "run"); }}>Reset to {concept.name}</Button>
           )}
         </Group>
         <PlaybookArt
           formation={play.formation} personnel={play.personnel} paths={paths} flip={play.flip}
           order={kind === "run" ? undefined : readOrder(playProgression(play))}
-          selected={selected} onPlayer={pick} depth={box ? undefined : 30} box={box} defense={showDefense} snapToDefense={pen === "block"}
+          selected={selected} onPlayer={pick} depth={box ? undefined : 30} box={box} defense={showDefense} snapToDefense={pen === "block"} readKey={concept?.readKey}
+          motion={motion} drawingMotion={drawingMotion}
           onField={(at) => {
             if (!selected) return;
-            const [sx, sy] = spots[selected];
+            if (pen === "motion") {
+              if (!isMover(selected)) return;
+              const [sx, sy] = spots[selected];
+              setMotion(addMotionPoint(motion, selected, [at[0] - sx, at[1] - sy]));
+              return;
+            }
+            // His path is drawn from where he is at the snap.
+            const [sx, sy] = snapSpot(spots[selected], selected, motion);
             setPaths(addPoint(paths, selected, [at[0] - sx, at[1] - sy], pen));
           }}
           label={`${play.name} diagram. Players are buttons: pick one, then tap the field to draw.`}
@@ -402,6 +434,9 @@ function Editor({ play, onChange, onDelete, onCopy, onBack }: {
           <span><span className="legend-swatch route" /> Route</span>
           <span><span className="legend-swatch block" /> Block</span>
           <span><span className="legend-swatch carry" /> Ball carrier</span>
+          <span>
+            <svg className="legend-motion" viewBox="0 0 18 6" aria-hidden><polyline points="0,3 3,0.8 6,5.2 9,0.8 12,5.2 15,0.8 18,3" /></svg> Motion
+          </span>
           <span><span className="legend-player on-line" /> On the line</span>
           <span><span className="legend-player" /> Off the line</span>
         </Group>
@@ -450,7 +485,7 @@ function ProgressionEditor({ play, run, onChange }: { play: Play; run: boolean; 
     const player = run ? "RB" : READ_PLAYERS.find((p) => paths[p] && !steps.some((s) => s.player === p)) ?? "RB";
     set([...steps, { player, what: "" }]);
   };
-  const title = run ? "The back's read" : "Progression";
+  const title = run ? (steps.length > 0 ? readTitle(steps) : "The back's read") : "Progression";
 
   return (
     <Card>

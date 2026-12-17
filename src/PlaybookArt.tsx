@@ -4,7 +4,7 @@
 
 import { useId, useRef, useState } from "react";
 import type { Point } from "./coverage";
-import { GAPS, PERSONNEL, PLAYER_IDS, RUN_FRONT, isOnLine, playerLabel, spotsOf, type FrontId, type Path, type PersonnelId, type PlaybookFormationId, type PlayerId } from "./playbook";
+import { GAPS, PERSONNEL, PLAYER_IDS, RUN_FRONT, isOnLine, playerLabel, snapSpot, spotsOf, type FrontId, type Motion, type Path, type PersonnelId, type PlaybookFormationId, type PlayerId } from "./playbook";
 
 const SIDELINE = 26.7;
 /** Half the field's width shown when zoomed to the box: the line, the backs and the tight ends. */
@@ -46,25 +46,36 @@ export interface PlaybookArtProps {
   box?: boolean;
   /** The defense a run is blocked against. */
   defense?: boolean;
+  /** On an option run, the defender left unblocked for the quarterback to read: circled and labeled. */
+  readKey?: FrontId | undefined;
   /** While drawing, a tap near a defender lands right on him (for drawing blocks). */
   snapToDefense?: boolean;
+  /** Pre-snap motion: a zigzag from where the player lines up to where he is at the snap, where his path starts. */
+  motion?: Motion | null | undefined;
+  /** Drawing the selected player's motion rather than his path. */
+  drawingMotion?: boolean;
   label: string;
   className?: string;
 }
 
 export default function PlaybookArt({
   formation, personnel, paths, flip = false, order, selected = null, onPlayer, onField, depth, box = false, defense = false,
-  snapToDefense = false, label, className,
+  snapToDefense = false, readKey, motion = null, drawingMotion = false, label, className,
 }: PlaybookArtProps) {
   const X1 = box ? BOX_SPAN : SIDELINE, X0 = -X1;
   const id = useId().replace(/:/g, "");
   const svg = useRef<SVGSVGElement>(null);
   const spots = spotsOf(formation);
   const fx = (x: number) => (flip ? -x : x);
+  /** A path in yards on the field: it starts where the player is at the snap. */
   const absolute = (p: PlayerId, path: Path): Point[] => {
-    const [sx, sy] = spots[p];
+    const [sx, sy] = snapSpot(spots[p], p, motion);
     return [[sx, sy], ...path.points.map(([dx, dy]) => [sx + dx, sy + dy] as Point)];
   };
+  /** The motion in yards on the field, from where he lines up. */
+  const motionLine: Point[] | null = motion
+    ? [spots[motion.player], ...motion.points.map(([dx, dy]) => [spots[motion.player][0] + dx, spots[motion.player][1] + dy] as Point)]
+    : null;
   const deepest = Math.max(box ? 5 : 10, ...(Object.entries(paths) as [PlayerId, Path][]).flatMap(([p, path]) => absolute(p, path).map(([, y]) => y)));
   // The box shows from just behind the deepest back to just past the strong safety; downfield doesn't matter there.
   const backs = PLAYER_IDS.filter((p) => !LINEMEN.has(p) && Math.abs(spots[p][0]) <= X1).map((p) => spots[p][1]);
@@ -98,7 +109,9 @@ export default function PlaybookArt({
     if (land) onField!(land.at);
   };
   // The selected player's path so far, to show its points and where the next one would go.
-  const selectedPath = selected ? absolute(selected, paths[selected] ?? { kind: "route", points: [] }) : null;
+  const selectedPath = !selected ? null
+    : drawingMotion ? (motion?.player === selected && motionLine ? motionLine : [spots[selected]])
+    : absolute(selected, paths[selected] ?? { kind: "route", points: [] });
   const gridX = Array.from({ length: Math.floor(X1) * 2 + 1 }, (_, i) => i - Math.floor(X1));
   const gridY = Array.from({ length: Math.floor(top) - Math.ceil(BOTTOM) + 1 }, (_, i) => Math.ceil(BOTTOM) + i);
 
@@ -144,6 +157,11 @@ export default function PlaybookArt({
         ))}
       </g>
 
+      {/* The motion, under the paths: a zigzag to where he'll be at the snap. */}
+      {motionLine && (
+        <polyline points={zigzag(motionLine.map(at))} className={`pb-motion${selected === motion?.player && drawingMotion ? " selected" : ""}`} />
+      )}
+
       {/* Paths: blocks under routes, the ball carrier on top. */}
       {(["block", "route", "carry"] as const).flatMap((kind) => (Object.entries(paths) as [PlayerId, Path][])
         .filter(([, path]) => path.kind === kind)
@@ -169,6 +187,18 @@ export default function PlaybookArt({
             </g>
           );
         }))}
+
+      {/* The man in motion again where he'll be at the snap, dashed. */}
+      {motion && motionLine && (() => {
+        const c = at(motionLine.at(-1)!);
+        const text = playerLabel(motion.player, personnel);
+        return (
+          <g className="pb-motion-end" aria-hidden>
+            <circle cx={c.x} cy={c.y} r={1.05} />
+            {text && <text x={c.x} y={c.y} dominantBaseline="central">{text}</text>}
+          </g>
+        );
+      })()}
 
       {/* The offense. */}
       {PLAYER_IDS.map((p) => {
@@ -209,6 +239,17 @@ export default function PlaybookArt({
           {selectedPath.slice(1).map((p, i) => { const c = at(p); return <circle key={i} cx={c.x} cy={c.y} r={0.32} />; })}
         </g>
       )}
+      {/* The option's read key, circled under his letter. */}
+      {defense && readKey && (() => {
+        const c = at(RUN_FRONT[readKey].at);
+        return (
+          <g className="pb-read-key" aria-hidden>
+            <circle cx={c.x} cy={c.y} r={1.05} />
+            <text x={c.x} y={c.y - 1.65} dominantBaseline="central">READ</text>
+          </g>
+        );
+      })()}
+
       {/* The defense, where it lines up. */}
       {defense && (
         <g className={`pb-defense${box ? " box" : ""}`}>
@@ -240,7 +281,7 @@ export default function PlaybookArt({
       {/* The read order, at the end of each read's path. */}
       {order && (Object.entries(order) as [PlayerId, number][]).map(([p, n]) => {
         const path = paths[p];
-        const end = at(path ? absolute(p, path).at(-1)! : spots[p]);
+        const end = at(path ? absolute(p, path).at(-1)! : snapSpot(spots[p], p, motion));
         const x = Math.min(Math.max(end.x + 1.6, 1.2), X1 - X0 - 1.2);
         const y = Math.min(Math.max(end.y - 1.4, 1.2), height - 1.2);
         return (
@@ -252,6 +293,24 @@ export default function PlaybookArt({
       })}
     </svg>
   );
+}
+
+/** A zigzag along a line (in the drawing's units, yards), as motion is drawn on a whiteboard. */
+function zigzag(line: readonly { x: number; y: number }[]): string {
+  const out: { x: number; y: number }[] = [line[0]!];
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1]!, b = line[i]!;
+    const len = Math.hypot(b.x - a.x, b.y - a.y);
+    if (len < 0.01) continue;
+    const n = Math.max(2, Math.round(len / 0.7));
+    const nx = -(b.y - a.y) / len * 0.35, ny = (b.x - a.x) / len * 0.35;
+    for (let k = 1; k < n; k++) {
+      const t = k / n, side = k % 2 ? 1 : -1;
+      out.push({ x: a.x + (b.x - a.x) * t + nx * side, y: a.y + (b.y - a.y) * t + ny * side });
+    }
+    out.push(b);
+  }
+  return out.map((c) => `${c.x.toFixed(2)},${c.y.toFixed(2)}`).join(" ");
 }
 
 const NAMES: Partial<Record<PlayerId, string>> = {

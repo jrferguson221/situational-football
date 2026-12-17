@@ -7,11 +7,11 @@
 // left), y downfield from the line of scrimmage.
 
 import {
-  PLAYER_IDS, type Path, type PathKind, type PersonnelId, type Play, type PlaybookFormationId, type PlayerId,
+  PLAYER_IDS, type Motion, type Path, type PathKind, type PersonnelId, type Play, type PlaybookFormationId, type PlayerId,
 } from "@situational-football/schemas";
 import { CONCEPT_IDS, CONCEPTS, COVERAGES, COVERAGE_IDS, MATCHUPS, type ConceptId, type CoverageId, type Point } from "./coverage";
 
-export type { Path, PathKind, PersonnelId, Play, PlaybookFormationId, PlayerId };
+export type { Motion, Path, PathKind, PersonnelId, Play, PlaybookFormationId, PlayerId };
 
 /** The five skill players; which are receivers, tight ends or backs depends on the personnel. */
 export type SkillId = "X" | "H" | "Y" | "Z" | "RB";
@@ -107,6 +107,12 @@ export const PLAYBOOK_FORMATIONS: Readonly<Record<PlaybookFormationId, Formation
 export const ON_LINE_DEPTH = -0.5;
 export const isOnLine = ([, y]: Point) => y > ON_LINE_DEPTH;
 
+/** What a run's read section is called: the quarterback's for an option, else the ball carrier's. */
+export function readTitle(steps: readonly ProgressionStep[]): string {
+  if (steps.some((s) => s.player === "QB")) return "The quarterback's read";
+  return steps.every((s) => s.player === "RB") ? "The back's read" : "The ball carrier's read";
+}
+
 /** Who's on the line in a formation, and who's off it. */
 export function lineup(f: PlaybookFormationId): { on: PlayerId[]; off: PlayerId[] } {
   const spots = spotsOf(f);
@@ -175,8 +181,12 @@ export interface LibraryConcept {
   /** The formation and personnel it's drawn from. */
   formation: PlaybookFormationId;
   personnel: PersonnelId;
-  /** Each player's path, from his spot in that formation. */
+  /** Each player's path, from his spot in that formation (for the man in motion, from where he is at the snap). */
   paths: Partial<Record<PlayerId, Path>>;
+  /** Pre-snap motion, if any. */
+  motion?: Motion;
+  /** For an option run: the defender left unblocked for the quarterback to read. */
+  readKey?: FrontId;
   /** For a pass concept: the coverages it beats, and the ones that take it away. */
   beats?: readonly CoverageId[];
   struggles?: readonly CoverageId[];
@@ -346,11 +356,13 @@ export const RUN_FRONT: Readonly<Record<FrontId, { label: string; name: string; 
 
 
 /** Paths from a formation's spots: each entry's first point is the player's spot. A block can end on a defender, named. */
-function drawn(f: PlaybookFormationId, paths: Partial<Record<PlayerId, [PathKind, ...(Point | FrontId)[]]>>): Partial<Record<PlayerId, Path>> {
+function drawn(
+  f: PlaybookFormationId, paths: Partial<Record<PlayerId, [PathKind, ...(Point | FrontId)[]]>>, motion: Motion | null = null,
+): Partial<Record<PlayerId, Path>> {
   const spots = spotsOf(f);
   const out: Partial<Record<PlayerId, Path>> = {};
   for (const [p, [kind, ...pts]] of Object.entries(paths) as [PlayerId, [PathKind, ...(Point | FrontId)[]]][]) {
-    out[p] = relative(kind, [spots[p], ...pts.map((q) => (typeof q === "string" ? RUN_FRONT[q].at : q))]);
+    out[p] = relative(kind, [snapSpot(spots[p], p, motion), ...pts.map((q) => (typeof q === "string" ? RUN_FRONT[q].at : q))]);
   }
   return out;
 }
@@ -361,6 +373,9 @@ const stalks = (f: PlaybookFormationId, players: readonly SkillId[]) =>
     const [x, y] = PLAYBOOK_FORMATIONS[f].spots[p];
     return [p, ["block", [x, y + 4]]];
   })) as Partial<Record<PlayerId, [PathKind, ...Point[]]>>;
+
+/** Jet motion for the slot: across the formation, at full speed just outside the guard at the snap. */
+const JET: Motion = { player: "H", points: [[9.5, -0.6]] };
 
 const RUNS: readonly LibraryConcept[] = [
   {
@@ -502,6 +517,141 @@ const RUNS: readonly LibraryConcept[] = [
       X: ["route", [-21, 15]], Z: ["route", [21, 15]], H: ["route", [-13, 10]], Y: ["route", [13, 10]],
     }),
   },
+  {
+    id: "jet-sweep", kind: "run", name: "Jet Sweep", formation: "singleback", personnel: "11",
+    motion: JET,
+    idea: "The slot runs in jet motion across the formation and takes the handoff at full speed, outrunning the defense to the edge.",
+    when: "First and second down against a slow-flowing defense or a light edge. The same motion sets up a fake to him with an inside run.",
+    progression: [
+      { player: "H", what: "Time the motion to be behind the guard at the snap, and take the handoff without slowing down" },
+      { player: "H", what: "Stay on the edge: get past the end and turn upfield outside the tight end's block" },
+    ],
+    paths: drawn("singleback", {
+      LT: ["block", [-2.8, 1.2], "WILL"], LG: ["block", [-0.6, 1.2], "MIKE"], C: ["block", "NT"],
+      RG: ["block", "DT"], RT: ["block", "SDE"], Y: ["block", "SAM"],
+      RB: ["block", [-2, -5.5], [-3.6, -1.6]],
+      H: ["carry", [0.5, -3.2], [6, -2.7], [9, -0.5], [9.3, 4]],
+      ...stalks("singleback", ["X", "Z"]),
+    }, JET),
+  },
+  // Read options: one defender is left unblocked, and the quarterback reads him to give or keep.
+  {
+    id: "zone-read", kind: "run", name: "Zone Read", formation: "gun-trey", personnel: "11", readKey: "WDE",
+    idea: "Inside zone to the right with the back-side end left unblocked: the quarterback reads him to hand off or keep it around him.",
+    when: "Any down against an even front, and against a back-side end who chases the back. It makes the defense account for the quarterback.",
+    progression: [
+      { player: "QB", what: "Read the back-side end: if he stays home or widens, hand it off" },
+      { player: "QB", what: "If he crashes down on the back, pull it and run around him" },
+      { player: "RB", what: "On the give, read it like inside zone: the first down lineman past the center" },
+    ],
+    paths: drawn("gun-trey", {
+      LT: ["block", [-3.6, 1.5], "WILL"], LG: ["block", "NT"], C: ["block", [0.2, 1.5], "MIKE"],
+      RG: ["block", "DT"], RT: ["block", "SDE"], Y: ["block", "SAM"],
+      RB: ["carry", [1, -3.8], [2, 4.6]],
+      QB: ["carry", [-1.5, -5.2], [-6.5, -2], [-7.5, 4.5]],
+      ...stalks("gun-trey", ["X", "H", "Z"]),
+    }),
+  },
+  {
+    id: "inverted-veer", kind: "run", name: "Inverted Veer", formation: "gun-trey", personnel: "11", readKey: "SDE",
+    idea: "Power blocking with the guard pulling, and the play-side end left unblocked: the back sweeps outside and the quarterback keeps it inside.",
+    when: "Short yardage and the red zone with a running quarterback: a power run that makes the end pick one of two runners. Also called Power Read.",
+    progression: [
+      { player: "QB", what: "Read the play-side end: if he widens with the back, keep it inside behind the pulling guard" },
+      { player: "QB", what: "If he sits or squeezes inside, hand it to the back on the sweep" },
+      { player: "RB", what: "On the give, get to the edge fast and turn upfield" },
+    ],
+    paths: drawn("gun-trey", {
+      LT: ["block", "WDE"], LG: ["block", [-2, -1.5], [3.4, -1.5], [4.3, 1], "MIKE"],
+      C: ["block", [-1, 1.5], "WILL"], RG: ["block", "NT"], RT: ["block", "DT"], Y: ["block", "SAM"],
+      RB: ["carry", [1.5, -5.5], [6.5, -3.5], [9, 3]],
+      QB: ["carry", [2.6, -2.5], [3.9, 0.8], [3.9, 4.8]],
+      ...stalks("gun-trey", ["X", "H", "Z"]),
+    }),
+  },
+  {
+    id: "speed-option", kind: "run", name: "Speed Option", formation: "pistol", personnel: "11", readKey: "SDE",
+    idea: "The quarterback runs at the play-side end with the back trailing to pitch to: whoever the end takes, the other one gets the ball.",
+    when: "First and second down against a defense that crowds the box: it gets two runners to the edge against one defender.",
+    progression: [
+      { player: "QB", what: "Attack the end's outside shoulder" },
+      { player: "QB", what: "If he takes you, pitch it; if he takes the back, cut up inside him" },
+      { player: "RB", what: "Stay four yards outside and a yard behind the quarterback: the pitch relationship" },
+    ],
+    paths: drawn("pistol", {
+      LT: ["block", "WDE"], LG: ["block", [-1.6, 1.4], "WILL"], C: ["block", "NT"],
+      RG: ["block", "DT"], RT: ["block", [4.5, 1.4], "MIKE"], Y: ["block", "SAM"],
+      RB: ["carry", [4, -6.5], [8.6, -3], [9, 3]],
+      QB: ["carry", [3.5, -3], [4.7, -0.4], [3.8, 4.6]],
+      ...stalks("pistol", ["X", "H", "Z"]),
+    }),
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Bootlegs: a run fake one way, and the quarterback rolls out the other with receivers flooding his side.
+
+const BOOTS: readonly LibraryConcept[] = [
+  {
+    id: "waggle", kind: "pass", name: "Waggle", formation: "i-form", personnel: "21",
+    idea: "A run fake to the right, and the quarterback boots left behind a pulling guard; the fullback runs to the flat and the tight end crosses behind the linebackers.",
+    when: "First and second down after the run has the linebackers biting, and on the goal line: a run-pass option for the quarterback on the edge.",
+    progression: [
+      { player: "Y", what: "Deep cross: behind the linebackers who stepped up for the fake" },
+      { player: "H", what: "Flat: if the flat defender sinks under the cross" },
+      { player: "QB", what: "Nobody open and the edge is clear: run it" },
+      { player: "X", what: "Go: clears out the cornerback, the shot if he bites on the flat" },
+    ],
+    paths: drawn("i-form", {
+      LT: ["block", [-3.6, 1]], LG: ["block", [-2.4, -1.4], [-4.6, -2.2], [-6.4, -0.8], "WDE"], C: ["block", "NT"],
+      RG: ["block", "DT"], RT: ["block", "SDE"],
+      RB: ["block", [1.6, -4.5], [2.4, -1.8]],
+      QB: ["carry", [1.2, -3.3], [-3.5, -6], [-9, -4.5]],
+      H: ["route", [-3, -3.5], [-11, 1.5]],
+      Y: ["route", [5.5, 5], [-13, 11]],
+      X: ["route", [-21, 22]],
+      Z: ["route", [21, 10], [13, 20]],
+    }),
+  },
+  {
+    id: "naked-boot", kind: "pass", name: "Naked Boot", formation: "singleback", personnel: "11",
+    idea: "An outside zone fake to the right with the whole line reaching that way; the quarterback boots left with no one to block for him.",
+    when: "After outside zone has the defense flowing hard, and on the goal line: the back-side end is left for the quarterback to beat.",
+    progression: [
+      { player: "Y", what: "Drag across to the boot side: the first look, and the throw right away if the end comes" },
+      { player: "H", what: "Corner at 12: if the cornerback comes up for the drag" },
+      { player: "QB", what: "If the end chases the fake, run it" },
+    ],
+    paths: drawn("singleback", {
+      LT: ["block", [-3.2, 1]], LG: ["block", "NT"], C: ["block", [1, 1]], RG: ["block", "DT"], RT: ["block", "SDE"],
+      RB: ["block", [3.5, -5.5], [6.5, -1.5]],
+      QB: ["carry", [2, -3], [-3, -6], [-8.5, -4]],
+      Y: ["route", [4, 4], [-12, 6]],
+      H: ["route", [-13, 9], [-19, 14]],
+      X: ["route", [-21, 22]],
+      Z: ["route", [21, 12], [13, 20]],
+    }),
+  },
+  {
+    id: "boot-leak", kind: "pass", name: "Boot Leak", formation: "ace", personnel: "12",
+    idea: "A boot to the right with receivers flooding that side, while the left tight end sells a block and leaks the other way, behind the defense.",
+    when: "The red zone and short yardage, once the defense has seen the boot and runs to the flood: the leak comes open where everyone left.",
+    progression: [
+      { player: "H", what: "The leak: the tight end who blocked, now alone on the back side" },
+      { player: "Y", what: "Corner at 12 on the boot side" },
+      { player: "RB", what: "Flat on the boot side" },
+      { player: "QB", what: "Run it if the edge is clear" },
+    ],
+    paths: drawn("ace", {
+      LT: ["block", "WDE"], LG: ["block", "NT"], C: ["block", [-1, 1]], RG: ["block", "DT"], RT: ["block", "SDE"],
+      RB: ["route", [-2, -6], [-3, -3.5], [3, -2], [11, 1.5]],
+      QB: ["carry", [-1.5, -3.5], [4, -6], [9, -4.5]],
+      H: ["route", [-5.5, 1.3], [-8, 3], [-16, 12]],
+      Y: ["route", [7, 9], [15, 13]],
+      Z: ["route", [21, 20]],
+      X: ["route", [-21, 10], [-12, 18]],
+    }),
+  },
 ];
 
 /** The gaps, each side of the ball: A between center and guard, B guard and tackle, C tackle and tight end, D outside him. */
@@ -510,7 +660,7 @@ export const GAPS: readonly { label: string; x: number }[] = [1, 3, 5, 7].flatMa
   return [{ label, x: -x }, { label, x }];
 });
 
-export const LIBRARY: readonly LibraryConcept[] = [...CONCEPT_IDS.map(passConcept), ...RUNS];
+export const LIBRARY: readonly LibraryConcept[] = [...CONCEPT_IDS.map(passConcept), ...BOOTS, ...RUNS];
 const BY_ID = new Map(LIBRARY.map((c) => [c.id, c]));
 export const libraryConcept = (id: string | null | undefined) => (id == null ? undefined : BY_ID.get(id));
 
@@ -566,6 +716,29 @@ export function readOrder(steps: readonly ProgressionStep[]): Partial<Record<Pla
   const order: Partial<Record<PlayerId, number>> = {};
   steps.forEach((s, i) => { order[s.player] ??= i + 1; });
   return order;
+}
+
+/** The play's motion: as drawn (null for none), or if it's never been touched, its concept's. */
+export function playMotion(play: Pick<Play, "concept" | "motion">): Motion | null {
+  return play.motion !== undefined ? play.motion : libraryConcept(play.concept)?.motion ?? null;
+}
+
+/** Where a player is at the snap: his spot, moved by his motion if he's the man in motion. */
+export function snapSpot(spot: Point, player: PlayerId, motion: Motion | null): Point {
+  const end = motion?.player === player ? motion.points.at(-1) : undefined;
+  return end ? [spot[0] + end[0], spot[1] + end[1]] : spot;
+}
+
+/** A point added to the motion: for the same player, after his others; for another, replacing it (one man in motion). */
+export function addMotionPoint(motion: Motion | null, player: Motion["player"], step: Point): Motion {
+  const point: [number, number] = [round(step[0]), round(step[1])];
+  return motion?.player === player ? { player, points: [...motion.points, point].slice(-4) } : { player, points: [point] };
+}
+
+/** The motion's last point taken off (and the motion with it, once it's empty). */
+export function removeMotionPoint(motion: Motion | null): Motion | null {
+  if (!motion || motion.points.length <= 1) return null;
+  return { ...motion, points: motion.points.slice(0, -1) };
 }
 
 /** The kind of play: as chosen, or its concept's, or for one drawn from scratch, a run if it has a carrier and a pass if it has a route. */

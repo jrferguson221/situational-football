@@ -40,6 +40,19 @@ export const progressionStepSchema = z.object({
 });
 export type ProgressionStepInput = z.output<typeof progressionStepSchema>;
 
+/** The skill players: the only ones who can go in motion. */
+export const SKILL_IDS = ["X", "H", "Y", "Z", "RB"] as const;
+
+/**
+ * Pre-snap motion: one skill player (only one can be moving at the snap), and the points he moves through, in
+ * yards from where he lines up. The last is where he is at the snap, and his path starts there.
+ */
+export const motionSchema = z.object({
+  player: z.enum(SKILL_IDS),
+  points: z.array(pointSchema).check(z.minLength(1), z.maxLength(4)),
+});
+export type Motion = z.output<typeof motionSchema>;
+
 export const playIdSchema = z.string().check(z.regex(/^[a-z0-9]{1,16}$/));
 
 export const playSchema = z.object({
@@ -58,6 +71,8 @@ export const playSchema = z.object({
   progression: z.optional(z.nullable(z.array(progressionStepSchema).check(z.maxLength(12)))),
   /** Run or pass, as chosen in the editor; missing or null goes by the concept, or by what's drawn. */
   kind: z.optional(z.nullable(z.enum(["pass", "run"]))),
+  /** Pre-snap motion; missing or null keeps the concept's own (a play drawn from scratch has none). */
+  motion: z.optional(z.nullable(motionSchema)),
 });
 export type Play = z.output<typeof playSchema>;
 
