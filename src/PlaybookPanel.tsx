@@ -10,7 +10,7 @@ import {
 import { getRouteApi } from "@tanstack/react-router";
 import {
   LIBRARY, PERSONNEL, PLAYBOOK_FORMATIONS, addPoint, lineup, playerLabel, blankPlay, coverageName, formationsFor, libraryConcept, personnelFor,
-  playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withPersonnel,
+  playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withKind, withPersonnel,
   type ConceptKind, type LibraryConcept, type ProgressionStep, type PathKind, type Play, type PlayerId, type PersonnelId, type PlaybookFormationId,
 } from "./playbook";
 import { usePlaybook } from "./playbookStore";
@@ -240,6 +240,9 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 const KIND_LABELS: Readonly<Record<PathKind, string>> = { route: "Route", block: "Block", carry: "Ball carrier" };
 const LINEMEN = new Set<PlayerId>(["LT", "LG", "C", "RG", "RT"]);
+/** What a player draws by default: linemen block; on a run the back (or the quarterback) carries and the rest block, on a pass they run routes. */
+const defaultPen = (p: PlayerId, kind: ConceptKind | null): PathKind =>
+  LINEMEN.has(p) ? "block" : kind === "run" ? (p === "RB" || p === "QB" ? "carry" : "block") : "route";
 
 function Editor({ play, onChange, onDelete, onBack }: {
   play: Play;
@@ -248,13 +251,19 @@ function Editor({ play, onChange, onDelete, onBack }: {
   onBack: () => void;
 }) {
   const concept = libraryConcept(play.concept);
-  const kind = concept?.kind ?? null;
+  const kind = playKind(play);
   const paths = playPaths(play);
   const [selected, setSelected] = useState<PlayerId | null>(null);
   const [pen, setPen] = useState<PathKind>("route");
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const [box, setBox] = useState(kind === "run" || playKind(play) === "run");
-  const [showDefense, setShowDefense] = useState(kind === "run" || playKind(play) === "run");
+  const [box, setBox] = useState(kind === "run");
+  const [showDefense, setShowDefense] = useState(kind === "run");
+  const chooseKind = (k: ConceptKind) => {
+    onChange(withKind(play, k));
+    setBox(k === "run");
+    setShowDefense(k === "run");
+    if (selected) setPen(paths[selected]?.kind ?? defaultPen(selected, k));
+  };
   const spots = spotsOf(play.formation);
   const shareable = useMemo(() => [play], [play]);
 
@@ -264,7 +273,7 @@ function Editor({ play, onChange, onDelete, onBack }: {
       return;
     }
     setSelected(p);
-    setPen(paths[p]?.kind ?? (LINEMEN.has(p) ? "block" : p === "RB" && playKind(play) === "run" ? "carry" : "route"));
+    setPen(paths[p]?.kind ?? defaultPen(p, kind));
   };
   const setPaths = (next: Play["paths"]) => onChange({ ...play, paths: next });
   const choosePen = (k: PathKind) => {
@@ -291,6 +300,10 @@ function Editor({ play, onChange, onDelete, onBack }: {
       <Card>
         <Text className="eyebrow">Edit play</Text>
         <Stack gap="sm" mt={4}>
+          <SegmentedControl
+            aria-label="Run or pass" value={kind ?? "pass"} onChange={(v) => chooseKind(v as ConceptKind)}
+            data={[{ value: "pass", label: "Pass" }, { value: "run", label: "Run" }]} fullWidth
+          />
           <TextInput label="Name" value={play.name} maxLength={60} onChange={(e) => onChange({ ...play, name: e.currentTarget.value })} />
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="sm">
             <NativeSelect
@@ -341,14 +354,14 @@ function Editor({ play, onChange, onDelete, onBack }: {
             data={[{ value: "field", label: "Whole field" }, { value: "box", label: "The box" }]}
           />
           <Switch label="Show the defense" checked={showDefense} onChange={(e) => setShowDefense(e.currentTarget.checked)} />
-          {concept && play.paths !== null && (
-            <Button size="compact-md" variant="subtle" onClick={() => setPaths(null)}>Reset to {concept.name}</Button>
+          {concept && (play.paths !== null || (play.kind != null && play.kind !== concept.kind)) && (
+            <Button size="compact-md" variant="subtle" onClick={() => { onChange({ ...play, paths: null, kind: null }); setBox(concept.kind === "run"); setShowDefense(concept.kind === "run"); }}>Reset to {concept.name}</Button>
           )}
         </Group>
         <PlaybookArt
           formation={play.formation} personnel={play.personnel} paths={paths} flip={play.flip}
           order={kind === "run" ? undefined : readOrder(playProgression(play))}
-          selected={selected} onPlayer={pick} depth={box ? undefined : 30} box={box} defense={showDefense}
+          selected={selected} onPlayer={pick} depth={box ? undefined : 30} box={box} defense={showDefense} snapToDefense={pen === "block"}
           onField={(at) => {
             if (!selected) return;
             const [sx, sy] = spots[selected];
@@ -376,7 +389,7 @@ function Editor({ play, onChange, onDelete, onBack }: {
         </Card>
       )}
 
-      <ProgressionEditor play={play} run={kind === "run" || playKind(play) === "run"} onChange={onChange} />
+      <ProgressionEditor play={play} run={kind === "run"} onChange={onChange} />
 
       <Card>
         <Text className="eyebrow">Notes</Text>

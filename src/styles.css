@@ -1036,6 +1036,20 @@ nav[aria-label="Guide sections"] .mantine-List-item {
 .pb-hit { fill: transparent; cursor: pointer; outline: none; }
 .pb-hit:focus-visible { stroke: var(--mantine-color-yellow-5); stroke-width: 0.3; }
 .playbook-art.drawing .pa-field { cursor: crosshair; }
+/* Taps go through everything drawn to the field underneath, so a tap on a defender's letter lands on him. */
+.playbook-art.drawing :is(.pb-defense, .pb-path, .pb-gaps, .pb-grid, .pb-yards, .pb-points, .pb-preview, .pa-yardline, .pa-hash, .pa-los, .pb-order) {
+  pointer-events: none;
+}
+.pb-grid line { stroke: light-dark(rgba(26, 32, 48, 0.07), rgba(230, 234, 237, 0.07)); stroke-width: 0.06; }
+.pb-points circle { fill: var(--highlight); stroke: light-dark(#1a2030, #e6eaed); stroke-width: 0.08; }
+.pb-preview line { stroke: var(--highlight); stroke-width: 0.18; stroke-dasharray: 0.4 0.3; }
+.pb-preview circle { fill: var(--highlight); opacity: 0.85; }
+.pb-preview circle.snap { fill: none; stroke: var(--highlight); stroke-width: 0.22; opacity: 1; }
+.pb-preview text {
+  font-family: var(--mantine-font-family-headings); font-weight: 700; font-size: 0.95px;
+  fill: light-dark(#1a2030, #e6eaed); paint-order: stroke; stroke: light-dark(#fbfbf7, #1b2228); stroke-width: 0.3;
+}
+.playbook-art.big.box.drawing { max-height: min(rem(760px), 82vh); }
 .playbook-art.big { max-height: rem(560px); }
 .playbook-card .mantine-UnstyledButton-root { display: block; }
 .library-card { gap: rem(6px); }

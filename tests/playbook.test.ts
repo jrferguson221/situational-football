@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { PERSONNEL_IDS, playbookSchema } from "@situational-football/schemas";
 import {
   FORMATION_IDS, GAPS, LIBRARY, RUN_FRONT, lineup, playerLabel, PLAYBOOK_FORMATIONS, addPoint, blankPlay, canRun, formationsFor, libraryConcept, movePaths,
-  playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withPersonnel,
+  playFromConcept, playKind, playPaths, playProgression, readOrder, removeLastPoint, spotsOf, withFormation, withKind, withPersonnel,
 } from "../src/playbook";
 
 describe("the library", () => {
@@ -100,6 +100,21 @@ describe("drawing", () => {
     paths = removeLastPoint(removeLastPoint(paths, "RB"), "RB");
     expect(paths.RB).toBeUndefined();
     expect(playKind({ concept: null, formation: "gun-doubles", paths })).toBeNull();
+  });
+
+  it("a play can be made a run or a pass, whatever it started as", () => {
+    const smash = playFromConcept(libraryConcept("smash")!, "k1");
+    expect(playKind(smash)).toBe("pass");
+    const run = withKind(smash, "run");
+    expect(playKind(run)).toBe("run");
+    expect(playKind(withKind(run, "pass"))).toBe("pass");
+    // A run needs a back in the backfield: an empty set moves to a formation that has one.
+    const empty = { ...blankPlay("k2"), formation: "gun-empty" as const };
+    expect(canRun(empty.formation)).toBe(false);
+    expect(canRun(withKind(empty, "run").formation)).toBe(true);
+    expect(canRun(withKind(blankPlay("k3"), "run").formation)).toBe(true);
+    expect(playbookSchema.safeParse([run]).success).toBe(true);
+    expect(playbookSchema.safeParse([{ ...run, kind: "punt" }]).success).toBe(false);
   });
 
   it("a saved playbook passes its schema", () => {

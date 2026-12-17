@@ -568,8 +568,9 @@ export function readOrder(steps: readonly ProgressionStep[]): Partial<Record<Pla
   return order;
 }
 
-/** The kind of play: its concept's, or a pass for one drawn from scratch with a route and no carrier. */
-export function playKind(play: Pick<Play, "concept" | "formation" | "paths">): ConceptKind | null {
+/** The kind of play: as chosen, or its concept's, or for one drawn from scratch, a run if it has a carrier and a pass if it has a route. */
+export function playKind(play: Pick<Play, "concept" | "formation" | "paths" | "kind">): ConceptKind | null {
+  if (play.kind) return play.kind;
   const c = libraryConcept(play.concept);
   if (c) return c.kind;
   const paths = Object.values(playPaths(play));
@@ -592,9 +593,20 @@ export function blankPlay(id = newPlayId()): Play {
   return { id, name: "New play", concept: null, personnel: "11", formation: "gun-doubles", flip: false, paths: {}, notes: "" };
 }
 
+/**
+ * The play made a run or a pass. A run needs a back in the backfield: from a formation without one it moves to the
+ * first that has one for the same personnel, or else to the first personnel that has one.
+ */
+export function withKind(play: Play, kind: ConceptKind): Play {
+  const next = { ...play, kind };
+  if (kind !== "run" || canRun(play.formation)) return next;
+  const options = formationsFor(play.personnel, "run");
+  return options.length > 0 ? withFormation(next, options[0]!) : withPersonnel(next, personnelFor("run")[0]!);
+}
+
 /** The play with new personnel: its formation kept if it suits them, otherwise the first that does. */
 export function withPersonnel(play: Play, personnel: PersonnelId): Play {
-  const options = formationsFor(personnel, libraryConcept(play.concept)?.kind ?? null);
+  const options = formationsFor(personnel, playKind(play) === "run" ? "run" : null);
   const formation = options.includes(play.formation) ? play.formation : options[0] ?? play.formation;
   return withFormation({ ...play, personnel }, formation);
 }

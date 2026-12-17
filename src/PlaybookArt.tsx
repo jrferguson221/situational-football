@@ -2,7 +2,7 @@
 // run), and the progression's order. With onPlayer and onField it's the drawing board: tap a player to pick
 // him, then tap the field to add points to his path.
 
-import { useId, useRef, type PointerEvent } from "react";
+import { useId, useRef, useState } from "react";
 import type { Point } from "./coverage";
 import { GAPS, PERSONNEL, PLAYER_IDS, RUN_FRONT, isOnLine, playerLabel, spotsOf, type FrontId, type Path, type PersonnelId, type PlaybookFormationId, type PlayerId } from "./playbook";
 
@@ -10,6 +10,8 @@ const SIDELINE = 26.7;
 /** Half the field's width shown when zoomed to the box: the line, the backs and the tight ends. */
 export const BOX_SPAN = 9.5;
 const LINEMEN = new Set<PlayerId>(["LT", "LG", "C", "RG", "RT"]);
+/** While drawing, a tap this close to a defender (in yards) lands on him. */
+const SNAP_RADIUS = 1.2;
 /** How far short of a defender a block on him stops, in yards: clear of his letter. */
 const DEFENDER_CLEARANCE = 1;
 /**
@@ -44,12 +46,15 @@ export interface PlaybookArtProps {
   box?: boolean;
   /** The defense a run is blocked against. */
   defense?: boolean;
+  /** While drawing, a tap near a defender lands right on him (for drawing blocks). */
+  snapToDefense?: boolean;
   label: string;
   className?: string;
 }
 
 export default function PlaybookArt({
-  formation, personnel, paths, flip = false, order, selected = null, onPlayer, onField, depth, box = false, defense = false, label, className,
+  formation, personnel, paths, flip = false, order, selected = null, onPlayer, onField, depth, box = false, defense = false,
+  snapToDefense = false, label, className,
 }: PlaybookArtProps) {
   const X1 = box ? BOX_SPAN : SIDELINE, X0 = -X1;
   const id = useId().replace(/:/g, "");
@@ -61,24 +66,41 @@ export default function PlaybookArt({
     return [[sx, sy], ...path.points.map(([dx, dy]) => [sx + dx, sy + dy] as Point)];
   };
   const deepest = Math.max(box ? 5 : 10, ...(Object.entries(paths) as [PlayerId, Path][]).flatMap(([p, path]) => absolute(p, path).map(([, y]) => y)));
-  // The box shows from just behind the deepest back to just past the linebackers; downfield doesn't matter there.
-  const BOTTOM = box ? -8.3 : -10;
-  const top = box ? 10 : depth ?? Math.min(32, Math.ceil((deepest + 3) / 5) * 5);
+  // The box shows from just behind the deepest back to just past the strong safety; downfield doesn't matter there.
+  const backs = PLAYER_IDS.filter((p) => !LINEMEN.has(p) && Math.abs(spots[p][0]) <= X1).map((p) => spots[p][1]);
+  const BOTTOM = box ? Math.min(-4, ...backs) - 1.25 : -10;
+  const top = box ? 9.6 : depth ?? Math.min(32, Math.ceil((deepest + 3) / 5) * 5);
   const height = top - BOTTOM;
   const at = ([x, y]: Point) => ({ x: fx(x) - X0, y: top - y });
   const pts = (ps: readonly Point[]) => ps.map((p) => { const c = at(p); return `${c.x.toFixed(2)},${c.y.toFixed(2)}`; }).join(" ");
   const yardLines = Array.from({ length: Math.floor(top / 5) + 1 }, (_, i) => i * 5).filter((y) => y > 0 && y < top);
   const drawing = onField !== undefined;
+  const [hover, setHover] = useState<{ at: Point; man: FrontId | null } | null>(null);
 
-  const fieldTap = (e: PointerEvent<SVGRectElement>) => {
-    if (!onField || !svg.current) return;
+  /** Where a pointer lands, in yards on the field (unflipped): the nearest half yard, or a defender it's close to. */
+  const landing = (e: { clientX: number; clientY: number }): { at: Point; man: FrontId | null } | null => {
+    if (!svg.current) return null;
     const ctm = svg.current.getScreenCTM();
-    if (!ctm) return;
+    if (!ctm) return null;
     const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
-    // To yards, unflipped, to the nearest half yard.
+    const raw: Point = [fx(p.x + X0), top - p.y];
+    if (defense && snapToDefense) {
+      const near = (Object.entries(RUN_FRONT) as [FrontId, (typeof RUN_FRONT)[FrontId]][])
+        .map(([d, man]) => [d, Math.hypot(man.at[0] - raw[0], man.at[1] - raw[1])] as const)
+        .sort((a, b) => a[1] - b[1])[0];
+      if (near && near[1] < SNAP_RADIUS) return { at: RUN_FRONT[near[0]].at, man: near[0] };
+    }
     const half = (n: number) => Math.round(n * 2) / 2;
-    onField([half(fx(p.x + X0)), half(top - p.y)]);
+    return { at: [half(raw[0]), half(raw[1])], man: null };
   };
+  const fieldTap = (e: { clientX: number; clientY: number }) => {
+    const land = onField && landing(e);
+    if (land) onField!(land.at);
+  };
+  // The selected player's path so far, to show its points and where the next one would go.
+  const selectedPath = selected ? absolute(selected, paths[selected] ?? { kind: "route", points: [] }) : null;
+  const gridX = Array.from({ length: Math.floor(X1) * 2 + 1 }, (_, i) => i - Math.floor(X1));
+  const gridY = Array.from({ length: Math.floor(top) - Math.ceil(BOTTOM) + 1 }, (_, i) => Math.ceil(BOTTOM) + i);
 
   return (
     <svg
@@ -92,7 +114,17 @@ export default function PlaybookArt({
           </marker>
         ))}
       </defs>
-      <rect x={0} y={0} width={X1 - X0} height={height} className="pa-field" onClick={drawing ? fieldTap : undefined} />
+      <rect
+        x={0} y={0} width={X1 - X0} height={height} className="pa-field" onClick={drawing ? fieldTap : undefined}
+        onPointerMove={drawing && selected ? (e) => setHover(landing(e)) : undefined} onPointerLeave={() => setHover(null)}
+      />
+      {/* A yard grid to draw on, in the box. */}
+      {drawing && box && (
+        <g className="pb-grid" aria-hidden>
+          {gridX.map((x) => <line key={`gx${x}`} x1={x - X0} x2={x - X0} y1={0} y2={height} />)}
+          {gridY.map((y) => <line key={`gy${y}`} x1={0} x2={X1 - X0} y1={top - y} y2={top - y} />)}
+        </g>
+      )}
       {yardLines.map((y) => <line key={y} x1={0} x2={X1 - X0} y1={top - y} y2={top - y} className="pa-yardline" />)}
       <g className="pa-hash">
         {Array.from({ length: Math.floor(top - BOTTOM) }, (_, i) => Math.ceil(BOTTOM) + i).map((y) => (
@@ -171,6 +203,12 @@ export default function PlaybookArt({
         </g>
       )}
 
+      {/* While drawing: the selected player's points so far, under the defense's letters. */}
+      {drawing && selectedPath && (
+        <g className="pb-points" aria-hidden>
+          {selectedPath.slice(1).map((p, i) => { const c = at(p); return <circle key={i} cx={c.x} cy={c.y} r={0.32} />; })}
+        </g>
+      )}
       {/* The defense, where it lines up. */}
       {defense && (
         <g className={`pb-defense${box ? " box" : ""}`}>
@@ -180,6 +218,24 @@ export default function PlaybookArt({
           })}
         </g>
       )}
+
+      {/* Where the next tap would put a point. */}
+      {drawing && selectedPath && hover && (() => {
+        const from = at(selectedPath.at(-1)!), to = at(hover.at);
+        const depth = hover.at[1];
+        const text = hover.man ? RUN_FRONT[hover.man].name.replace(/ \(.*\)$/, "") : depth === 0 ? "On the line" : `${Math.abs(depth)} yd ${depth > 0 ? "downfield" : "behind"}`;
+        // Centered above the point, kept on the board (a character is about half a yard wide).
+        const half = text.length * 0.27 + 0.3;
+        const tx = Math.min(Math.max(to.x, half), X1 - X0 - half);
+        const ty = Math.max(to.y - (hover.man ? 1.7 : 1), 1);
+        return (
+          <g className="pb-preview" aria-hidden>
+            <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} />
+            <circle cx={to.x} cy={to.y} r={hover.man ? 1.15 : 0.4} className={hover.man ? "snap" : ""} />
+            <text x={tx} y={ty} textAnchor="middle">{text}</text>
+          </g>
+        );
+      })()}
 
       {/* The read order, at the end of each read's path. */}
       {order && (Object.entries(order) as [PlayerId, number][]).map(([p, n]) => {

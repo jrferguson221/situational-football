@@ -56,6 +56,8 @@ export const playSchema = z.object({
   notes: z.string().check(z.maxLength(2000)),
   /** The read order as edited; missing or null keeps the concept's own. Plays saved before it existed have none. */
   progression: z.optional(z.nullable(z.array(progressionStepSchema).check(z.maxLength(12)))),
+  /** Run or pass, as chosen in the editor; missing or null goes by the concept, or by what's drawn. */
+  kind: z.optional(z.nullable(z.enum(["pass", "run"]))),
 });
 export type Play = z.output<typeof playSchema>;
 
