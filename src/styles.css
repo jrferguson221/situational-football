@@ -1191,3 +1191,14 @@ nav[aria-label="Guide sections"] .mantine-List-item {
   .playbook-page .mantine-Card-root > .eyebrow:first-child { margin: 0 0 var(--mantine-spacing-sm); }
   .playbook-card { break-inside: avoid; }
 }
+
+/* Build me a playbook: answers as tiles. */
+.builder-tile {
+  display: block; padding: var(--mantine-spacing-sm) var(--mantine-spacing-md); border-radius: var(--mantine-radius-md);
+  border: 1px solid light-dark(rgba(26, 32, 48, 0.18), rgba(230, 234, 237, 0.18)); min-height: rem(44px);
+}
+.builder-tile:hover { border-color: var(--mantine-color-blue-5); }
+.builder-tile:focus-visible { outline: 2px solid var(--mantine-color-yellow-5); outline-offset: 2px; }
+.builder-tile.on { border-color: var(--mantine-color-blue-6); background: light-dark(var(--mantine-color-blue-0), rgba(34, 139, 230, 0.15)); box-shadow: inset 0 0 0 1px var(--mantine-color-blue-6); }
+.builder-list { margin: rem(4px) 0 0; padding-left: rem(18px); }
+.builder-list li { padding: rem(2px) 0; }

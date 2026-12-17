@@ -563,6 +563,39 @@ const RUNS: readonly LibraryConcept[] = [
       ...stalks("singleback", ["X", "Z"]),
     }, JET),
   },
+  // Quarterback runs: the quarterback is the ball carrier, with the back as a blocker.
+  {
+    id: "qb-power", kind: "run", name: "QB Power", formation: "gun-trey", personnel: "11",
+    idea: "Power with the quarterback carrying: the back kicks out the end, and the back-side guard pulls through the hole for the linebacker.",
+    when: "Short yardage, the goal line and two-point tries: the quarterback is an extra blocker's worth of numbers in the run game.",
+    progression: [
+      { player: "QB", what: "Follow the pulling guard; the back kicks out the end" },
+      { player: "QB", what: "Cut up inside the kick-out and get downhill" },
+    ],
+    paths: drawn("gun-trey", {
+      LT: ["block", "WDE"], LG: ["block", [-2, -1.5], [3.4, -1.5], [4.3, 1], "MIKE"],
+      C: ["block", [-1, 1.5], "WILL"], RG: ["block", "NT"], RT: ["block", "DT"], Y: ["block", "SAM"],
+      RB: ["block", [1, -4.2], [4.2, -0.5], "SDE"],
+      QB: ["carry", [1.6, -3.2], [3.9, 0.8], [3.9, 4.8]],
+      ...stalks("gun-trey", ["X", "H", "Z"]),
+    }),
+  },
+  {
+    id: "qb-draw", kind: "run", name: "QB Draw", formation: "gun-doubles", personnel: "11",
+    idea: "The line sets to pass protect and the receivers clear out; the quarterback sells the drop, then runs up the middle behind the rushers.",
+    when: "Third and medium to long against man coverage, when the defenders turn their backs to chase receivers.",
+    progression: [
+      { player: "QB", what: "Sell the pass: drop a step and look downfield" },
+      { player: "QB", what: "Run it up the middle, past the rushers who ran themselves upfield" },
+    ],
+    paths: drawn("gun-doubles", {
+      LT: ["block", [-5, -1], "WDE"], LG: ["block", [-2.2, -1], "NT"], C: ["block", [0, -1], "MIKE"],
+      RG: ["block", [2.2, -1], "DT"], RT: ["block", [5, -1], "SDE"],
+      RB: ["block", [1.2, -2.6]],
+      QB: ["carry", [0, -6], [0.4, -2.5], [1, 4.4]],
+      X: ["route", [-21, 15]], Z: ["route", [21, 15]], H: ["route", [-13, 10]], Y: ["route", [13, 10]],
+    }),
+  },
   // Read options: one defender is left unblocked, and the quarterback reads him to give or keep.
   {
     id: "zone-read", kind: "run", name: "Zone Read", formation: "gun-trey", personnel: "11", readKey: "WDE",

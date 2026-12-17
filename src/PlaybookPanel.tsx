@@ -15,6 +15,7 @@ import {
 } from "./playbook";
 import { useDefaultPersonnel, usePlaybook } from "./playbookStore";
 import PlaybookArt, { playerName } from "./PlaybookArt";
+import PlaybookBuilderPanel from "./PlaybookBuilderPanel";
 import { ExportImport, ShareLink, SharedPlaybook } from "./PlaybookSharing";
 
 const route = getRouteApi("/playbook");
@@ -29,6 +30,7 @@ export default function PlaybookPanel() {
   const addAll = (more: readonly Play[]) => update((ps) => [...ps, ...more]);
   const closeShared = () => void navigate({ search: (prev) => ({ ...prev, shared: undefined }), replace: true });
   const [defaultPersonnel, setDefaultPersonnel] = useDefaultPersonnel();
+  const [building, setBuilding] = useState(false);
   /** A copy of the play, put right after it. */
   const copy = (play: Play) => {
     const c = copyPlay(play);
@@ -48,6 +50,17 @@ export default function PlaybookPanel() {
         onCopy={() => openPlay(copy(open).id)}
         onBack={() => openPlay(undefined)}
       />
+    );
+  }
+
+  if (building) {
+    return (
+      <div className="playbook-page">
+        <PlaybookBuilderPanel
+          defaultPersonnel={defaultPersonnel} onCancel={() => setBuilding(false)}
+          onAdd={(more) => { addAll(more); setBuilding(false); window.scrollTo({ top: 0 }); }}
+        />
+      </div>
     );
   }
 
@@ -72,7 +85,7 @@ export default function PlaybookPanel() {
           onCopy={(p) => { copy(p); }}
           onDraw={() => { const p = blankPlay(undefined, defaultPersonnel); add(p); openPlay(p.id); }}
           personnel={defaultPersonnel} onPersonnel={setDefaultPersonnel}
-          onImport={addAll}
+          onImport={addAll} onBuild={() => { setBuilding(true); window.scrollTo({ top: 0 }); }}
         />
         <Library
           shelf={shelf} plays={plays}
@@ -87,12 +100,14 @@ export default function PlaybookPanel() {
 const formationLine = (p: Play) =>
   `${PERSONNEL[p.personnel].name} · ${PLAYBOOK_FORMATIONS[p.formation].name}${p.flip ? " · flipped" : ""}`;
 
-function MyPlays({ plays, onOpen, onRemove, onCopy, onDraw, personnel, onPersonnel, onImport }: {
+function MyPlays({ plays, onOpen, onRemove, onCopy, onDraw, onBuild, personnel, onPersonnel, onImport }: {
   plays: readonly Play[];
   onOpen: (id: string) => void;
   onRemove: (id: string) => void;
   onCopy: (play: Play) => void;
   onDraw: () => void;
+  /** Start the questions that build a playbook. */
+  onBuild: () => void;
   /** The personnel new drawn plays start in. */
   personnel: PersonnelId;
   onPersonnel: (p: PersonnelId) => void;
@@ -113,7 +128,8 @@ function MyPlays({ plays, onOpen, onRemove, onCopy, onDraw, personnel, onPersonn
             data={personnelFor(null).map((p) => ({ value: p, label: `${PERSONNEL[p].name}: ${PERSONNEL[p].summary}` }))}
             onChange={(e) => onPersonnel(e.currentTarget.value as PersonnelId)}
           />
-          <Button onClick={onDraw}>Draw a new play</Button>
+          <Button variant="light" onClick={onDraw}>Draw a new play</Button>
+          <Button onClick={onBuild}>Build me a playbook</Button>
         </Group>
       </Group>
       <Group gap="xs" mb="sm" className="playbook-actions">
