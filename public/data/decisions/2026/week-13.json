@@ -1,0 +1,434 @@
+{
+ "season": 2026,
+ "week": 13,
+ "generatedAt": "2026-12-22T19:53:51.243Z",
+ "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
+ "games": 14,
+ "evaluated": 87,
+ "agreement": {
+  "plays": 87,
+  "meanAbsDiff": 0.03611510722504721,
+  "within10": 0.9195402298850575
+ },
+ "worst": [],
+ "notable": [
+  {
+   "id": "2026_13_BUF_NE-4018",
+   "gameId": "2026_13_BUF_NE",
+   "offense": "BUF",
+   "defense": "NE",
+   "home": "NE",
+   "away": "BUF",
+   "date": "2026-12-06",
+   "situation": {
+    "clock": 120,
+    "running": false,
+    "down": 4,
+    "toGo": 1,
+    "ytg": 1,
+    "margin": -2,
+    "timeouts": 2,
+    "oppTimeouts": 2
+   },
+   "snapClock": 120,
+   "description": "(2:00) 17-J.Allen up the middle to NE 1 for no gain (53-C.Elliss; 93-L.Taylor). The Replay Official reviewed the short of the goal line ruling, and the play was Upheld. The ruling on the field stands.",
+   "call": "run",
+   "wpCall": 0.5373333333333333,
+   "best": "run",
+   "wpBest": 0.5373333333333333,
+   "cost": 0,
+   "values": [
+    {
+     "call": "run",
+     "wp": 0.5373333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.4553333333333333
+    },
+    {
+     "call": "fg",
+     "wp": 0.44266666666666665
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.43
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.4256666666666667
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.42033333333333334
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.341
+    }
+   ],
+   "reason": {
+    "text": "A field goal is enough and you're in range. A run drains the clock and protects the ball before the kick.",
+    "section": "field-goal-endgame"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Buffalo turned it over on downs with 2:00 left.",
+     "New England got the ball at the New England 1 with 1:56 left, got 2 first downs, reached the Buffalo 34, then ran out the clock, while Buffalo used a timeout.",
+     "New England won 26–24."
+    ],
+    "final": {
+     "home": 26,
+     "away": 24,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 24,
+    "defense": 26
+   },
+   "nflverseWp": 0.57980740070343,
+   "nflverseWpa": -0.43227219581604,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_13_PHI_ARI-3962",
+   "gameId": "2026_13_PHI_ARI",
+   "offense": "PHI",
+   "defense": "ARI",
+   "home": "ARI",
+   "away": "PHI",
+   "date": "2026-12-06",
+   "situation": {
+    "clock": 203,
+    "running": true,
+    "down": 2,
+    "toGo": 10,
+    "ytg": 79,
+    "margin": 2,
+    "timeouts": 2,
+    "oppTimeouts": 2
+   },
+   "snapClock": 164,
+   "description": "(2:44) (Shotgun) 14-J.Milton pass short left intended for 6-D.Smith INTERCEPTED by 1-Ma.Wilson at PHI 24. 1-Ma.Wilson to PHI 21 for 3 yards (6-D.Smith).",
+   "call": "pass-sideline",
+   "wpCall": 0.6783333333333333,
+   "best": "pass-middle",
+   "wpBest": 0.6783333333333333,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.6783333333333333
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.651
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.6423333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.6413333333333333
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.621
+    },
+    {
+     "call": "run",
+     "wp": 0.6126666666666667
+    },
+    {
+     "call": "timeout",
+     "wp": 0.5993333333333334
+    },
+    {
+     "call": "spike",
+     "wp": 0.5043333333333333
+    }
+   ],
+   "reason": {
+    "text": "A pass over the middle is the best mix of yards and safety, and the clock isn't the main problem yet.",
+    "section": "play-model"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Philadelphia threw an interception with 2:44 left.",
+     "Arizona got the ball at the Philadelphia 21 with 2:40 left, got 1 first down, reached the Philadelphia 5, then kicked a 32-yard field goal with 1:16 left to lead 39–38.",
+     "Philadelphia got the ball at the Philadelphia 35 with 1:12 left and threw an interception with 0:47 left.",
+     "Arizona got the ball at the Philadelphia 45 with 0:41 left and knelt to run out the clock.",
+     "Arizona won 39–38."
+    ],
+    "final": {
+     "home": 39,
+     "away": 38,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 38,
+    "defense": 36
+   },
+   "nflverseWp": 0.715151607990265,
+   "nflverseWpa": -0.363845884799957,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_13_PHI_ARI-3878",
+   "gameId": "2026_13_PHI_ARI",
+   "offense": "ARI",
+   "defense": "PHI",
+   "home": "ARI",
+   "away": "PHI",
+   "date": "2026-12-06",
+   "situation": {
+    "clock": 223,
+    "running": false,
+    "down": 1,
+    "toGo": 10,
+    "ytg": 91,
+    "margin": -8,
+    "timeouts": 2,
+    "oppTimeouts": 2
+   },
+   "snapClock": 223,
+   "description": "(3:43) (Shotgun) 15-K.Slovis pass short left to 82-R.Virgil for 91 yards, TOUCHDOWN.",
+   "call": "pass-sideline",
+   "wpCall": 0.07166666666666667,
+   "best": "pass-screen",
+   "wpBest": 0.07166666666666667,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-screen",
+     "wp": 0.07166666666666667
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.067
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.06266666666666666
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.060333333333333336
+    },
+    {
+     "call": "run",
+     "wp": 0.058
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.056666666666666664
+    },
+    {
+     "call": "spike",
+     "wp": 0.051666666666666666
+    }
+   ],
+   "reason": {
+    "text": "They're playing soft, so a screen gets the ball out fast into open space: it completes about 86% of the time and is almost never sacked or picked off.",
+    "section": "prevent-defense"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Arizona got 1 first down, reached the Philadelphia 2, then scored a touchdown with 3:29 left to make it 36–38.",
+     "Philadelphia got the ball at the Philadelphia 21 with 3:29 left and threw an interception with 2:44 left.",
+     "Arizona got the ball at the Philadelphia 21 with 2:40 left, got 1 first down, reached the Philadelphia 5, then kicked a 32-yard field goal with 1:16 left to lead 39–38.",
+     "Philadelphia got the ball at the Philadelphia 35 with 1:12 left and threw an interception with 0:47 left.",
+     "Arizona got the ball at the Philadelphia 45 with 0:41 left and knelt to run out the clock.",
+     "Arizona won 39–38."
+    ],
+    "final": {
+     "home": 39,
+     "away": 38,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 30,
+    "defense": 38
+   },
+   "nflverseWp": 0.0669493675231934,
+   "nflverseWpa": 0.316691432595253,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_13_PHI_ARI-4197",
+   "gameId": "2026_13_PHI_ARI",
+   "offense": "PHI",
+   "defense": "ARI",
+   "home": "ARI",
+   "away": "PHI",
+   "date": "2026-12-06",
+   "situation": {
+    "clock": 47,
+    "running": false,
+    "down": 3,
+    "toGo": 7,
+    "ytg": 62,
+    "margin": -1,
+    "timeouts": 0,
+    "oppTimeouts": 1
+   },
+   "snapClock": 47,
+   "description": "(:47) (Shotgun) 14-J.Milton pass short middle intended for 9-M.Lemon INTERCEPTED by 1-Ma.Wilson [97-W.Nolen] at ARI 49. 1-Ma.Wilson to PHI 45 for 6 yards (87-E.Stowers).",
+   "call": "pass-middle",
+   "wpCall": 0.3,
+   "best": "pass-play-action",
+   "wpBest": 0.3,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-play-action",
+     "wp": 0.3
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.2846666666666667
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.27
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.2633333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.24333333333333335
+    },
+    {
+     "call": "run",
+     "wp": 0.208
+    },
+    {
+     "call": "spike",
+     "wp": 0.182
+    }
+   ],
+   "reason": {
+    "text": "A run fake pulls the linebackers up and opens the middle of the field: play-action completes about 59% of the time here, for 3+ yards.",
+    "section": "prevent-defense"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Philadelphia threw an interception with 0:47 left.",
+     "Arizona got the ball at the Philadelphia 45 with 0:41 left and knelt to run out the clock.",
+     "Arizona won 39–38."
+    ],
+    "final": {
+     "home": 39,
+     "away": 38,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 38,
+    "defense": 39
+   },
+   "nflverseWp": 0.325100541114807,
+   "nflverseWpa": -0.253019988536835,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_13_HOU_PIT-3917",
+   "gameId": "2026_13_HOU_PIT",
+   "offense": "PIT",
+   "defense": "HOU",
+   "home": "PIT",
+   "away": "HOU",
+   "date": "2026-12-06",
+   "situation": {
+    "clock": 3,
+    "running": false,
+    "down": 4,
+    "toGo": 13,
+    "ytg": 14,
+    "margin": 0,
+    "timeouts": 2,
+    "oppTimeouts": 0
+   },
+   "snapClock": 3,
+   "description": "(:03) 9-C.Boswell 32 yard field goal is GOOD, Center-46-C.Kuntz, Holder-19-C.Johnston.",
+   "call": "fg",
+   "wpCall": 0.9813333333333333,
+   "best": "fg",
+   "wpBest": 0.9813333333333333,
+   "cost": 0,
+   "values": [
+    {
+     "call": "fg",
+     "wp": 0.9813333333333333
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.5803333333333334
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.5653333333333334
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.562
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.5613333333333334
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.5473333333333333
+    },
+    {
+     "call": "run",
+     "wp": 0.524
+    }
+   ],
+   "reason": {
+    "text": "A 32-yard try is good about 97% of the time, and it wins it.",
+    "section": "field-goal-endgame"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Pittsburgh kicked a 32-yard field goal with 0:03 left to lead 13–10.",
+     "Pittsburgh won 13–10."
+    ],
+    "final": {
+     "home": 13,
+     "away": 10,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 10,
+    "defense": 10
+   },
+   "nflverseWp": 0.822689056396484,
+   "nflverseWpa": 0.177310943603516,
+   "lowConfidence": true
+  }
+ ]
+}

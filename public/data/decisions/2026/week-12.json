@@ -1,0 +1,1304 @@
+{
+ "season": 2026,
+ "week": 12,
+ "generatedAt": "2026-12-22T19:53:51.243Z",
+ "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
+ "games": 16,
+ "evaluated": 131,
+ "agreement": {
+  "plays": 131,
+  "meanAbsDiff": 0.06621197720763032,
+  "within10": 0.816793893129771
+ },
+ "worst": [
+  {
+   "id": "2026_12_CHI_DET-4730",
+   "gameId": "2026_12_CHI_DET",
+   "offense": "CHI",
+   "defense": "DET",
+   "home": "DET",
+   "away": "CHI",
+   "date": "2026-11-26",
+   "situation": {
+    "clock": 30,
+    "running": true,
+    "down": 1,
+    "toGo": 9,
+    "ytg": 9,
+    "margin": -3,
+    "timeouts": 1,
+    "oppTimeouts": 0
+   },
+   "snapClock": 17,
+   "description": "(:17) 4-D.Swift up the middle to DET 6 for 3 yards (55-D.Barnes).",
+   "call": "run",
+   "wpCall": 0.5286666666666666,
+   "best": "spike",
+   "wpBest": 0.6586666666666666,
+   "cost": 0.13,
+   "values": [
+    {
+     "call": "spike",
+     "wp": 0.6586666666666666
+    },
+    {
+     "call": "timeout",
+     "wp": 0.6556666666666666
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.62
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.611
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.588
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.587
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.56
+    },
+    {
+     "call": "run",
+     "wp": 0.5286666666666666
+    },
+    {
+     "call": "fg",
+     "wp": 0.49133333333333334
+    },
+    {
+     "call": "kneel",
+     "wp": 0
+    }
+   ],
+   "reason": {
+    "text": "A spike stops the clock about 10 seconds after the play and saves a timeout, at the cost of a down.",
+    "section": "spike"
+   },
+   "against": {
+    "text": "A play that ends in bounds keeps the clock running when you're short on time.",
+    "section": "clock-rules"
+   },
+   "aftermath": {
+    "story": [
+     "Chicago got 1 first down, reached the Detroit 6, then scored a touchdown with 0:09 left to lead 39–35.",
+     "Detroit got the ball at the Detroit 35 with 0:03 left, got 1 first down and ran out of time.",
+     "Chicago won 39–35."
+    ],
+    "final": {
+     "home": 35,
+     "away": 39,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.5285,
+     "drive": [
+      {
+       "result": "Field goal",
+       "share": 0.906
+      },
+      {
+       "result": "Touchdown",
+       "share": 0.076
+      }
+     ],
+     "theyGetBall": 0.9345,
+     "clockWhenTheyGetBall": 3.868378812199037,
+     "theyScore": 0.0005,
+     "keep": 0.9325,
+     "theirStart": 16.29032258064516,
+     "backAgain": 0.0045,
+     "clockBackAgain": 1.6666666666666667,
+     "theyFieldGoal": 0,
+     "theyTouchdown": 0.0005,
+     "handedOverNow": 0.004,
+     "nowClock": 12,
+     "nowStart": 8,
+     "byFirstDowns": [
+      {
+       "share": 0.9716425896201177,
+       "back": 0.004955947136563877,
+       "clock": 1.6666666666666667
+      },
+      {
+       "share": 0.026217228464419477,
+       "back": 0,
+       "clock": null
+      },
+      {
+       "share": 0.002140181915462814,
+       "back": 0,
+       "clock": null
+      },
+      {
+       "share": 0,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.6635,
+     "drive": [
+      {
+       "result": "Field goal",
+       "share": 0.555
+      },
+      {
+       "result": "Touchdown",
+       "share": 0.3885
+      },
+      {
+       "result": "Interception",
+       "share": 0.0355
+      }
+     ],
+     "theyGetBall": 0.615,
+     "clockWhenTheyGetBall": 7.587804878048781,
+     "theyScore": 0.0025,
+     "keep": 1,
+     "theirStart": 18.39252336448598,
+     "backAgain": 0.024,
+     "clockBackAgain": 3.625,
+     "theyFieldGoal": 0,
+     "theyTouchdown": 0.0025,
+     "handedOverNow": 0,
+     "nowClock": null,
+     "nowStart": null,
+     "byFirstDowns": [
+      {
+       "share": 0.7577235772357723,
+       "back": 0.05150214592274678,
+       "clock": 3.625
+      },
+      {
+       "share": 0.16829268292682928,
+       "back": 0,
+       "clock": null
+      },
+      {
+       "share": 0.07398373983739838,
+       "back": 0,
+       "clock": null
+      },
+      {
+       "share": 0,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 32,
+    "defense": 35
+   },
+   "nflverseWp": 0.536452412605286,
+   "nflverseWpa": -0.0181059241294861,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_12_PHI_DAL-4539",
+   "gameId": "2026_12_PHI_DAL",
+   "offense": "DAL",
+   "defense": "PHI",
+   "home": "DAL",
+   "away": "PHI",
+   "date": "2026-11-26",
+   "situation": {
+    "clock": 55,
+    "running": false,
+    "down": 4,
+    "toGo": 1,
+    "ytg": 39,
+    "margin": 2,
+    "timeouts": 0,
+    "oppTimeouts": 0
+   },
+   "snapClock": 55,
+   "description": "(:55) (Shotgun) 4-D.Prescott sacked at PHI 48 for -9 yards (95-T.Robinson).",
+   "call": "pass-middle",
+   "wpCall": 0.79,
+   "best": "run",
+   "wpBest": 0.8753333333333333,
+   "cost": 0.08533333333333326,
+   "values": [
+    {
+     "call": "run",
+     "wp": 0.8753333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.79
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.786
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.7726666666666666
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.772
+    },
+    {
+     "call": "fg",
+     "wp": 0.72
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.6806666666666666
+    }
+   ],
+   "reason": {
+    "text": "Going for it on 4th & 1: a first down lets you keep the ball and the clock. A punt gives them 0:55 and 0 timeouts to drive for the field goal they need, which is nearly as bad as failing here. A run is the surest way to get a yard.",
+    "section": "fourth-down"
+   },
+   "against": {
+    "text": "A pass risks an incompletion that stops the clock for them, and an interception.",
+    "section": "running-out-the-clock"
+   },
+   "aftermath": {
+    "story": [
+     "Dallas turned it over on downs with 0:55 left.",
+     "Philadelphia got the ball at the Philadelphia 48 with 0:50 left and kicked a 59-yard field goal with 0:07 left to lead 39–38.",
+     "Dallas got the ball at the Dallas 35 with 0:02 left and threw an interception with 0:02 left.",
+     "Philadelphia won 39–38."
+    ],
+    "final": {
+     "home": 38,
+     "away": 39,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.7835,
+     "drive": [
+      {
+       "result": "Ran out the clock",
+       "share": 0.543
+      },
+      {
+       "result": "Turnover on downs",
+       "share": 0.4405
+      }
+     ],
+     "theyGetBall": 0.457,
+     "clockWhenTheyGetBall": 50.32713347921226,
+     "theyScore": 0.2165,
+     "keep": 0.543,
+     "theirStart": 39.17809734513274,
+     "backAgain": 0.1835,
+     "clockBackAgain": 17.280653950953678,
+     "theyFieldGoal": 0.206,
+     "theyTouchdown": 0.0105,
+     "handedOverNow": 0.452,
+     "nowClock": 50.41703539823009,
+     "nowStart": 39.17809734513274,
+     "byFirstDowns": [
+      {
+       "share": 0.22975929978118162,
+       "back": 0.9380952380952381,
+       "clock": 22.055837563451778
+      },
+      {
+       "share": 0.5481400437636762,
+       "back": 0.29141716566866266,
+       "clock": 12.178082191780822
+      },
+      {
+       "share": 0.2100656455142232,
+       "back": 0.125,
+       "clock": 9.125
+      },
+      {
+       "share": 0.012035010940919038,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.8725,
+     "drive": [
+      {
+       "result": "Ran out the clock",
+       "share": 0.706
+      },
+      {
+       "result": "Turnover on downs",
+       "share": 0.288
+      }
+     ],
+     "theyGetBall": 0.294,
+     "clockWhenTheyGetBall": 50.91836734693877,
+     "theyScore": 0.1275,
+     "keep": 0.706,
+     "theirStart": 40.05821917808219,
+     "backAgain": 0.132,
+     "clockBackAgain": 18.12121212121212,
+     "theyFieldGoal": 0.1135,
+     "theyTouchdown": 0.014,
+     "handedOverNow": 0.292,
+     "nowClock": 50.986301369863014,
+     "nowStart": 40.05821917808219,
+     "byFirstDowns": [
+      {
+       "share": 0.282312925170068,
+       "back": 0.9759036144578314,
+       "clock": 22.24074074074074
+      },
+      {
+       "share": 0.5340136054421769,
+       "back": 0.28662420382165604,
+       "clock": 11.433333333333334
+      },
+      {
+       "share": 0.16666666666666666,
+       "back": 0.12244897959183673,
+       "clock": 12.666666666666666
+      },
+      {
+       "share": 0.017006802721088437,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 38,
+    "defense": 36
+   },
+   "nflverseWp": 0.939256191253662,
+   "nflverseWpa": -0.36540088057518,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_12_KC_BUF-3599",
+   "gameId": "2026_12_KC_BUF",
+   "offense": "KC",
+   "defense": "BUF",
+   "home": "BUF",
+   "away": "KC",
+   "date": "2026-11-26",
+   "situation": {
+    "clock": 107,
+    "running": false,
+    "down": 4,
+    "toGo": 10,
+    "ytg": 91,
+    "margin": 0,
+    "timeouts": 3,
+    "oppTimeouts": 3
+   },
+   "snapClock": 107,
+   "description": "(1:47) 14-M.Araiza punts 38 yards to KC 47, Center-41-J.Winchester, out of bounds.",
+   "call": "punt",
+   "wpCall": 0.25366666666666665,
+   "best": "pass-deep",
+   "wpBest": 0.329,
+   "cost": 0.07533333333333336,
+   "values": [
+    {
+     "call": "pass-deep",
+     "wp": 0.329
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.302
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.2936666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.2803333333333333
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.2653333333333333
+    },
+    {
+     "call": "punt",
+     "wp": 0.25366666666666665
+    },
+    {
+     "call": "run",
+     "wp": 0.223
+    }
+   ],
+   "reason": {
+    "text": "You need a big play: 91 yards with 1:47 left is too far to go in small chunks. A deep pass completes about 30% of the time, for 20+ yards.",
+    "section": "play-model"
+   },
+   "against": {
+    "text": "Punting gives the ball back when you need to score.",
+    "section": "fourth-down"
+   },
+   "aftermath": {
+    "story": [
+     "Kansas City punted 38 yards to the Kansas City 47 with 1:47 left.",
+     "Buffalo punted 46 yards to the Kansas City 11 with 0:38 left.",
+     "Kansas City punted 45 yards to the Kansas City 39 with 0:15 left.",
+     "Buffalo kicked a 57-yard field goal with 0:04 left to lead 13–10.",
+     "Buffalo won 13–10."
+    ],
+    "final": {
+     "home": 13,
+     "away": 10,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.24975,
+     "drive": [
+      {
+       "result": "Punt",
+       "share": 1
+      }
+     ],
+     "theyGetBall": 1,
+     "clockWhenTheyGetBall": 100,
+     "theyScore": 0.593,
+     "keep": 0,
+     "theirStart": 47,
+     "backAgain": 0.6805,
+     "clockBackAgain": 45.29982039350151,
+     "theyFieldGoal": 0.456,
+     "theyTouchdown": 0.137,
+     "handedOverNow": 1,
+     "nowClock": 100,
+     "nowStart": 47,
+     "byFirstDowns": [
+      {
+       "share": 0.301,
+       "back": 1,
+       "clock": 60.55813953488372
+      },
+      {
+       "share": 0.2085,
+       "back": 0.9976019184652278,
+       "clock": 39.991987179487175
+      },
+      {
+       "share": 0.2805,
+       "back": 0.45989304812834225,
+       "clock": 26.49031007751938
+      },
+      {
+       "share": 0.21,
+       "back": 0.20238095238095238,
+       "clock": 20.304575163398695
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.331,
+     "drive": [
+      {
+       "result": "Turnover on downs",
+       "share": 0.688
+      },
+      {
+       "result": "Field goal",
+       "share": 0.1085
+      },
+      {
+       "result": "Punt",
+       "share": 0.074
+      },
+      {
+       "result": "Interception",
+       "share": 0.0695
+      }
+     ],
+     "theyGetBall": 0.921,
+     "clockWhenTheyGetBall": 89.45858969718903,
+     "theyScore": 0.7415,
+     "keep": 0.255,
+     "theirStart": 81.88011695906432,
+     "backAgain": 0.8095,
+     "clockBackAgain": 76.30529819504497,
+     "theyFieldGoal": 0.3385,
+     "theyTouchdown": 0.403,
+     "handedOverNow": 0.7425,
+     "nowClock": 100.98855218855219,
+     "nowStart": 90.54612794612795,
+     "byFirstDowns": [
+      {
+       "share": 0.8659066232356135,
+       "back": 0.941692789968652,
+       "clock": 79.85600680574049
+      },
+      {
+       "share": 0.05157437567861021,
+       "back": 0.6105263157894737,
+       "clock": 35.47701149425288
+      },
+      {
+       "share": 0.0499457111834962,
+       "back": 0.5217391304347826,
+       "clock": 26.72685185185185
+      },
+      {
+       "share": 0.03257328990228013,
+       "back": 0.18333333333333332,
+       "clock": 23.09090909090909
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 10,
+    "defense": 10
+   },
+   "nflverseWp": 0.365118801593781,
+   "nflverseWpa": -0.0671895146369934,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_12_SEA_SF-4004",
+   "gameId": "2026_12_SEA_SF",
+   "offense": "SEA",
+   "defense": "SF",
+   "home": "SF",
+   "away": "SEA",
+   "date": "2026-11-29",
+   "situation": {
+    "clock": 106,
+    "running": true,
+    "down": 4,
+    "toGo": 14,
+    "ytg": 65,
+    "margin": -3,
+    "timeouts": 3,
+    "oppTimeouts": 2
+   },
+   "snapClock": 91,
+   "description": "(1:31) 4-M.Dickson punts 44 yards to SF 21, Center-38-B.Russell, fair catch by 4-J.Cowing.",
+   "call": "punt",
+   "wpCall": 0.104,
+   "best": "pass-deep",
+   "wpBest": 0.16933333333333334,
+   "cost": 0.06533333333333334,
+   "values": [
+    {
+     "call": "pass-deep",
+     "wp": 0.16933333333333334
+    },
+    {
+     "call": "timeout",
+     "wp": 0.16566666666666666
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.14733333333333334
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.11766666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.114
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.11233333333333333
+    },
+    {
+     "call": "punt",
+     "wp": 0.104
+    },
+    {
+     "call": "run",
+     "wp": 0.08166666666666667
+    }
+   ],
+   "reason": {
+    "text": "You need a big play: 65 yards with 1:46 left is too far to go in small chunks. A deep pass completes about 28% of the time, for 20+ yards.",
+    "section": "prevent-defense"
+   },
+   "against": {
+    "text": "Punting gives the ball back when you need to score.",
+    "section": "fourth-down"
+   },
+   "aftermath": {
+    "story": [
+     "Seattle punted 44 yards to the San Francisco 21 with 1:31 left.",
+     "San Francisco punted 54 yards to the Seattle 22 with 1:10 left.",
+     "Seattle got 1 first down and threw an interception with 0:15 left.",
+     "San Francisco got the ball at the San Francisco 48 with 0:08 left and knelt to run out the clock.",
+     "San Francisco won 20–17."
+    ],
+    "final": {
+     "home": 20,
+     "away": 17,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.1035,
+     "drive": [
+      {
+       "result": "Punt",
+       "share": 1
+      }
+     ],
+     "theyGetBall": 1,
+     "clockWhenTheyGetBall": 84,
+     "theyScore": 0,
+     "keep": 0,
+     "theirStart": 21,
+     "backAgain": 0.4885,
+     "clockBackAgain": 61.283520982599796,
+     "theyFieldGoal": 0,
+     "theyTouchdown": 0,
+     "handedOverNow": 1,
+     "nowClock": 84,
+     "nowStart": 21,
+     "byFirstDowns": [
+      {
+       "share": 0.4425,
+       "back": 1,
+       "clock": 64.43841807909604
+      },
+      {
+       "share": 0.492,
+       "back": 0.09247967479674797,
+       "clock": 31.197802197802197
+      },
+      {
+       "share": 0.0625,
+       "back": 0.008,
+       "clock": 7
+      },
+      {
+       "share": 0.003,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.1705,
+     "drive": [
+      {
+       "result": "Turnover on downs",
+       "share": 0.691
+      },
+      {
+       "result": "Field goal",
+       "share": 0.153
+      },
+      {
+       "result": "Interception",
+       "share": 0.078
+      },
+      {
+       "result": "Touchdown",
+       "share": 0.051
+      }
+     ],
+     "theyGetBall": 0.8675,
+     "clockWhenTheyGetBall": 74.52142170989431,
+     "theyScore": 0.047,
+     "keep": 0.236,
+     "theirStart": 62.678182981445936,
+     "backAgain": 0.2705,
+     "clockBackAgain": 57.91497227356747,
+     "theyFieldGoal": 0.0225,
+     "theyTouchdown": 0.0245,
+     "handedOverNow": 0.7585,
+     "nowClock": 81.99340804218853,
+     "nowStart": 63.636783124588,
+     "byFirstDowns": [
+      {
+       "share": 0.3314121037463977,
+       "back": 0.8069565217391305,
+       "clock": 61.63817049808429
+      },
+      {
+       "share": 0.5878962536023055,
+       "back": 0.06372549019607843,
+       "clock": 36.707692307692305
+      },
+      {
+       "share": 0.06801152737752161,
+       "back": 0.06779661016949153,
+       "clock": 31.73611111111111
+      },
+      {
+       "share": 0.012680115273775217,
+       "back": 0.18181818181818182,
+       "clock": 23
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 17,
+    "defense": 20
+   },
+   "nflverseWp": 0.179566293954849,
+   "nflverseWpa": -0.12178173661232,
+   "lowConfidence": false
+  }
+ ],
+ "notable": [
+  {
+   "id": "2026_12_PHI_DAL-4781",
+   "gameId": "2026_12_PHI_DAL",
+   "offense": "PHI",
+   "defense": "DAL",
+   "home": "DAL",
+   "away": "PHI",
+   "date": "2026-11-26",
+   "situation": {
+    "clock": 7,
+    "running": false,
+    "down": 4,
+    "toGo": 10,
+    "ytg": 41,
+    "margin": -2,
+    "timeouts": 0,
+    "oppTimeouts": 0
+   },
+   "snapClock": 7,
+   "description": "(:07) 4-J.Elliott 59 yard field goal is GOOD, Center-41-R.Underwood, Holder-10-B.Mann.",
+   "call": "fg",
+   "wpCall": 0.5933333333333334,
+   "best": "fg",
+   "wpBest": 0.5933333333333334,
+   "cost": 0,
+   "values": [
+    {
+     "call": "fg",
+     "wp": 0.5933333333333334
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.08066666666666666
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.048666666666666664
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.036
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.026
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.01
+    },
+    {
+     "call": "run",
+     "wp": 0.007333333333333333
+    },
+    {
+     "call": "punt",
+     "wp": 0
+    }
+   ],
+   "reason": {
+    "text": "A 59-yard try is good about 58% of the time, and it wins it.",
+    "section": "field-goal-endgame"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Philadelphia kicked a 59-yard field goal with 0:07 left to lead 39–38.",
+     "Dallas got the ball at the Dallas 35 with 0:02 left and threw an interception with 0:02 left.",
+     "Philadelphia won 39–38."
+    ],
+    "final": {
+     "home": 38,
+     "away": 39,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 36,
+    "defense": 38
+   },
+   "nflverseWp": 0.255213409662247,
+   "nflverseWpa": 0.473428696393967,
+   "lowConfidence": true
+  },
+  {
+   "id": "2026_12_CHI_DET-4782",
+   "gameId": "2026_12_CHI_DET",
+   "offense": "CHI",
+   "defense": "DET",
+   "home": "DET",
+   "away": "CHI",
+   "date": "2026-11-26",
+   "situation": {
+    "clock": 9,
+    "running": false,
+    "down": 3,
+    "toGo": 6,
+    "ytg": 6,
+    "margin": -3,
+    "timeouts": 0,
+    "oppTimeouts": 0
+   },
+   "snapClock": 9,
+   "description": "(:09) (Shotgun) 18-C.Williams pass short right to 15-R.Odunze for 6 yards, TOUCHDOWN. The Replay Official reviewed the pass completion ruling, and the play was Upheld. The ruling on the field stands.",
+   "call": "pass-sideline",
+   "wpCall": 0.5933333333333334,
+   "best": "pass-middle",
+   "wpBest": 0.5933333333333334,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.5933333333333334
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.5596666666666666
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.5576666666666666
+    },
+    {
+     "call": "fg",
+     "wp": 0.49433333333333335
+    },
+    {
+     "call": "spike",
+     "wp": 0.49433333333333335
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.4746666666666667
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.44366666666666665
+    },
+    {
+     "call": "run",
+     "wp": 0.12966666666666668
+    }
+   ],
+   "reason": {
+    "text": "Coverage tightens in the red zone, but a quick throw over the middle still completes about 46% of the time from the 6.",
+    "section": "red-zone"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Chicago got 1 first down and scored a touchdown with 0:09 left to lead 39–35.",
+     "Detroit got the ball at the Detroit 35 with 0:03 left, got 1 first down and ran out of time.",
+     "Chicago won 39–35."
+    ],
+    "final": {
+     "home": 35,
+     "away": 39,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 32,
+    "defense": 35
+   },
+   "nflverseWp": 0.516050159931183,
+   "nflverseWpa": 0.392022916352302,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_12_PHI_DAL-4539",
+   "gameId": "2026_12_PHI_DAL",
+   "offense": "DAL",
+   "defense": "PHI",
+   "home": "DAL",
+   "away": "PHI",
+   "date": "2026-11-26",
+   "situation": {
+    "clock": 55,
+    "running": false,
+    "down": 4,
+    "toGo": 1,
+    "ytg": 39,
+    "margin": 2,
+    "timeouts": 0,
+    "oppTimeouts": 0
+   },
+   "snapClock": 55,
+   "description": "(:55) (Shotgun) 4-D.Prescott sacked at PHI 48 for -9 yards (95-T.Robinson).",
+   "call": "pass-middle",
+   "wpCall": 0.79,
+   "best": "run",
+   "wpBest": 0.8753333333333333,
+   "cost": 0.08533333333333326,
+   "values": [
+    {
+     "call": "run",
+     "wp": 0.8753333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.79
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.786
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.7726666666666666
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.772
+    },
+    {
+     "call": "fg",
+     "wp": 0.72
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.6806666666666666
+    }
+   ],
+   "reason": {
+    "text": "Going for it on 4th & 1: a first down lets you keep the ball and the clock. A punt gives them 0:55 and 0 timeouts to drive for the field goal they need, which is nearly as bad as failing here. A run is the surest way to get a yard.",
+    "section": "fourth-down"
+   },
+   "against": {
+    "text": "A pass risks an incompletion that stops the clock for them, and an interception.",
+    "section": "running-out-the-clock"
+   },
+   "aftermath": {
+    "story": [
+     "Dallas turned it over on downs with 0:55 left.",
+     "Philadelphia got the ball at the Philadelphia 48 with 0:50 left and kicked a 59-yard field goal with 0:07 left to lead 39–38.",
+     "Dallas got the ball at the Dallas 35 with 0:02 left and threw an interception with 0:02 left.",
+     "Philadelphia won 39–38."
+    ],
+    "final": {
+     "home": 38,
+     "away": 39,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.7835,
+     "drive": [
+      {
+       "result": "Ran out the clock",
+       "share": 0.543
+      },
+      {
+       "result": "Turnover on downs",
+       "share": 0.4405
+      }
+     ],
+     "theyGetBall": 0.457,
+     "clockWhenTheyGetBall": 50.32713347921226,
+     "theyScore": 0.2165,
+     "keep": 0.543,
+     "theirStart": 39.17809734513274,
+     "backAgain": 0.1835,
+     "clockBackAgain": 17.280653950953678,
+     "theyFieldGoal": 0.206,
+     "theyTouchdown": 0.0105,
+     "handedOverNow": 0.452,
+     "nowClock": 50.41703539823009,
+     "nowStart": 39.17809734513274,
+     "byFirstDowns": [
+      {
+       "share": 0.22975929978118162,
+       "back": 0.9380952380952381,
+       "clock": 22.055837563451778
+      },
+      {
+       "share": 0.5481400437636762,
+       "back": 0.29141716566866266,
+       "clock": 12.178082191780822
+      },
+      {
+       "share": 0.2100656455142232,
+       "back": 0.125,
+       "clock": 9.125
+      },
+      {
+       "share": 0.012035010940919038,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.8725,
+     "drive": [
+      {
+       "result": "Ran out the clock",
+       "share": 0.706
+      },
+      {
+       "result": "Turnover on downs",
+       "share": 0.288
+      }
+     ],
+     "theyGetBall": 0.294,
+     "clockWhenTheyGetBall": 50.91836734693877,
+     "theyScore": 0.1275,
+     "keep": 0.706,
+     "theirStart": 40.05821917808219,
+     "backAgain": 0.132,
+     "clockBackAgain": 18.12121212121212,
+     "theyFieldGoal": 0.1135,
+     "theyTouchdown": 0.014,
+     "handedOverNow": 0.292,
+     "nowClock": 50.986301369863014,
+     "nowStart": 40.05821917808219,
+     "byFirstDowns": [
+      {
+       "share": 0.282312925170068,
+       "back": 0.9759036144578314,
+       "clock": 22.24074074074074
+      },
+      {
+       "share": 0.5340136054421769,
+       "back": 0.28662420382165604,
+       "clock": 11.433333333333334
+      },
+      {
+       "share": 0.16666666666666666,
+       "back": 0.12244897959183673,
+       "clock": 12.666666666666666
+      },
+      {
+       "share": 0.017006802721088437,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 38,
+    "defense": 36
+   },
+   "nflverseWp": 0.939256191253662,
+   "nflverseWpa": -0.36540088057518,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_12_PHI_DAL-4818",
+   "gameId": "2026_12_PHI_DAL",
+   "offense": "DAL",
+   "defense": "PHI",
+   "home": "DAL",
+   "away": "PHI",
+   "date": "2026-11-26",
+   "situation": {
+    "clock": 2,
+    "running": false,
+    "down": 1,
+    "toGo": 10,
+    "ytg": 65,
+    "margin": -1,
+    "timeouts": 0,
+    "oppTimeouts": 0
+   },
+   "snapClock": 2,
+   "description": "(:02) (Shotgun) 4-D.Prescott pass deep left intended for 3-G.Pickens INTERCEPTED by 24-A.Mukuba at PHI 28. 24-A.Mukuba ran ob at PHI 28 for no gain.",
+   "call": "pass-deep",
+   "wpCall": 0.006,
+   "best": "pass-play-action",
+   "wpBest": 0.004,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-deep",
+     "wp": 0.006
+    },
+    {
+     "call": "spike",
+     "wp": 0.006
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.004
+    },
+    {
+     "call": "run",
+     "wp": 0
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0
+    }
+   ],
+   "reason": {
+    "text": "A run fake pulls the linebackers up and opens the middle of the field: play-action completes about 59% of the time here, for 3+ yards.",
+    "section": "prevent-defense"
+   },
+   "against": {
+    "text": "They're ahead late and playing prevent, with safeties deep: a deep pass completes only about 28% of the time and is picked off about 8%. Shorter throws were the better bet.",
+    "section": "prevent-defense"
+   },
+   "aftermath": {
+    "story": [
+     "Dallas threw an interception with 0:02 left.",
+     "Philadelphia won 39–38."
+    ],
+    "final": {
+     "home": 38,
+     "away": 39,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 38,
+    "defense": 39
+   },
+   "nflverseWp": 0.282654076814652,
+   "nflverseWpa": -0.282654076814652,
+   "lowConfidence": true
+  },
+  {
+   "id": "2026_12_BAL_HOU-3831",
+   "gameId": "2026_12_BAL_HOU",
+   "offense": "HOU",
+   "defense": "BAL",
+   "home": "HOU",
+   "away": "BAL",
+   "date": "2026-11-29",
+   "situation": {
+    "clock": 205,
+    "running": true,
+    "down": 1,
+    "toGo": 10,
+    "ytg": 32,
+    "margin": -7,
+    "timeouts": 3,
+    "oppTimeouts": 2
+   },
+   "snapClock": 187,
+   "description": "(3:07) (Shotgun) 7-C.Stroud pass deep left to 18-M.Harrison for 32 yards, TOUCHDOWN.",
+   "call": "pass-play-action",
+   "wpCall": 0.239,
+   "best": "pass-play-action",
+   "wpBest": 0.23633333333333334,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-deep",
+     "wp": 0.239
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.23633333333333334
+    },
+    {
+     "call": "timeout",
+     "wp": 0.23633333333333334
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.23233333333333334
+    },
+    {
+     "call": "run",
+     "wp": 0.23033333333333333
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.22766666666666666
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.21733333333333332
+    },
+    {
+     "call": "spike",
+     "wp": 0.20966666666666667
+    },
+    {
+     "call": "fg",
+     "wp": 0.12
+    }
+   ],
+   "reason": {
+    "text": "A run fake pulls the linebackers up and opens the middle of the field: play-action completes about 59% of the time here, for 3+ yards.",
+    "section": "prevent-defense"
+   },
+   "against": {
+    "text": "They're ahead late and playing prevent, with safeties deep: a deep pass completes only about 28% of the time and is picked off about 8%. Shorter throws were the better bet.",
+    "section": "prevent-defense"
+   },
+   "aftermath": {
+    "story": [
+     "Houston got 1 first down and scored a touchdown with 3:07 left to tie it at 23.",
+     "Baltimore got the ball at the Baltimore 28 with 3:00 left, got 3 first downs, reached the Houston 23, then missed a 41-yard field goal with 0:16 left.",
+     "Houston got the ball at the Houston 35 with 0:12 left and ran out the clock.",
+     "The game went to overtime.",
+     "Baltimore got the ball at the Baltimore 30 with 10:00 left in overtime and punted 40 yards to the Houston 16 with 7:41 left in overtime.",
+     "Houston got 2 first downs, reached the Baltimore 38, then kicked a 57-yard field goal with 4:35 left in overtime to lead 26–23.",
+     "Houston won 26–23 in overtime."
+    ],
+    "final": {
+     "home": 26,
+     "away": 23,
+     "overtime": true
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 16,
+    "defense": 23
+   },
+   "nflverseWp": 0.236013099551201,
+   "nflverseWpa": 0.274178900208771,
+   "lowConfidence": false
+  }
+ ]
+}

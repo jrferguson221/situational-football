@@ -1,0 +1,814 @@
+{
+ "season": 2026,
+ "week": 14,
+ "generatedAt": "2026-12-22T19:53:51.243Z",
+ "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
+ "games": 15,
+ "evaluated": 115,
+ "agreement": {
+  "plays": 115,
+  "meanAbsDiff": 0.07285794406878779,
+  "within10": 0.7913043478260869
+ },
+ "worst": [
+  {
+   "id": "2026_14_MIN_NE-3739",
+   "gameId": "2026_14_MIN_NE",
+   "offense": "MIN",
+   "defense": "NE",
+   "home": "NE",
+   "away": "MIN",
+   "date": "2026-12-10",
+   "situation": {
+    "clock": 256,
+    "running": false,
+    "down": 4,
+    "toGo": 2,
+    "ytg": 61,
+    "margin": 1,
+    "timeouts": 1,
+    "oppTimeouts": 3
+   },
+   "snapClock": 256,
+   "description": "(4:16) 19-B.Thorson punts 58 yards to NE 3, Center-42-A.DePaola, downed by MIN-13-T.Felton.",
+   "call": "punt",
+   "wpCall": 0.43866666666666665,
+   "best": "pass-middle",
+   "wpBest": 0.575,
+   "cost": 0.1363333333333333,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.575
+    },
+    {
+     "call": "run",
+     "wp": 0.5573333333333333
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.5566666666666666
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.547
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.5123333333333333
+    },
+    {
+     "call": "punt",
+     "wp": 0.43866666666666665
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.43833333333333335
+    }
+   ],
+   "reason": {
+    "text": "Going for it on 4th & 2: a first down lets you keep the ball and the clock. A punt gives them 4:16 and 3 timeouts to drive for the field goal they need, which is nearly as bad as failing here. A pass over the middle completes about 65% of the time.",
+    "section": "fourth-down"
+   },
+   "against": {
+    "text": "Punting gives them the ball back with 4:16 left and 3 timeouts: time to drive for the field goal they need.",
+    "section": "fourth-down"
+   },
+   "aftermath": {
+    "story": [
+     "Minnesota punted 58 yards to the New England 3 with 4:16 left.",
+     "New England punted 56 yards to the Minnesota 29 with 1:56 left.",
+     "Minnesota punted 48 yards to the New England 23 with 1:30 left.",
+     "New England got 1 first down and threw an interception with 0:47 left.",
+     "Minnesota got the ball at the New England 45 with 0:38 left and knelt to run out the clock.",
+     "Minnesota won 10–9."
+    ],
+    "final": {
+     "home": 9,
+     "away": 10,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.43575,
+     "drive": [
+      {
+       "result": "Punt",
+       "share": 1
+      }
+     ],
+     "theyGetBall": 1,
+     "clockWhenTheyGetBall": 249,
+     "theyScore": 0.508,
+     "keep": 0,
+     "theirStart": 17,
+     "backAgain": 0.696,
+     "clockBackAgain": 117.89337217965098,
+     "theyFieldGoal": 0.356,
+     "theyTouchdown": 0.152,
+     "handedOverNow": 1,
+     "nowClock": 249,
+     "nowStart": 17,
+     "byFirstDowns": [
+      {
+       "share": 0.1685,
+       "back": 1,
+       "clock": 204.14836795252225
+      },
+      {
+       "share": 0.156,
+       "back": 1,
+       "clock": 157.8301282051282
+      },
+      {
+       "share": 0.1105,
+       "back": 0.995475113122172,
+       "clock": 105.51818181818182
+      },
+      {
+       "share": 0.565,
+       "back": 0.46283185840707963,
+       "clock": 43.695170313717135
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.56725,
+     "drive": [
+      {
+       "result": "Turnover on downs",
+       "share": 0.568
+      },
+      {
+       "result": "Ran out the clock",
+       "share": 0.2595
+      },
+      {
+       "result": "Punt",
+       "share": 0.0655
+      },
+      {
+       "result": "Interception",
+       "share": 0.038
+      }
+     ],
+     "theyGetBall": 0.7405,
+     "clockWhenTheyGetBall": 207.2255232950709,
+     "theyScore": 0.4675,
+     "keep": 0.5595,
+     "theirStart": 49.426406926406926,
+     "backAgain": 0.539,
+     "clockBackAgain": 89.91944959802105,
+     "theyFieldGoal": 0.272,
+     "theyTouchdown": 0.1955,
+     "handedOverNow": 0.4405,
+     "nowClock": 250.99772985244041,
+     "nowStart": 61.05902383654938,
+     "byFirstDowns": [
+      {
+       "share": 0.19581363943281566,
+       "back": 0.9862068965517241,
+       "clock": 147.53846153846155
+      },
+      {
+       "share": 0.22822417285617827,
+       "back": 0.9053254437869822,
+       "clock": 95.08496732026144
+      },
+      {
+       "share": 0.24983119513841998,
+       "back": 0.6648648648648648,
+       "clock": 61.60704607046068
+      },
+      {
+       "share": 0.3261309925725861,
+       "back": 0.4968944099378882,
+       "clock": 43.690972222222214
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 10,
+    "defense": 9
+   },
+   "nflverseWp": 0.606094896793366,
+   "nflverseWpa": -0.0590347945690155,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_14_MIN_NE-4003",
+   "gameId": "2026_14_MIN_NE",
+   "offense": "NE",
+   "defense": "MIN",
+   "home": "NE",
+   "away": "MIN",
+   "date": "2026-12-10",
+   "situation": {
+    "clock": 116,
+    "running": false,
+    "down": 4,
+    "toGo": 15,
+    "ytg": 85,
+    "margin": -1,
+    "timeouts": 3,
+    "oppTimeouts": 1
+   },
+   "snapClock": 116,
+   "description": "(1:56) 19-M.Wishnowsky punts 56 yards to MIN 29, Center-47-J.Ashby, fair catch by 13-T.Felton.",
+   "call": "punt",
+   "wpCall": 0.16033333333333333,
+   "best": "pass-deep",
+   "wpBest": 0.25566666666666665,
+   "cost": 0.09533333333333333,
+   "values": [
+    {
+     "call": "pass-deep",
+     "wp": 0.25566666666666665
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.217
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.17933333333333334
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.17666666666666667
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.169
+    },
+    {
+     "call": "punt",
+     "wp": 0.16033333333333333
+    },
+    {
+     "call": "run",
+     "wp": 0.127
+    }
+   ],
+   "reason": {
+    "text": "You need a big play: 85 yards with 1:56 left is too far to go in small chunks. A deep pass completes about 28% of the time, for 20+ yards.",
+    "section": "prevent-defense"
+   },
+   "against": {
+    "text": "Punting gives the ball back when you need to score.",
+    "section": "fourth-down"
+   },
+   "aftermath": {
+    "story": [
+     "New England punted 56 yards to the Minnesota 29 with 1:56 left.",
+     "Minnesota punted 48 yards to the New England 23 with 1:30 left.",
+     "New England got 1 first down and threw an interception with 0:47 left.",
+     "Minnesota got the ball at the New England 45 with 0:38 left and knelt to run out the clock.",
+     "Minnesota won 10–9."
+    ],
+    "final": {
+     "home": 9,
+     "away": 10,
+     "overtime": false
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.1585,
+     "drive": [
+      {
+       "result": "Punt",
+       "share": 1
+      }
+     ],
+     "theyGetBall": 1,
+     "clockWhenTheyGetBall": 109,
+     "theyScore": 0.01,
+     "keep": 0,
+     "theirStart": 41,
+     "backAgain": 0.4815,
+     "clockBackAgain": 79.865005192108,
+     "theyFieldGoal": 0.003,
+     "theyTouchdown": 0.007,
+     "handedOverNow": 1,
+     "nowClock": 109,
+     "nowStart": 41,
+     "byFirstDowns": [
+      {
+       "share": 0.4005,
+       "back": 1,
+       "clock": 89.64169787765293
+      },
+      {
+       "share": 0.301,
+       "back": 0.26245847176079734,
+       "clock": 30.59493670886076
+      },
+      {
+       "share": 0.256,
+       "back": 0.0078125,
+       "clock": 68.25
+      },
+      {
+       "share": 0.0425,
+       "back": 0,
+       "clock": null
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.25325,
+     "drive": [
+      {
+       "result": "Turnover on downs",
+       "share": 0.7225
+      },
+      {
+       "result": "Field goal",
+       "share": 0.1395
+      },
+      {
+       "result": "Interception",
+       "share": 0.0815
+      }
+     ],
+     "theyGetBall": 0.859,
+     "clockWhenTheyGetBall": 102.43820333721382,
+     "theyScore": 0.375,
+     "keep": 0.241,
+     "theirStart": 80.82199270959903,
+     "backAgain": 0.5735,
+     "clockBackAgain": 81.22507991862831,
+     "theyFieldGoal": 0.084,
+     "theyTouchdown": 0.291,
+     "handedOverNow": 0.7585,
+     "nowClock": 109.99340804218853,
+     "nowStart": 83.636783124588,
+     "byFirstDowns": [
+      {
+       "share": 0.49068684516880096,
+       "back": 0.9134045077105575,
+       "clock": 89.20800865800865
+      },
+      {
+       "share": 0.4662398137369034,
+       "back": 0.4581772784019975,
+       "clock": 65.97956403269755
+      },
+      {
+       "share": 0.034924330616996506,
+       "back": 0.13333333333333333,
+       "clock": 27.6875
+      },
+      {
+       "share": 0.008149010477299184,
+       "back": 0.14285714285714285,
+       "clock": 19.5
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 9,
+    "defense": 10
+   },
+   "nflverseWp": 0.342910349369049,
+   "nflverseWpa": -0.142230212688446,
+   "lowConfidence": false
+  }
+ ],
+ "notable": [
+  {
+   "id": "2026_14_TB_BAL-4456",
+   "gameId": "2026_14_TB_BAL",
+   "offense": "TB",
+   "defense": "BAL",
+   "home": "BAL",
+   "away": "TB",
+   "date": "2026-12-13",
+   "situation": {
+    "clock": 7,
+    "running": false,
+    "down": 4,
+    "toGo": 10,
+    "ytg": 10,
+    "margin": -5,
+    "timeouts": 0,
+    "oppTimeouts": 0
+   },
+   "snapClock": 7,
+   "description": "(:07) (Shotgun) 6-B.Mayfield pass short left to 88-C.Otton for 10 yards, TOUCHDOWN. The Replay Official reviewed the pass completion ruling, and the play was Upheld. The ruling on the field stands.",
+   "call": "pass-sideline",
+   "wpCall": 0.24,
+   "best": "pass-play-action",
+   "wpBest": 0.24,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-play-action",
+     "wp": 0.24
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.226
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.174
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.17133333333333334
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.13733333333333334
+    },
+    {
+     "call": "run",
+     "wp": 0.06666666666666667
+    },
+    {
+     "call": "fg",
+     "wp": 0.0013333333333333333
+    }
+   ],
+   "reason": {
+    "text": "A run fake pulls the linebackers up and opens the middle of the field: play-action completes about 47% of the time here, for 3+ yards.",
+    "section": "play-model"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Tampa Bay got 1 first down and scored a touchdown with 0:07 left to lead 33–32.",
+     "Tampa Bay won 33–32."
+    ],
+    "final": {
+     "home": 32,
+     "away": 33,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 27,
+    "defense": 32
+   },
+   "nflverseWp": 0.319880932569504,
+   "nflverseWpa": 0.680119067430496,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_14_MIN_NE-4241",
+   "gameId": "2026_14_MIN_NE",
+   "offense": "NE",
+   "defense": "MIN",
+   "home": "NE",
+   "away": "MIN",
+   "date": "2026-12-10",
+   "situation": {
+    "clock": 47,
+    "running": false,
+    "down": 2,
+    "toGo": 10,
+    "ytg": 57,
+    "margin": -1,
+    "timeouts": 1,
+    "oppTimeouts": 0
+   },
+   "snapClock": 47,
+   "description": "(:47) (Shotgun) 16-T.DeVito pass deep right intended for 86-E.Chism INTERCEPTED by 29-Jac.Thomas (7-B.Murphy) at MIN 41. 29-Jac.Thomas to NE 45 for 14 yards.",
+   "call": "pass-sideline",
+   "wpCall": 0.506,
+   "best": "pass-middle",
+   "wpBest": 0.506,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.506
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.506
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.499
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.488
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.462
+    },
+    {
+     "call": "run",
+     "wp": 0.44533333333333336
+    },
+    {
+     "call": "spike",
+     "wp": 0.4053333333333333
+    }
+   ],
+   "reason": {
+    "text": "They're ahead late, so they're playing prevent: deep and soft. Throws over the middle complete about 65% of the time against it.",
+    "section": "prevent-defense"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "New England threw an interception with 0:47 left.",
+     "Minnesota got the ball at the New England 45 with 0:38 left and knelt to run out the clock.",
+     "Minnesota won 10–9."
+    ],
+    "final": {
+     "home": 9,
+     "away": 10,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 9,
+    "defense": 10
+   },
+   "nflverseWp": 0.488698124885559,
+   "nflverseWpa": -0.395346283912659,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_14_DEN_NYJ-4593",
+   "gameId": "2026_14_DEN_NYJ",
+   "offense": "DEN",
+   "defense": "NYJ",
+   "home": "NYJ",
+   "away": "DEN",
+   "date": "2026-12-13",
+   "situation": {
+    "clock": 3,
+    "running": false,
+    "down": 3,
+    "toGo": 11,
+    "ytg": 21,
+    "margin": -1,
+    "timeouts": 0,
+    "oppTimeouts": 0
+   },
+   "snapClock": 3,
+   "description": "(:03) 3-W.Lutz 39 yard field goal is GOOD, Center-48-M.Fraboni, Holder-16-J.Crawshaw.",
+   "call": "fg",
+   "wpCall": 0.8733333333333333,
+   "best": "fg",
+   "wpBest": 0.8733333333333333,
+   "cost": 0,
+   "values": [
+    {
+     "call": "fg",
+     "wp": 0.8733333333333333
+    },
+    {
+     "call": "spike",
+     "wp": 0.8733333333333333
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.10533333333333333
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.10266666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.059333333333333335
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.058
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.056666666666666664
+    },
+    {
+     "call": "run",
+     "wp": 0.022
+    }
+   ],
+   "reason": {
+    "text": "A 39-yard try is good about 88% of the time, and it wins it.",
+    "section": "field-goal-endgame"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Denver kicked a 39-yard field goal with 0:03 left to lead 24–22.",
+     "Denver won 24–22."
+    ],
+    "final": {
+     "home": 22,
+     "away": 24,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 21,
+    "defense": 22
+   },
+   "nflverseWp": 0.611005961894989,
+   "nflverseWpa": 0.388994038105011,
+   "lowConfidence": true
+  },
+  {
+   "id": "2026_14_KC_CIN-4007",
+   "gameId": "2026_14_KC_CIN",
+   "offense": "KC",
+   "defense": "CIN",
+   "home": "CIN",
+   "away": "KC",
+   "date": "2026-12-13",
+   "situation": {
+    "clock": 239,
+    "running": false,
+    "down": 3,
+    "toGo": 4,
+    "ytg": 4,
+    "margin": -3,
+    "timeouts": 2,
+    "oppTimeouts": 2
+   },
+   "snapClock": 239,
+   "description": "(3:59) (Shotgun) 15-P.Mahomes pass short middle intended for 87-T.Kelce INTERCEPTED by 6-B.Cook at CIN -9. Touchback.",
+   "call": "pass-middle",
+   "wpCall": 0.476,
+   "best": "run",
+   "wpBest": 0.47533333333333333,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-play-action",
+     "wp": 0.476
+    },
+    {
+     "call": "run",
+     "wp": 0.47533333333333333
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.472
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.469
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.44066666666666665
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.4056666666666667
+    },
+    {
+     "call": "spike",
+     "wp": 0.37466666666666665
+    },
+    {
+     "call": "fg",
+     "wp": 0.373
+    }
+   ],
+   "reason": {
+    "text": "At the 4, the defense packs the line, but a run still scores about 23% of the time from here, with little risk of a turnover.",
+    "section": "red-zone"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Kansas City threw an interception with 3:59 left.",
+     "Cincinnati got the ball at the Cincinnati 20 with 3:53 left and punted 43 yards to the Kansas City 5 with 0:21 left.",
+     "Kansas City gave up a defensive touchdown with 0:11 left.",
+     "Kansas City got the ball with 0:02 left and ran out of time.",
+     "Cincinnati won 30–20."
+    ],
+    "final": {
+     "home": 30,
+     "away": 20,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 20,
+    "defense": 23
+   },
+   "nflverseWp": 0.567305266857147,
+   "nflverseWpa": -0.346459627151489,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_14_HOU_WAS-3563",
+   "gameId": "2026_14_HOU_WAS",
+   "offense": "HOU",
+   "defense": "WAS",
+   "home": "WAS",
+   "away": "HOU",
+   "date": "2026-12-13",
+   "situation": {
+    "clock": 303,
+    "running": true,
+    "down": 2,
+    "toGo": 13,
+    "ytg": 62,
+    "margin": 6,
+    "timeouts": 3,
+    "oppTimeouts": 3
+   },
+   "snapClock": 264,
+   "description": "(4:24) (Shotgun) 7-C.Stroud pass short middle intended for 12-N.Collins INTERCEPTED by 52-S.Styles at HOU 44. 52-S.Styles pushed ob at HOU 11 for 33 yards (7-C.Stroud).",
+   "call": "pass-middle",
+   "wpCall": 0.846,
+   "best": "pass-deep",
+   "wpBest": 0.846,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-deep",
+     "wp": 0.846
+    },
+    {
+     "call": "timeout",
+     "wp": 0.8443333333333334
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.8366666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.8326666666666667
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.8316666666666667
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.831
+    },
+    {
+     "call": "run",
+     "wp": 0.8113333333333334
+    },
+    {
+     "call": "spike",
+     "wp": 0.804
+    }
+   ],
+   "reason": {
+    "text": "You need a big play: 62 yards with 5:03 left is too far to go in small chunks. A deep pass completes about 33% of the time, for 20+ yards.",
+    "section": "play-model"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Houston threw an interception with 4:24 left.",
+     "Washington got the ball at the Houston 11 with 4:15 left, got 2 first downs, reached the Houston 4, then scored a touchdown with 3:35 left to tie it at 19.",
+     "Houston got the ball at the Houston 30 with 3:31 left and punted 36 yards to the Washington 7 with 1:53 left.",
+     "Washington punted 55 yards to the Houston 26 with 0:28 left.",
+     "Houston got 1 first down and ran out the clock.",
+     "The game went to overtime.",
+     "Houston got the ball at the Houston 26 with 10:00 left in overtime and punted 43 yards to the Washington 14 with 7:51 left in overtime.",
+     "Washington got 4 first downs, reached the Houston 15, then kicked a 35-yard field goal with 2:36 left in overtime to lead 22–19.",
+     "Washington won 22–19 in overtime."
+    ],
+    "final": {
+     "home": 22,
+     "away": 19,
+     "overtime": true
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 19,
+    "defense": 13
+   },
+   "nflverseWp": 0.87487256526947,
+   "nflverseWpa": -0.306796312332153,
+   "lowConfidence": false
+  }
+ ]
+}

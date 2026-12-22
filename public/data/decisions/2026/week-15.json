@@ -1,0 +1,738 @@
+{
+ "season": 2026,
+ "week": 15,
+ "generatedAt": "2026-12-22T19:53:51.243Z",
+ "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
+ "games": 16,
+ "evaluated": 173,
+ "agreement": {
+  "plays": 173,
+  "meanAbsDiff": 0.04299735124653246,
+  "within10": 0.9017341040462428
+ },
+ "worst": [
+  {
+   "id": "2026_15_BAL_PIT-3831",
+   "gameId": "2026_15_BAL_PIT",
+   "offense": "PIT",
+   "defense": "BAL",
+   "home": "PIT",
+   "away": "BAL",
+   "date": "2026-12-20",
+   "situation": {
+    "clock": 207,
+    "running": true,
+    "down": 4,
+    "toGo": 5,
+    "ytg": 19,
+    "margin": 0,
+    "timeouts": 3,
+    "oppTimeouts": 2
+   },
+   "snapClock": 168,
+   "description": "(2:48) 91-M.Badgley 37 yard field goal is GOOD, Center-46-C.Kuntz, Holder-19-C.Johnston.",
+   "call": "fg",
+   "wpCall": 0.5896666666666667,
+   "best": "pass-middle",
+   "wpBest": 0.6523333333333333,
+   "cost": 0.06266666666666665,
+   "values": [
+    {
+     "call": "pass-middle",
+     "wp": 0.6523333333333333
+    },
+    {
+     "call": "timeout",
+     "wp": 0.6436666666666667
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.6353333333333333
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.6316666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.5963333333333334
+    },
+    {
+     "call": "run",
+     "wp": 0.5926666666666667
+    },
+    {
+     "call": "fg",
+     "wp": 0.5896666666666667
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.5523333333333333
+    }
+   ],
+   "reason": {
+    "text": "Coverage tightens in the red zone, but a quick throw over the middle still completes about 64% of the time from the 19.",
+    "section": "red-zone"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Pittsburgh kicked a 37-yard field goal with 2:48 left to lead 13–10.",
+     "Baltimore got the ball at the Baltimore 28 with 2:44 left, got 2 first downs, reached the Pittsburgh 25, then kicked a 43-yard field goal with 0:19 left to tie it at 13.",
+     "Pittsburgh got the ball at the Pittsburgh 27 with 0:15 left and ran out the clock.",
+     "The game went to overtime.",
+     "Baltimore got the ball at the Baltimore 20 with 10:00 left in overtime and punted 62 yards to the Pittsburgh 24 with 8:47 left in overtime.",
+     "Pittsburgh punted 57 yards to the Baltimore 26 with 7:14 left in overtime.",
+     "Baltimore punted 48 yards to the Pittsburgh 19 with 4:16 left in overtime.",
+     "Pittsburgh got 3 first downs and turned it over on downs with 0:03 left in overtime.",
+     "It ended in a tie, 13–13, after overtime."
+    ],
+    "final": {
+     "home": 13,
+     "away": 13,
+     "overtime": true
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.5895,
+     "drive": [
+      {
+       "result": "Field goal",
+       "share": 0.903
+      },
+      {
+       "result": "Missed field goal",
+       "share": 0.097
+      }
+     ],
+     "theyGetBall": 1,
+     "clockWhenTheyGetBall": 159.388,
+     "theyScore": 0.5845,
+     "keep": 0,
+     "theirStart": 26,
+     "backAgain": 0.666,
+     "clockBackAgain": 61.03231008786567,
+     "theyFieldGoal": 0.4015,
+     "theyTouchdown": 0.183,
+     "handedOverNow": 0.097,
+     "nowClock": 163,
+     "nowStart": 26,
+     "byFirstDowns": [
+      {
+       "share": 0.173,
+       "back": 1,
+       "clock": 115.93352601156069
+      },
+      {
+       "share": 0.057,
+       "back": 0.9649122807017544,
+       "clock": 75.33030303030304
+      },
+      {
+       "share": 0.175,
+       "back": 0.8085714285714286,
+       "clock": 67.09835100117783
+      },
+      {
+       "share": 0.595,
+       "back": 0.49831932773109244,
+       "clock": 23.45172069202424
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.649,
+     "drive": [
+      {
+       "result": "Turnover on downs",
+       "share": 0.465
+      },
+      {
+       "result": "Touchdown",
+       "share": 0.334
+      },
+      {
+       "result": "Field goal",
+       "share": 0.161
+      }
+     ],
+     "theyGetBall": 0.9925,
+     "clockWhenTheyGetBall": 131.1120067170445,
+     "theyScore": 0.329,
+     "keep": 0.4395,
+     "theirStart": 19.257425742574256,
+     "backAgain": 0.77,
+     "clockBackAgain": 61.93409090909089,
+     "theyFieldGoal": 0.183,
+     "theyTouchdown": 0.146,
+     "handedOverNow": 0.485,
+     "nowClock": 162.99690721649483,
+     "nowStart": 19.863917525773196,
+     "byFirstDowns": [
+      {
+       "share": 0.25440806045340053,
+       "back": 0.9782178217821782,
+       "clock": 95.585020242915
+      },
+      {
+       "share": 0.15869017632241814,
+       "back": 0.780952380952381,
+       "clock": 47.45934959349592
+      },
+      {
+       "share": 0.2146095717884131,
+       "back": 0.7605633802816901,
+       "clock": 56.86779835390946
+      },
+      {
+       "share": 0.37229219143576825,
+       "back": 0.6441136671177267,
+       "clock": 37.93977591036414
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 10,
+    "defense": 10
+   },
+   "nflverseWp": 0.607905983924866,
+   "nflverseWpa": 0.0855009257793427,
+   "lowConfidence": false
+  }
+ ],
+ "notable": [
+  {
+   "id": "2026_15_ATL_WAS-4114",
+   "gameId": "2026_15_ATL_WAS",
+   "offense": "WAS",
+   "defense": "ATL",
+   "home": "WAS",
+   "away": "ATL",
+   "date": "2026-12-20",
+   "situation": {
+    "clock": 14,
+    "running": false,
+    "down": 2,
+    "toGo": 10,
+    "ytg": 76,
+    "margin": -1,
+    "timeouts": 2,
+    "oppTimeouts": 0
+   },
+   "snapClock": 14,
+   "description": "(:14) (Shotgun) 5-J.Daniels pass short right intended for 86-J.Bradley INTERCEPTED by 23-D.Hellams at WAS 39. 23-D.Hellams ran ob at WAS 8 for 31 yards (72-J.Conerly).",
+   "call": "pass-sideline",
+   "wpCall": 0.09933333333333333,
+   "best": "pass-deep",
+   "wpBest": 0.09933333333333333,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-deep",
+     "wp": 0.09933333333333333
+    },
+    {
+     "call": "spike",
+     "wp": 0.08133333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.07533333333333334
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.06933333333333333
+    },
+    {
+     "call": "run",
+     "wp": 0.064
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.064
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.05333333333333334
+    }
+   ],
+   "reason": {
+    "text": "You need a big play: 76 yards with 0:14 left is too far to go in small chunks. A deep pass completes about 28% of the time, for 20+ yards.",
+    "section": "prevent-defense"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Washington threw an interception with 0:14 left.",
+     "Atlanta got the ball at the Washington 8 with 0:05 left and knelt to run out the clock.",
+     "Atlanta won 22–21."
+    ],
+    "final": {
+     "home": 21,
+     "away": 22,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 21,
+    "defense": 22
+   },
+   "nflverseWp": 0.373791128396988,
+   "nflverseWpa": -0.330023974180222,
+   "lowConfidence": true
+  },
+  {
+   "id": "2026_15_NE_KC-4374",
+   "gameId": "2026_15_NE_KC",
+   "offense": "NE",
+   "defense": "KC",
+   "home": "KC",
+   "away": "NE",
+   "date": "2026-12-21",
+   "situation": {
+    "clock": 13,
+    "running": false,
+    "down": 1,
+    "toGo": 9,
+    "ytg": 9,
+    "margin": -4,
+    "timeouts": 0,
+    "oppTimeouts": 2
+   },
+   "snapClock": 13,
+   "description": "(:13) (Shotgun) 16-T.DeVito pass short right to 85-H.Henry for 9 yards, TOUCHDOWN.",
+   "call": "pass-sideline",
+   "wpCall": 0.44266666666666665,
+   "best": "pass-middle",
+   "wpBest": 0.442,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-play-action",
+     "wp": 0.44266666666666665
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.442
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.434
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.43266666666666664
+    },
+    {
+     "call": "spike",
+     "wp": 0.43266666666666664
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.334
+    },
+    {
+     "call": "run",
+     "wp": 0.09266666666666666
+    },
+    {
+     "call": "fg",
+     "wp": 0.0013333333333333333
+    }
+   ],
+   "reason": {
+    "text": "Coverage tightens in the red zone, but a quick throw over the middle still completes about 50% of the time from the 9.",
+    "section": "red-zone"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "New England got 1 first down and scored a touchdown with 0:13 left to lead 23–20.",
+     "Kansas City got the ball at the Kansas City 35 with 0:08 left and missed a 68-yard field goal with 0:00 left.",
+     "New England won 23–20."
+    ],
+    "final": {
+     "home": 20,
+     "away": 23,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 16,
+    "defense": 20
+   },
+   "nflverseWp": 0.505142867565155,
+   "nflverseWpa": 0.306598695685566,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_15_DEN_LV-4280",
+   "gameId": "2026_15_DEN_LV",
+   "offense": "LV",
+   "defense": "DEN",
+   "home": "LV",
+   "away": "DEN",
+   "date": "2026-12-20",
+   "situation": {
+    "clock": 24,
+    "running": false,
+    "down": 3,
+    "toGo": 3,
+    "ytg": 63,
+    "margin": -1,
+    "timeouts": 2,
+    "oppTimeouts": 2
+   },
+   "snapClock": 24,
+   "description": "(:24) (Shotgun) 15-F.Mendoza pass short right intended for 2-A.Jeanty INTERCEPTED by 21-R.Moss at LV 42. 21-R.Moss to LV 35 for 7 yards.",
+   "call": "pass-sideline",
+   "wpCall": 0.292,
+   "best": "pass-deep",
+   "wpBest": 0.292,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-deep",
+     "wp": 0.292
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.2866666666666667
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.2806666666666667
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.2653333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.256
+    },
+    {
+     "call": "run",
+     "wp": 0.23666666666666666
+    },
+    {
+     "call": "spike",
+     "wp": 0.21866666666666668
+    }
+   ],
+   "reason": {
+    "text": "You need a big play: 63 yards with 0:24 left is too far to go in small chunks. A deep pass completes about 30% of the time, for 20+ yards.",
+    "section": "play-model"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Las Vegas threw an interception with 0:24 left.",
+     "Denver got the ball at the Las Vegas 35 with 0:18 left and knelt to run out the clock.",
+     "Denver won 31–30."
+    ],
+    "final": {
+     "home": 30,
+     "away": 31,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 30,
+    "defense": 31
+   },
+   "nflverseWp": 0.386187463998795,
+   "nflverseWpa": -0.299054175615311,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_15_NE_KC-4250",
+   "gameId": "2026_15_NE_KC",
+   "offense": "NE",
+   "defense": "KC",
+   "home": "KC",
+   "away": "NE",
+   "date": "2026-12-21",
+   "situation": {
+    "clock": 52,
+    "running": false,
+    "down": 4,
+    "toGo": 10,
+    "ytg": 39,
+    "margin": -4,
+    "timeouts": 1,
+    "oppTimeouts": 3
+   },
+   "snapClock": 52,
+   "description": "(:52) (Shotgun) 16-T.DeVito pass short left to 3-D.Douglas to KC 25 for 14 yards (38-L.Sneed) [56-G.Karlaftis].",
+   "call": "pass-sideline",
+   "wpCall": 0.17766666666666667,
+   "best": "pass-play-action",
+   "wpBest": 0.17766666666666667,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-play-action",
+     "wp": 0.17766666666666667
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.142
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.13766666666666666
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.127
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.106
+    },
+    {
+     "call": "run",
+     "wp": 0.049666666666666665
+    },
+    {
+     "call": "fg",
+     "wp": 0.02
+    }
+   ],
+   "reason": {
+    "text": "A run fake pulls the linebackers up and opens the middle of the field: play-action completes about 59% of the time here, for 3+ yards.",
+    "section": "prevent-defense"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "New England got 3 first downs, reached the Kansas City 9, then scored a touchdown with 0:13 left to lead 23–20.",
+     "Kansas City got the ball at the Kansas City 35 with 0:08 left and missed a 68-yard field goal with 0:00 left.",
+     "New England won 23–20."
+    ],
+    "final": {
+     "home": 20,
+     "away": 23,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 16,
+    "defense": 20
+   },
+   "nflverseWp": 0.193378582596779,
+   "nflverseWpa": 0.253416582942009,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_15_BAL_PIT-4012",
+   "gameId": "2026_15_BAL_PIT",
+   "offense": "BAL",
+   "defense": "PIT",
+   "home": "PIT",
+   "away": "BAL",
+   "date": "2026-12-20",
+   "situation": {
+    "clock": 86,
+    "running": false,
+    "down": 4,
+    "toGo": 2,
+    "ytg": 51,
+    "margin": -3,
+    "timeouts": 0,
+    "oppTimeouts": 3
+   },
+   "snapClock": 86,
+   "description": "(1:26) (Shotgun) 11-J.Brissett pass deep right to 6-J.Lane to PIT 28 for 23 yards (28-R.Spears-Jennings).",
+   "call": "pass-deep",
+   "wpCall": 0.22333333333333333,
+   "best": "run",
+   "wpBest": 0.24066666666666667,
+   "cost": 0.01733333333333334,
+   "values": [
+    {
+     "call": "run",
+     "wp": 0.24066666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.22333333333333333
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.21966666666666668
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.21833333333333332
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.20533333333333334
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.15866666666666668
+    },
+    {
+     "call": "punt",
+     "wp": 0
+    }
+   ],
+   "reason": {
+    "text": "On 4th & 2, a run is the surest way to move the chains.",
+    "section": "play-model"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Baltimore got 1 first down, reached the Pittsburgh 25, then kicked a 43-yard field goal with 0:19 left to tie it at 13.",
+     "Pittsburgh got the ball at the Pittsburgh 27 with 0:15 left and ran out the clock.",
+     "The game went to overtime.",
+     "Baltimore got the ball at the Baltimore 20 with 10:00 left in overtime and punted 62 yards to the Pittsburgh 24 with 8:47 left in overtime.",
+     "Pittsburgh punted 57 yards to the Baltimore 26 with 7:14 left in overtime.",
+     "Baltimore punted 48 yards to the Pittsburgh 19 with 4:16 left in overtime.",
+     "Pittsburgh got 3 first downs and turned it over on downs with 0:03 left in overtime.",
+     "It ended in a tie, 13–13, after overtime."
+    ],
+    "final": {
+     "home": 13,
+     "away": 13,
+     "overtime": true
+    }
+   },
+   "detail": {
+    "their": {
+     "wp": 0.2275,
+     "drive": [
+      {
+       "result": "Turnover on downs",
+       "share": 0.486
+      },
+      {
+       "result": "Field goal",
+       "share": 0.3545
+      },
+      {
+       "result": "Missed field goal",
+       "share": 0.065
+      },
+      {
+       "result": "Touchdown",
+       "share": 0.0535
+      }
+     ],
+     "theyGetBall": 0.6405,
+     "clockWhenTheyGetBall": 65.72547488940928,
+     "theyScore": 0.0055,
+     "keep": 0.5375,
+     "theirStart": 49.25092936802974,
+     "backAgain": 0.0195,
+     "clockBackAgain": 18.401709401709404,
+     "theyFieldGoal": 0.004,
+     "theyTouchdown": 0.0015,
+     "handedOverNow": 0.4615,
+     "nowClock": 81.40195016251354,
+     "nowStart": 50.853737811484294,
+     "byFirstDowns": [
+      {
+       "share": 0.9469164715066355,
+       "back": 0.018136850783182192,
+       "clock": 20.901515151515152
+      },
+      {
+       "share": 0.0117096018735363,
+       "back": 0.13333333333333333,
+       "clock": 23.5
+      },
+      {
+       "share": 0.03669008587041374,
+       "back": 0.2765957446808511,
+       "clock": 15.37179487179487
+      },
+      {
+       "share": 0.00468384074941452,
+       "back": 0.3333333333333333,
+       "clock": 5.5
+      }
+     ]
+    },
+    "best": {
+     "wp": 0.24025,
+     "drive": [
+      {
+       "result": "Turnover on downs",
+       "share": 0.4265
+      },
+      {
+       "result": "Field goal",
+       "share": 0.3945
+      },
+      {
+       "result": "Missed field goal",
+       "share": 0.0755
+      },
+      {
+       "result": "Touchdown",
+       "share": 0.0505
+      }
+     ],
+     "theyGetBall": 0.592,
+     "clockWhenTheyGetBall": 60.58896396396397,
+     "theyScore": 0.0075,
+     "keep": 0.6355,
+     "theirStart": 48.905965621840245,
+     "backAgain": 0.0205,
+     "clockBackAgain": 12.260162601626016,
+     "theyFieldGoal": 0,
+     "theyTouchdown": 0.0075,
+     "handedOverNow": 0.3645,
+     "nowClock": 81.98902606310014,
+     "nowStart": 51.26474622770919,
+     "byFirstDowns": [
+      {
+       "share": 0.9527027027027027,
+       "back": 0.023936170212765957,
+       "clock": 14.617283950617285
+      },
+      {
+       "share": 0.013513513513513514,
+       "back": 0.0625,
+       "clock": 16
+      },
+      {
+       "share": 0.02195945945945946,
+       "back": 0.34615384615384615,
+       "clock": 7.777777777777778
+      },
+      {
+       "share": 0.011824324324324325,
+       "back": 0.2857142857142857,
+       "clock": 5.5
+      }
+     ]
+    }
+   },
+   "playClockLeft": null,
+   "score": {
+    "offense": 10,
+    "defense": 13
+   },
+   "nflverseWp": 0.248044699430466,
+   "nflverseWpa": 0.230917721986771,
+   "lowConfidence": false
+  }
+ ]
+}
