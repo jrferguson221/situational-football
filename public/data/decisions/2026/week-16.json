@@ -1,0 +1,441 @@
+{
+ "season": 2026,
+ "week": 16,
+ "generatedAt": "2026-12-29T20:45:58.933Z",
+ "source": "Play-by-play data: nflverse (github.com/nflverse/nflverse-data), CC-BY 4.0. Play-action and screen charting: FTN Data via nflverse (ftnfantasy.com/data), CC-BY-SA 4.0",
+ "games": 16,
+ "evaluated": 166,
+ "agreement": {
+  "plays": 166,
+  "meanAbsDiff": 0.042372398567516845,
+  "within10": 0.9216867469879518
+ },
+ "worst": [],
+ "notable": [
+  {
+   "id": "2026_16_LAC_MIA-3866",
+   "gameId": "2026_16_LAC_MIA",
+   "offense": "MIA",
+   "defense": "LAC",
+   "home": "MIA",
+   "away": "LAC",
+   "date": "2026-12-27",
+   "situation": {
+    "clock": 116,
+    "running": false,
+    "down": 3,
+    "toGo": 8,
+    "ytg": 69,
+    "margin": 1,
+    "timeouts": 3,
+    "oppTimeouts": 0
+   },
+   "snapClock": 116,
+   "description": "(1:56) (Shotgun) 2-M.Willis pass short middle intended for 7-C.Douglas INTERCEPTED by 92-J.Eboigbe (3-D.James) at MIA 24. 92-J.Eboigbe to MIA 16 for 8 yards (52-P.Paul).",
+   "call": "pass-middle",
+   "wpCall": 0.7603333333333333,
+   "best": "pass-play-action",
+   "wpBest": 0.7603333333333333,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-play-action",
+     "wp": 0.7603333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.7503333333333333
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.7416666666666667
+    },
+    {
+     "call": "run",
+     "wp": 0.739
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.7313333333333333
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.6703333333333333
+    },
+    {
+     "call": "spike",
+     "wp": 0.557
+    }
+   ],
+   "reason": {
+    "text": "A run fake pulls the linebackers up and opens the middle of the field: play-action completes about 59% of the time here, for 3+ yards.",
+    "section": "play-model"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Miami threw an interception with 1:56 left.",
+     "The Chargers got the ball at the Miami 16 with 1:51 left, reached the Miami 10 and kicked a 30-yard field goal with 1:38 left to lead 22–20.",
+     "Miami got the ball at the Miami 29 with 1:35 left, got 1 first down, reached the Chargers 40, then missed a 58-yard field goal with 0:20 left.",
+     "The Chargers got the ball at the Chargers 48 with 0:15 left and knelt to run out the clock.",
+     "The Chargers won 22–20."
+    ],
+    "final": {
+     "home": 20,
+     "away": 22,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 20,
+    "defense": 19
+   },
+   "nflverseWp": 0.787624359130859,
+   "nflverseWpa": -0.446223437786102,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_16_HOU_PHI-4273",
+   "gameId": "2026_16_HOU_PHI",
+   "offense": "PHI",
+   "defense": "HOU",
+   "home": "PHI",
+   "away": "HOU",
+   "date": "2026-12-24",
+   "situation": {
+    "clock": 5,
+    "running": false,
+    "down": 2,
+    "toGo": 6,
+    "ytg": 16,
+    "margin": -4,
+    "timeouts": 0,
+    "oppTimeouts": 0
+   },
+   "snapClock": 5,
+   "description": "(:05) (Shotgun) 16-T.McKee pass incomplete deep right to 6-D.Smith (24-D.Stingley).",
+   "call": "pass-sideline",
+   "wpCall": 0.13333333333333333,
+   "best": "pass-play-action",
+   "wpBest": 0.13333333333333333,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-play-action",
+     "wp": 0.13333333333333333
+    },
+    {
+     "call": "spike",
+     "wp": 0.12533333333333332
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.12066666666666667
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.11533333333333333
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.10866666666666666
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.07466666666666667
+    },
+    {
+     "call": "run",
+     "wp": 0.04466666666666667
+    },
+    {
+     "call": "fg",
+     "wp": 0
+    }
+   ],
+   "reason": {
+    "text": "A run fake pulls the linebackers up and opens the middle of the field: play-action completes about 54% of the time here, for 3+ yards.",
+    "section": "play-model"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Philadelphia ran out of time.",
+     "Houston won 17–13."
+    ],
+    "final": {
+     "home": 13,
+     "away": 17,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 13,
+    "defense": 17
+   },
+   "nflverseWp": 0.404195785522461,
+   "nflverseWpa": -0.404195785522461,
+   "lowConfidence": true
+  },
+  {
+   "id": "2026_16_BUF_DEN-4430",
+   "gameId": "2026_16_BUF_DEN",
+   "offense": "DEN",
+   "defense": "BUF",
+   "home": "DEN",
+   "away": "BUF",
+   "date": "2026-12-25",
+   "situation": {
+    "clock": 35,
+    "running": false,
+    "down": 1,
+    "toGo": 10,
+    "ytg": 33,
+    "margin": -4,
+    "timeouts": 1,
+    "oppTimeouts": 1
+   },
+   "snapClock": 35,
+   "description": "(:35) (Shotgun) 10-B.Nix pass short left to 13-P.Bryant to BUF 25 for 8 yards (8-T.Bernard). FUMBLES (8-T.Bernard), RECOVERED by BUF-22-A.Hooker at BUF 23.",
+   "call": "pass-sideline",
+   "wpCall": 0.386,
+   "best": "pass-deep",
+   "wpBest": 0.386,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-deep",
+     "wp": 0.386
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.376
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.37333333333333335
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.369
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.355
+    },
+    {
+     "call": "run",
+     "wp": 0.3546666666666667
+    },
+    {
+     "call": "spike",
+     "wp": 0.3506666666666667
+    },
+    {
+     "call": "fg",
+     "wp": 0.014666666666666666
+    }
+   ],
+   "reason": {
+    "text": "You need a big play: 33 yards with 0:35 left is too far to go in small chunks. A deep pass completes about 28% of the time, for 20+ yards.",
+    "section": "prevent-defense"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Denver lost a fumble with 0:35 left.",
+     "Buffalo got the ball at the Buffalo 23 with 0:28 left and knelt to run out the clock.",
+     "Buffalo won 24–20."
+    ],
+    "final": {
+     "home": 20,
+     "away": 24,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 20,
+    "defense": 24
+   },
+   "nflverseWp": 0.402998298406601,
+   "nflverseWpa": -0.368671149015427,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_16_CLE_BAL-4055",
+   "gameId": "2026_16_CLE_BAL",
+   "offense": "BAL",
+   "defense": "CLE",
+   "home": "BAL",
+   "away": "CLE",
+   "date": "2026-12-27",
+   "situation": {
+    "clock": 109,
+    "running": false,
+    "down": 1,
+    "toGo": 10,
+    "ytg": 50,
+    "margin": 7,
+    "timeouts": 3,
+    "oppTimeouts": 2
+   },
+   "snapClock": 109,
+   "description": "(1:49) 22-D.Henry up the middle to CLE 45 for 5 yards (8-J.Verse). FUMBLES (8-J.Verse), touched at 50, RECOVERED by CLE-21-D.Ward at CLE 47. 21-D.Ward for 53 yards, TOUCHDOWN.",
+   "call": "run",
+   "wpCall": 0.9856666666666667,
+   "best": "run",
+   "wpBest": 0.9856666666666667,
+   "cost": 0,
+   "values": [
+    {
+     "call": "run",
+     "wp": 0.9856666666666667
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.976
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.976
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.9736666666666667
+    },
+    {
+     "call": "pass-play-action",
+     "wp": 0.972
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.9653333333333334
+    },
+    {
+     "call": "spike",
+     "wp": 0.9633333333333334
+    }
+   ],
+   "reason": {
+    "text": "A run keeps the clock moving and rarely turns the ball over.",
+    "section": "running-out-the-clock"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Baltimore gave up a defensive touchdown with 1:49 left.",
+     "Baltimore got the ball at the Baltimore 29 with 1:37 left and punted 30 yards to the Cleveland 37 with 1:00 left.",
+     "Cleveland punted 48 yards to the Baltimore 7 with 0:13 left.",
+     "Baltimore knelt to run out the clock.",
+     "The game went to overtime.",
+     "Baltimore got the ball at the Baltimore 32 with 10:00 left in overtime and punted 52 yards to the Cleveland 20 with 8:23 left in overtime.",
+     "Cleveland punted 61 yards to the Baltimore 20 with 4:58 left in overtime.",
+     "Baltimore got 4 first downs, reached the Cleveland 21, then kicked a 44-yard field goal with 0:10 left in overtime to lead 23–20.",
+     "Baltimore won 23–20 in overtime."
+    ],
+    "final": {
+     "home": 23,
+     "away": 20,
+     "overtime": true
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 20,
+    "defense": 13
+   },
+   "nflverseWp": 0.989635765552521,
+   "nflverseWpa": -0.322007590651512,
+   "lowConfidence": false
+  },
+  {
+   "id": "2026_16_JAX_DAL-4423",
+   "gameId": "2026_16_JAX_DAL",
+   "offense": "DAL",
+   "defense": "JAX",
+   "home": "DAL",
+   "away": "JAX",
+   "date": "2026-12-27",
+   "situation": {
+    "clock": 63,
+    "running": false,
+    "down": 4,
+    "toGo": 8,
+    "ytg": 10,
+    "margin": -6,
+    "timeouts": 1,
+    "oppTimeouts": 2
+   },
+   "snapClock": 63,
+   "description": "(1:03) (Shotgun) 4-D.Prescott pass incomplete short right to 19-R.Flournoy (6-A.Johnson) [2-J.Lewis].",
+   "call": "pass-sideline",
+   "wpCall": 0.169,
+   "best": "pass-middle",
+   "wpBest": 0.164,
+   "cost": 0,
+   "values": [
+    {
+     "call": "pass-play-action",
+     "wp": 0.169
+    },
+    {
+     "call": "pass-middle",
+     "wp": 0.164
+    },
+    {
+     "call": "pass-sideline",
+     "wp": 0.13933333333333334
+    },
+    {
+     "call": "pass-screen",
+     "wp": 0.12533333333333332
+    },
+    {
+     "call": "pass-deep",
+     "wp": 0.096
+    },
+    {
+     "call": "run",
+     "wp": 0.06233333333333333
+    },
+    {
+     "call": "fg",
+     "wp": 0.017666666666666667
+    }
+   ],
+   "reason": {
+    "text": "Coverage tightens in the red zone, but a quick throw over the middle still completes about 52% of the time from the 10.",
+    "section": "red-zone"
+   },
+   "against": null,
+   "aftermath": {
+    "story": [
+     "Dallas turned it over on downs with 1:03 left.",
+     "Jacksonville got the ball at the Jacksonville 10 with 0:55 left and knelt to run out the clock.",
+     "Jacksonville won 30–24."
+    ],
+    "final": {
+     "home": 24,
+     "away": 30,
+     "overtime": false
+    }
+   },
+   "detail": null,
+   "playClockLeft": null,
+   "score": {
+    "offense": 24,
+    "defense": 30
+   },
+   "nflverseWp": 0.292420744895935,
+   "nflverseWpa": -0.272247672080994,
+   "lowConfidence": false
+  }
+ ]
+}
